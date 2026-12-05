@@ -1,10 +1,12 @@
 ---
-title: "Dipinto Confuso № 6"
-kind: "dipinto"
-year: "2026"
-image: "/uploads/paintings/dipinto-06.png"
-medium: "Pittura su supporto rigido"
-backNote: "Un altro frammento dei miei Dipinti Confusi. Appunto sul retro pronto per i tuoi pensieri futuri!"
+title: Concorso MacFest25
+kind: dipinto
+year: "2025"
+image: /uploads/paintings/dipinto-06.png
+medium: Acrilico su tela
+backNote: |-
+  L'ho fatto per partecipare ad un concorso, sono stata selezionata. 
+  (Odiavo questo dipinto, e ovviamente non ho vinto!)
 featured: false
 order: 6
 ---
