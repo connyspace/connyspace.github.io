@@ -1,0 +1,168 @@
+---
+import { getCollection } from 'astro:content';
+import FanzineLayout from '../../layouts/FanzineLayout.astro';
+import PageCharms from '../../components/PageCharms.astro';
+
+const progetti = await getCollection('progetti');
+---
+
+<FanzineLayout activeNav="progetti" title="Progetti Accademici — Conny Space">
+  <section class="container proj-header" style="position: relative;">
+    <PageCharms theme="progetti" />
+    <div class="proj-intro-sage">
+      <div class="proj-intro-sheet">
+        <span class="micro-label">ACCADEMIA DI BELLE ARTI DI NAPOLI</span>
+        <h1 class="font-serif proj-title">Progetti Accademici</h1>
+        <p class="proj-lead">
+          Cartelline d'archivio per i progetti d'esame, le sperimentazioni sui materiali e le ricerche visive portate avanti in Accademia.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container proj-grid-wrap">
+    <div class="proj-grid">
+      {
+        progetti.map((proj, idx) => (
+          <a href={`/progetti/${proj.id}`} class={`dossier-card dossier-tilt-${idx % 2} ${idx % 2 === 0 ? 'dossier-pink' : 'dossier-sage'}`}>
+            <div class="dossier-tab">
+              {proj.data.year} • {proj.data.status || 'Dossier'}
+            </div>
+            <div class="dossier-body">
+              <div class="dossier-cover">
+                <img src={proj.data.cover} alt={proj.data.title} />
+              </div>
+              <div class="dossier-info">
+                <p class="micro-label dossier-course">{proj.data.course}</p>
+                <h2 class="font-serif dossier-title">{proj.data.title}</h2>
+                <p class="dossier-summary">{proj.data.summary}</p>
+                <span class="btn-editorial">APRI DOSSIER</span>
+              </div>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</FanzineLayout>
+
+<style>
+  .proj-header {
+    padding-top: 2.2rem;
+  }
+
+  .proj-intro-sage {
+    background: var(--sage-card);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-paper);
+  }
+
+  .proj-intro-sheet {
+    background: var(--sheet-cream);
+    padding: 2rem 2.2rem;
+  }
+
+  .proj-title {
+    margin: 0.35rem 0 0.5rem;
+    font-size: clamp(2.3rem, 5vw, 3.5rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1;
+  }
+
+  .proj-lead {
+    margin: 0;
+    max-width: 640px;
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+    line-height: 1.62;
+  }
+
+  .proj-grid-wrap {
+    padding-top: 3.2rem;
+  }
+
+  .proj-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 3rem 2.1rem;
+  }
+
+  .dossier-card {
+    position: relative;
+    display: block;
+    text-decoration: none;
+    border-radius: 0 12px 12px 12px;
+    padding: 1.25rem;
+    box-shadow: var(--shadow-lift);
+    transition: transform 0.22s ease;
+  }
+
+  .dossier-pink { background: var(--folder-pink); }
+  .dossier-sage { background: var(--sage-card); }
+
+  .dossier-pink .dossier-tab { background: var(--folder-pink); }
+  .dossier-sage .dossier-tab { background: var(--sage-card); }
+
+  .dossier-tilt-0 { transform: rotate(-1deg); }
+  .dossier-tilt-1 { transform: rotate(1deg); }
+
+  .dossier-card:hover {
+    transform: translateY(-5px) rotate(0deg);
+  }
+
+  .dossier-tab {
+    position: absolute;
+    top: -24px;
+    left: 0;
+    border-radius: 10px 10px 0 0;
+    padding: 0.35rem 1rem;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .dossier-body {
+    background: var(--sheet-cream);
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+    box-shadow: var(--shadow-paper);
+  }
+
+  .dossier-cover {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    padding: 0.35rem;
+    background: #FFFFFF;
+  }
+
+  .dossier-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .dossier-course {
+    margin: 0 0 0.25rem;
+    color: var(--berry);
+  }
+
+  .dossier-title {
+    margin: 0 0 0.45rem;
+    font-size: 1.85rem;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.08;
+  }
+
+  .dossier-summary {
+    margin: 0 0 1.15rem;
+    color: var(--ink-muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+</style>

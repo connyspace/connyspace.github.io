@@ -1,0 +1,187 @@
+---
+// Delicate metallic silver stars & pearlescent pressed flower charms resting on the scrapbook desk
+---
+
+<div class="sticker-desk" data-sticker-desk>
+  <button
+    type="button"
+    class="desk-charm charm-star-1"
+    data-sticker
+    aria-label="Stella d'argento — trascina sulla scrivania"
+    title="Trascinami! (Doppio clic per rimettere a posto)"
+  >
+    <img src="/graphics/sticker-star.svg" alt="" draggable="false" />
+  </button>
+
+  <button
+    type="button"
+    class="desk-charm charm-star-2"
+    data-sticker
+    aria-label="Piccola stella d'argento"
+    title="Trascinami!"
+  >
+    <img src="/graphics/sticker-star.svg" alt="" draggable="false" />
+  </button>
+
+  <button
+    type="button"
+    class="desk-charm charm-flower"
+    data-sticker
+    aria-label="Fiore perlato pressato"
+    title="Trascinami!"
+  >
+    <img src="/graphics/sticker-flower.svg" alt="" draggable="false" />
+  </button>
+
+  <button
+    type="button"
+    class="desk-charm charm-star-3"
+    data-sticker
+    aria-label="Stella d'argento grande"
+    title="Trascinami!"
+  >
+    <img src="/graphics/sticker-star.svg" alt="" draggable="false" />
+  </button>
+
+  <button
+    type="button"
+    class="desk-charm charm-star-4"
+    data-sticker
+    aria-label="Piccola stella d'argento a destra"
+    title="Trascinami!"
+  >
+    <img src="/graphics/sticker-star.svg" alt="" draggable="false" />
+  </button>
+</div>
+
+<style>
+  .sticker-desk {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 30;
+  }
+
+  .desk-charm {
+    position: absolute;
+    pointer-events: auto;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    filter: drop-shadow(0 6px 10px rgba(36, 28, 22, 0.22));
+    transition: transform 0.18s ease, filter 0.18s ease;
+  }
+
+  .desk-charm:hover {
+    transform: scale(1.1) rotate(-6deg);
+    filter: drop-shadow(0 12px 18px rgba(36, 28, 22, 0.28));
+  }
+
+  .desk-charm.is-dragging {
+    cursor: grabbing;
+    transform: scale(1.15) rotate(8deg);
+    filter: drop-shadow(0 18px 24px rgba(36, 28, 22, 0.32));
+    z-index: 80;
+    transition: none;
+  }
+
+  .desk-charm img {
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+  }
+
+  .charm-star-1 {
+    width: 34px;
+    top: 10%;
+    left: 2.5%;
+    transform: rotate(-16deg);
+  }
+
+  .charm-star-2 {
+    width: 24px;
+    top: 18%;
+    left: 5%;
+    transform: rotate(22deg);
+  }
+
+  .charm-flower {
+    width: 82px;
+    bottom: 14%;
+    left: 1.5%;
+    transform: rotate(-8deg);
+  }
+
+  .charm-star-3 {
+    width: 58px;
+    top: 38%;
+    right: 2.5%;
+    transform: rotate(14deg);
+  }
+
+  .charm-star-4 {
+    width: 32px;
+    top: 33%;
+    right: 0.5%;
+    transform: rotate(-18deg);
+  }
+
+  @media (max-width: 860px) {
+    .charm-star-1 { width: 26px; top: 2%; left: 2%; }
+    .charm-star-2 { display: none; }
+    .charm-flower { width: 54px; bottom: 2%; left: 1%; }
+    .charm-star-3 { width: 40px; top: 4%; right: 2%; }
+    .charm-star-4 { display: none; }
+  }
+</style>
+
+<script>
+  function initStickers() {
+    const stickers = document.querySelectorAll<HTMLElement>('[data-sticker]');
+    stickers.forEach((el) => {
+      if (el.dataset.bound === 'true') return;
+      el.dataset.bound = 'true';
+
+      let startX = 0;
+      let startY = 0;
+      let currentX = 0;
+      let currentY = 0;
+      let dragging = false;
+
+      el.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        el.setPointerCapture(e.pointerId);
+        startX = e.clientX - currentX;
+        startY = e.clientY - currentY;
+        el.classList.add('is-dragging');
+      });
+
+      el.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        currentX = e.clientX - startX;
+        currentY = e.clientY - startY;
+        el.style.translate = `${currentX}px ${currentY}px`;
+      });
+
+      const stopDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        el.classList.remove('is-dragging');
+      };
+
+      el.addEventListener('pointerup', stopDrag);
+      el.addEventListener('pointercancel', stopDrag);
+
+      el.addEventListener('dblclick', () => {
+        currentX = 0;
+        currentY = 0;
+        el.style.translate = '0px 0px';
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initStickers);
+</script>

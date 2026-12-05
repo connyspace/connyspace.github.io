@@ -1,0 +1,252 @@
+---
+import { getCollection } from 'astro:content';
+import FanzineLayout from '../../layouts/FanzineLayout.astro';
+import PageCharms from '../../components/PageCharms.astro';
+
+const reviews = (await getCollection('recensioni')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const categories = ['Tutte', 'Serie TV', 'Videogames', 'Film', 'Libri'];
+
+const formatDate = (d: Date) =>
+  d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<FanzineLayout activeNav="recensioni" title="Recensioni — Conny Space">
+  <section class="container rev-header" style="position: relative;">
+    <PageCharms theme="recensioni" />
+    <div class="rev-banner">
+      <div class="rev-banner-inner">
+        <span class="micro-label rev-kicker">CRITICA &amp; OSSESSIONI</span>
+        <h1 class="font-serif rev-title">Recensioni</h1>
+        <p class="rev-lead">
+          Serie TV, videogiochi, film e storie che mi restano addosso a lungo — raccontati con calma, come pagine strappate da una fanzine personale.
+        </p>
+
+        <div class="filter-tabs" role="group" aria-label="Filtra recensioni per categoria">
+          {
+            categories.map((cat, idx) => (
+              <button
+                type="button"
+                class:list={['filter-tab', { 'is-active': idx === 0 }]}
+                data-rev-filter={cat}
+              >
+                {cat}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container rev-list-wrap">
+    <div class="rev-grid" id="reviews-grid">
+      {
+        reviews.map((post, idx) => (
+          <a
+            href={`/recensioni/${post.id}`}
+            class={`rev-card rev-tilt-${idx % 2}`}
+            data-category={post.data.category}
+          >
+            <div class="rev-cover">
+              <img src={post.data.cover} alt={post.data.title} />
+              <span class="rev-cat-label">{post.data.category}</span>
+            </div>
+
+            <div class="rev-card-body">
+              <div class="rev-meta-row">
+                <span class="micro-label">{formatDate(post.data.date)}</span>
+                <span class="rev-stars" aria-label={`Voto ${post.data.rating} su 5`}>
+                  {'★'.repeat(post.data.rating)}{'☆'.repeat(5 - post.data.rating)}
+                </span>
+              </div>
+
+              <h2 class="font-serif rev-card-title">{post.data.title}</h2>
+              <p class="rev-card-excerpt">{post.data.excerpt}</p>
+
+              <span class="btn-editorial">LEGGI L'ARTICOLO</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <p class="empty-msg font-pencil" id="rev-empty" hidden>
+      Ancora nessuna recensione in questa categoria… ma puoi aggiungerne una quando vuoi da /admin! ✎
+    </p>
+  </section>
+</FanzineLayout>
+
+<style>
+  .rev-header {
+    padding-top: 2.2rem;
+  }
+
+  .rev-banner {
+    background: var(--berry);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-paper);
+  }
+
+  .rev-banner-inner {
+    background: var(--sheet-cream);
+    padding: 2rem 2.2rem;
+  }
+
+  .rev-kicker {
+    color: var(--berry);
+  }
+
+  .rev-title {
+    margin: 0.35rem 0 0.5rem;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1;
+  }
+
+  .rev-lead {
+    margin: 0 0 1.45rem;
+    max-width: 640px;
+    font-size: 0.94rem;
+    line-height: 1.62;
+    color: var(--ink-muted);
+  }
+
+  .rev-list-wrap {
+    padding-top: 2.8rem;
+  }
+
+  .rev-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 2.2rem;
+  }
+
+  .rev-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--sheet-cream);
+    text-decoration: none;
+    box-shadow: var(--shadow-paper);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .rev-tilt-0 { transform: rotate(-0.8deg); }
+  .rev-tilt-1 { transform: rotate(0.8deg); }
+
+  .rev-card:hover {
+    transform: translateY(-4px) rotate(0deg);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .rev-card.is-hidden {
+    display: none;
+  }
+
+  .rev-cover {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    padding: 0.65rem 0.65rem 0;
+    background: #FFFFFF;
+  }
+
+  .rev-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .rev-cat-label {
+    position: absolute;
+    bottom: 14px;
+    right: 16px;
+    background: var(--sheet-cream);
+    color: var(--ink);
+    padding: 0.25rem 0.65rem;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.14);
+  }
+
+  .rev-card-body {
+    padding: 1.45rem 1.5rem 1.65rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    flex: 1;
+  }
+
+  .rev-meta-row {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .rev-stars {
+    color: var(--berry);
+    letter-spacing: 0.08em;
+    font-size: 0.85rem;
+  }
+
+  .rev-card-title {
+    margin: 0;
+    font-size: 1.7rem;
+    font-weight: 600;
+    line-height: 1.14;
+  }
+
+  .rev-card-excerpt {
+    margin: 0 0 0.7rem;
+    font-size: 0.88rem;
+    line-height: 1.62;
+    color: var(--ink-muted);
+    flex: 1;
+  }
+
+  .empty-msg {
+    margin: 2.2rem 0;
+    font-size: 1.75rem;
+    text-align: center;
+    background: var(--card-blue);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-paper);
+  }
+</style>
+
+<script>
+  function initReviewFilters() {
+    const btns = document.querySelectorAll<HTMLButtonElement>('[data-rev-filter]');
+    const cards = document.querySelectorAll<HTMLElement>('#reviews-grid .rev-card');
+    const emptyMsg = document.getElementById('rev-empty');
+
+    btns.forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.revFilter || 'Tutte';
+        btns.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+
+        let visible = 0;
+        cards.forEach((card) => {
+          const match = target === 'Tutte' || card.dataset.category === target;
+          card.classList.toggle('is-hidden', !match);
+          if (match) visible++;
+        });
+
+        if (emptyMsg) {
+          emptyMsg.toggleAttribute('hidden', visible > 0);
+        }
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initReviewFilters);
+</script>

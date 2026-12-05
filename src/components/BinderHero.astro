@@ -1,0 +1,493 @@
+---
+import DraggableStickers from './DraggableStickers.astro';
+import site from '../data/site.json';
+---
+
+<section class="hero-scrapbook">
+  <div class="container hero-stage">
+    <DraggableStickers />
+
+    <!-- Borderless Dusty Pink Manila Folder -->
+    <div class="manila-folder">
+      <!-- Realistic folder top tab & cut -->
+      <div class="folder-top-tab" aria-hidden="true"></div>
+
+      <div class="folder-collage">
+        <!-- Peeking Left: Tilted Painting Photo + Pensieri Note -->
+        <div class="left-cluster">
+          <a href="/arte" class="tilted-photo" title="Esplora i Dipinti Confusi">
+            <img
+              src="/uploads/paintings/dipinto-01-capra.jpg"
+              alt="Abstract Goat Art — dipinto di Conny"
+            />
+          </a>
+
+          <a href="/pensieri" class="peeking-pensieri-note" title="Vai ai Pensieri sparsi">
+            <span class="pensieri-kicker">PENSIERI</span>
+            <span class="pensieri-hand font-pencil">appunti sparsi &amp; zibaldone →</span>
+          </a>
+        </div>
+
+        <!-- Center: Punched Loose-Leaf Sheet with Hairline Printed Table & Pencil Handwriting -->
+        <div class="loose-leaf binder-holes">
+          <p class="sheet-heading">
+            WELCOME<br />
+            TO THE WORLD OF
+          </p>
+
+          <div class="hairline-form" aria-label={`Scheda personale di ${site.name}`}>
+            <div class="form-cell form-full">
+              <span class="cell-label">NOME</span>
+              <span class="cell-value font-pencil">{site.name}</span>
+            </div>
+
+            <div class="form-cell form-full">
+              <span class="cell-label">STUDI &amp; FORMAZIONE</span>
+              <span class="cell-value font-pencil">{site.studies}</span>
+            </div>
+
+            <div class="form-cell form-full">
+              <span class="cell-label">COSA FACCIO</span>
+              <span class="cell-value font-pencil">{site.whatIDo}</span>
+            </div>
+
+            <div class="form-split">
+              <div class="form-cell">
+                <span class="cell-label">DOVE SONO</span>
+                <span class="cell-value font-pencil">{site.location}</span>
+              </div>
+              <div class="form-cell">
+                <span class="cell-label">ACQUARIO</span>
+                <span class="cell-value font-pencil">{site.aquarium}</span>
+              </div>
+            </div>
+
+            <div class="form-bottom-row">
+              <div class="form-cell">
+                <span class="cell-label">MEZZI CREATIVI</span>
+                <span class="cell-value font-pencil">{site.creativeMedium}</span>
+              </div>
+              <div class="stamp-cell">
+                <span class="cell-label">TIMBRO POSTALE</span>
+                <img
+                  src="/graphics/stamp-napoli.svg"
+                  alt="Timbro Conny.space Napoli ABANA"
+                  class="ink-stamp"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top-Right Overlapping Paperclipped Polaroid + Peeking Olive/Berry Accents -->
+        <div class="right-cluster">
+          <div class="polaroid-clip-wrap">
+            <img src="/graphics/paperclip.svg" alt="" class="wire-clip" />
+            <a href="/chi-sono" class="portrait-polaroid" title={`Chi sono — ${site.name}`}>
+              <img
+                src={site.portrait}
+                alt={`Ritratto di ${site.name}`}
+              />
+            </a>
+          </div>
+
+          <a href="/acquario" class="peeking-berry-strip" title="Vai al Diario dell'Acquario">
+            <span class="strip-label">ACQUARIO</span>
+            <img src="/uploads/misc/acquario-betta.jpg" alt="Acquario con Betta" />
+          </a>
+
+          <a href="/progetti" class="peeking-olive-card" title="Progetti Accademici ABANA">
+            <span class="olive-emboss font-serif">ABANA • Progetti</span>
+          </a>
+
+          <a href="/ricette" class="peeking-ricette-card" title="Vai alle Ricette Senza Glutine">
+            <img src="/graphics/charm-teacup.svg" alt="" class="ricette-mini-cup" />
+            <div class="ricette-mini-copy">
+              <span class="ricette-mini-label">RICETTE GF</span>
+              <span class="ricette-mini-hand font-pencil">senza glutine →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <p class="desk-hint font-pencil">
+      psst — puoi trascinare le stelline d'argento e il fiore sulla scrivania ✦
+    </p>
+  </div>
+</section>
+
+<style>
+  .hero-scrapbook {
+    padding: 2.2rem 0 1.8rem;
+    position: relative;
+  }
+
+  .hero-stage {
+    position: relative;
+    padding-top: 1.8rem;
+  }
+
+  .manila-folder {
+    position: relative;
+    background: var(--folder-pink);
+    border-radius: 16px;
+    padding: 2.1rem 2rem 2.3rem;
+    box-shadow: var(--shadow-lift);
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .folder-top-tab {
+    position: absolute;
+    top: -22px;
+    left: 28px;
+    width: 240px;
+    height: 26px;
+    background: var(--folder-pink);
+    border-radius: 12px 12px 0 0;
+  }
+
+  .folder-collage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .folder-collage {
+      grid-template-columns: 240px 1fr 220px;
+      gap: 0;
+      min-height: 490px;
+    }
+  }
+
+  /* Left Cluster */
+  .left-cluster {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tilted-photo {
+    display: block;
+    width: 235px;
+    background: #FFFFFF;
+    padding: 0.45rem;
+    box-shadow: var(--shadow-photo);
+    transform: rotate(-4.5deg);
+    transition: transform 0.25s ease;
+    position: relative;
+    z-index: 3;
+  }
+
+  .tilted-photo:hover {
+    transform: rotate(-1.5deg) scale(1.03);
+    z-index: 15;
+  }
+
+  .tilted-photo img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .peeking-pensieri-note {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    width: 196px;
+    margin-top: 2.6rem;
+    background: var(--sheet-cream);
+    border-top: 8px solid rgba(227, 155, 176, 0.65);
+    padding: 0.75rem 0.9rem 0.85rem;
+    box-shadow: var(--shadow-paper);
+    text-decoration: none;
+    transform: rotate(-3.5deg) translate(-4px, 0);
+    position: relative;
+    z-index: 5;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .peeking-pensieri-note:hover {
+    transform: rotate(0deg) translate(-4px, -4px) scale(1.04);
+    box-shadow: var(--shadow-lift);
+    z-index: 16;
+  }
+
+  .pensieri-kicker {
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--berry);
+  }
+
+  .pensieri-hand {
+    font-size: 1.38rem;
+    line-height: 1.05;
+    color: var(--pencil);
+  }
+
+  @media (max-width: 899px) {
+    .peeking-pensieri-note {
+      transform: rotate(-2deg);
+      margin-top: 1.6rem;
+    }
+    .peeking-pensieri-note:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+  }
+
+  /* Center Punched Loose-Leaf Sheet */
+  .loose-leaf {
+    position: relative;
+    z-index: 6;
+    background: var(--sheet-cream);
+    padding: 2rem 1.8rem 1.8rem 3.1rem;
+    box-shadow: var(--shadow-lift);
+    transform: rotate(-0.6deg);
+    max-width: 470px;
+    width: 100%;
+    margin: 0 auto;
+    --hole-bg: var(--folder-pink);
+  }
+
+  .sheet-heading {
+    margin: 0 0 1.4rem;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .hairline-form {
+    border: 1px solid rgba(35, 31, 29, 0.36);
+  }
+
+  .form-cell {
+    padding: 0.42rem 0.6rem 0.35rem;
+    border-bottom: 1px solid rgba(35, 31, 29, 0.32);
+    display: flex;
+    flex-direction: column;
+    gap: 0.08rem;
+  }
+
+  .form-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-split .form-cell:first-child {
+    border-right: 1px solid rgba(35, 31, 29, 0.32);
+  }
+
+  .form-bottom-row {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+  }
+
+  .form-bottom-row .form-cell {
+    border-bottom: none;
+    border-right: 1px solid rgba(35, 31, 29, 0.32);
+  }
+
+  .stamp-cell {
+    padding: 0.35rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cell-label {
+    font-family: var(--font-sans);
+    font-size: 0.52rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .cell-value {
+    font-size: 1.48rem;
+    line-height: 1.05;
+    color: var(--pencil);
+  }
+
+  .ink-stamp {
+    width: 82px;
+    height: auto;
+    transform: rotate(-10deg);
+    margin-top: 0.1rem;
+  }
+
+  /* Right Cluster */
+  .right-cluster {
+    position: relative;
+    z-index: 8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .polaroid-clip-wrap {
+    position: relative;
+    transform: rotate(6.5deg);
+    transition: transform 0.25s ease;
+  }
+
+  @media (min-width: 900px) {
+    .polaroid-clip-wrap {
+      transform: rotate(7deg) translate(-34px, -38px);
+    }
+  }
+
+  .polaroid-clip-wrap:hover {
+    transform: rotate(2deg) scale(1.03);
+    z-index: 16;
+  }
+
+  .wire-clip {
+    position: absolute;
+    top: -28px;
+    right: 26px;
+    width: 28px;
+    z-index: 12;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
+  }
+
+  .portrait-polaroid {
+    display: block;
+    width: 220px;
+    background: #FFFFFF;
+    padding: 0.6rem 0.6rem 1.85rem;
+    box-shadow: var(--shadow-photo);
+  }
+
+  .portrait-polaroid img {
+    width: 100%;
+    aspect-ratio: 4 / 3.7;
+    object-fit: cover;
+  }
+
+  .peeking-berry-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    width: 132px;
+    background: var(--paper-ivory);
+    padding: 0.45rem;
+    box-shadow: var(--shadow-paper);
+    text-decoration: none;
+    transform: rotate(-3deg);
+    transition: transform 0.2s ease;
+  }
+
+  .peeking-berry-strip:hover {
+    transform: rotate(0deg) scale(1.04);
+  }
+
+  .strip-label {
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--berry);
+  }
+
+  .peeking-berry-strip img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .peeking-olive-card {
+    display: block;
+    width: 156px;
+    background: var(--olive-card);
+    color: rgba(250, 247, 240, 0.88);
+    padding: 1.05rem 0.9rem;
+    text-decoration: none;
+    box-shadow: var(--shadow-paper);
+    transform: rotate(-3.5deg);
+    transition: transform 0.2s ease;
+  }
+
+  .peeking-olive-card:hover {
+    transform: rotate(0deg) translateY(-2px);
+  }
+
+  .olive-emboss {
+    font-size: 0.95rem;
+    font-style: italic;
+    letter-spacing: 0.04em;
+  }
+
+  .peeking-ricette-card {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: 184px;
+    margin-top: 0.35rem;
+    background: var(--sheet-cream);
+    border-left: 4px solid var(--sage-card);
+    padding: 0.55rem 0.7rem;
+    text-decoration: none;
+    box-shadow: var(--shadow-paper);
+    transform: rotate(2.5deg);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .peeking-ricette-card:hover {
+    transform: rotate(0deg) translateY(-3px) scale(1.03);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .ricette-mini-cup {
+    width: 38px;
+    height: auto;
+    flex-shrink: 0;
+  }
+
+  .ricette-mini-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.05rem;
+  }
+
+  .ricette-mini-label {
+    font-size: 0.54rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--olive-deep);
+  }
+
+  .ricette-mini-hand {
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--pencil);
+  }
+
+  .desk-hint {
+    text-align: center;
+    margin: 1.1rem 0 0;
+    font-size: 1.3rem;
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 600px) {
+    .manila-folder {
+      padding: 1.1rem;
+    }
+    .loose-leaf {
+      padding: 1.35rem 1rem 1.25rem 2.2rem;
+    }
+  }
+</style>

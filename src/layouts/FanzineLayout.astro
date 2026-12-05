@@ -1,0 +1,422 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import site from '../data/site.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+  activeNav?: 'home' | 'arte' | 'recensioni' | 'acquario' | 'ricette' | 'progetti' | 'pensieri' | 'chi-sono';
+}
+
+const {
+  title = 'Conny Space — Archivio & Fanzine Personale',
+  description = 'Lo spazio creativo di Conny: dipinti confusi, sketch, recensioni, diario dell\'acquario, progetti accademici e pensieri liberi da Napoli.',
+  activeNav = 'home',
+} = Astro.props;
+
+const leftNav = [
+  { id: 'home', label: 'HOME', href: '/' },
+  { id: 'arte', label: 'ARTE', href: '/arte' },
+  { id: 'recensioni', label: 'RECENSIONI', href: '/recensioni' },
+  { id: 'acquario', label: 'ACQUARIO', href: '/acquario' },
+] as const;
+
+const rightNav = [
+  { id: 'ricette', label: 'RICETTE', href: '/ricette' },
+  { id: 'progetti', label: 'PROGETTI', href: '/progetti' },
+  { id: 'pensieri', label: 'PENSIERI', href: '/pensieri' },
+  { id: 'chi-sono', label: 'CHI SONO', href: '/chi-sono' },
+] as const;
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/graphics/sticker-star.svg" />
+    <ClientRouter />
+    <script is:inline>
+      if (window.location.hash && window.location.hash.includes('token=')) {
+        var s = document.createElement('script');
+        s.src = 'https://identity.netlify.com/v1/netlify-identity-widget.js';
+        s.onload = function () {
+          if (window.netlifyIdentity) {
+            window.netlifyIdentity.on('init', function (user) {
+              if (!user) {
+                window.netlifyIdentity.on('login', function () {
+                  document.location.href = '/admin/index.html';
+                });
+              }
+            });
+          }
+        };
+        document.head.appendChild(s);
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Symmetrical Delicate Editorial Header -->
+    <header class="site-header">
+      <div class="container header-grid">
+        <nav class="nav-group nav-left" aria-label="Menu sinistro">
+          {
+            leftNav.map((item) => (
+              <a
+                href={item.href}
+                class:list={['nav-link', { 'is-active': activeNav === item.id }]}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+
+        <a href="/" class="brand-center" aria-label="Conny Space Home">
+          <span class="brand-script font-script">Conny Space</span>
+        </a>
+
+        <nav class="nav-group nav-right" aria-label="Menu destro">
+          {
+            rightNav.map((item) => (
+              <a
+                href={item.href}
+                class:list={['nav-link', { 'is-active': activeNav === item.id }]}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <!-- Olive Moss Editorial Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-col">
+          <p class="footer-script font-script">Conny Space</p>
+          <p class="footer-desc">
+            Quaderno d'artista, archivio visivo, recensioni sincere e vita d'acquario dall'Accademia di Belle Arti di Napoli.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-heading">INFO &amp; COMMISSIONI</p>
+          <p class="footer-desc">
+            Nessuno shop automatico al momento — scrivimi direttamente per dipinti disponibili, illustrazioni o chiacchiere creative.
+          </p>
+          <div class="footer-contact-links">
+            <a href={`mailto:${site.email}`} class="footer-link">
+              {site.email}
+            </a>
+            <a
+              href={site.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link"
+            >
+              Instagram {site.instagramHandle} ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-heading">SEZIONI</p>
+          <ul class="footer-nav-list">
+            <li><a href="/">Home</a></li>
+            <li><a href="/arte">Arte &amp; Sketch</a></li>
+            <li><a href="/recensioni">Recensioni</a></li>
+            <li><a href="/acquario">Diario Acquario</a></li>
+            <li><a href="/ricette">Ricette senza glutine</a></li>
+            <li><a href="/progetti">Progetti Accademici</a></li>
+            <li><a href="/pensieri">Pensieri</a></li>
+            <li><a href="/chi-sono">Chi sono &amp; Contatti</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <span>© 2026 Conny.space — Napoli</span>
+        <div class="footer-right-tools">
+          <span class="visit-counter" title="Contatore visite della fanzine">
+            VISITE № <strong id="visit-count">00001</strong>
+          </span>
+          <a href="/admin/index.html" class="admin-link" data-astro-reload>Area Conny ✎</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      async function updateVisitCounter() {
+        const el = document.getElementById('visit-count');
+        if (!el) return;
+
+        const formatCount = (n: number) => String(Math.max(1, n)).padStart(5, '0');
+        const alreadyCounted = sessionStorage.getItem('conny_visit_counted') === '1';
+        const endpoint = alreadyCounted
+          ? 'https://api.counterapi.dev/v1/connyspace-fanzine/visits'
+          : 'https://api.counterapi.dev/v1/connyspace-fanzine/visits/up';
+
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 4000);
+          const res = await fetch(endpoint, { signal: controller.signal });
+          clearTimeout(timer);
+
+          if (res.ok) {
+            const data = await res.json();
+            if (typeof data?.count === 'number') {
+              sessionStorage.setItem('conny_visit_counted', '1');
+              localStorage.setItem('conny_local_visits', String(data.count));
+              el.textContent = formatCount(data.count);
+              return;
+            }
+          }
+        } catch {
+          // Silent local fallback if offline or blocked
+        }
+
+        let localCount = parseInt(localStorage.getItem('conny_local_visits') || '1', 10);
+        if (!alreadyCounted) {
+          localCount = Number.isFinite(localCount) ? localCount + 1 : 1;
+          localStorage.setItem('conny_local_visits', String(localCount));
+          sessionStorage.setItem('conny_visit_counted', '1');
+        }
+        el.textContent = formatCount(localCount);
+      }
+
+      document.addEventListener('astro:page-load', updateVisitCounter);
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(241, 237, 224, 0.92);
+    backdrop-filter: blur(8px);
+    padding: 1.05rem 0 0.85rem;
+    border-bottom: 1px solid rgba(35, 31, 29, 0.08);
+  }
+
+  .header-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    flex-wrap: wrap;
+  }
+
+  .nav-left {
+    justify-content: flex-start;
+  }
+
+  .nav-right {
+    justify-content: flex-end;
+  }
+
+  .nav-link {
+    font-family: var(--font-sans);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+    opacity: 0.72;
+    position: relative;
+    padding: 0.2rem 0;
+    white-space: nowrap;
+    transition: opacity 0.18s ease;
+  }
+
+  .nav-link:hover,
+  .nav-link.is-active {
+    opacity: 1;
+  }
+
+  .nav-link.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background: var(--berry);
+  }
+
+  .brand-center {
+    text-decoration: none;
+    text-align: center;
+    padding: 0 0.5rem;
+  }
+
+  .brand-script {
+    font-size: clamp(2.25rem, 3.8vw, 3.1rem);
+    line-height: 0.85;
+    color: var(--ink);
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 960px) {
+    .header-grid {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 0.6rem;
+    }
+    .brand-center {
+      order: -1;
+    }
+    .nav-left,
+    .nav-right {
+      justify-content: center;
+      gap: 0.9rem 1.1rem;
+    }
+  }
+
+  /* Olive Moss Footer */
+  .site-footer {
+    margin-top: 5rem;
+    background: var(--olive);
+    color: var(--paper-ivory);
+    padding: 3.2rem 0 1.8rem;
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 2.2rem;
+    padding-bottom: 2.2rem;
+    border-bottom: 1px solid rgba(250, 247, 240, 0.22);
+  }
+
+  .footer-script {
+    font-size: 2.8rem;
+    line-height: 0.9;
+    margin: 0 0 0.75rem;
+    color: var(--paper-ivory);
+  }
+
+  .footer-heading {
+    margin: 0 0 0.85rem;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--card-blue);
+  }
+
+  .footer-desc {
+    margin: 0 0 0.9rem;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: rgba(250, 247, 240, 0.88);
+  }
+
+  .footer-contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    align-items: flex-start;
+  }
+
+  .footer-link {
+    font-size: 0.86rem;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(250, 247, 240, 0.4);
+    padding-bottom: 1px;
+    transition: opacity 0.15s ease;
+  }
+
+  .footer-link:hover {
+    opacity: 0.78;
+  }
+
+  .footer-nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem 1rem;
+  }
+
+  .footer-nav-list a {
+    font-size: 0.86rem;
+    text-decoration: none;
+    color: rgba(250, 247, 240, 0.88);
+  }
+
+  .footer-nav-list a:hover {
+    text-decoration: underline;
+  }
+
+  .footer-bottom {
+    padding-top: 1.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(250, 247, 240, 0.78);
+  }
+
+  .footer-right-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .visit-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    background: var(--sheet-cream);
+    color: var(--ink);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+    transform: rotate(-1deg);
+  }
+
+  .visit-counter strong {
+    font-variant-numeric: tabular-nums;
+    color: var(--berry);
+    font-weight: 700;
+  }
+
+  .admin-link {
+    text-decoration: none;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid rgba(250, 247, 240, 0.35);
+    color: var(--paper-ivory);
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .admin-link:hover {
+    background: var(--paper-ivory);
+    color: var(--olive-deep);
+  }
+</style>

@@ -1,0 +1,276 @@
+---
+import FanzineLayout from '../layouts/FanzineLayout.astro';
+import PageCharms from '../components/PageCharms.astro';
+import site from '../data/site.json';
+---
+
+<FanzineLayout activeNav="chi-sono" title="Chi sono & Contatti — Conny Space">
+  <section class="container about-wrap" style="position: relative;">
+    <PageCharms theme="chi-sono" />
+    <div class="about-grid">
+      <!-- Left: Portrait Polaroid with Paperclip + Sage Index Note -->
+      <div class="about-left">
+        <div class="polaroid-wrap">
+          <img src="/graphics/paperclip.svg" alt="" class="about-clip" />
+          <figure class="about-polaroid">
+            <img
+              src={site.portrait}
+              alt={`Ritratto di ${site.name}`}
+            />
+            <figcaption class="font-pencil">{site.name} • Napoli</figcaption>
+          </figure>
+        </div>
+
+        <div class="likes-card">
+          <p class="micro-label likes-head">COSE CHE AMO</p>
+          <ul class="font-pencil likes-list">
+            {site.likes.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right: Punched Loose-Leaf Bio Sheet + Powder Blue Postcard -->
+      <div class="about-right">
+        <div class="bio-folder">
+          <div class="bio-sheet binder-holes">
+            <span class="micro-label">BIOGRAFIA • CONNY.SPACE</span>
+            <h1 class="font-serif bio-title">{site.bioTitle}</h1>
+
+            <div class="editorial-prose bio-text">
+              <p>{site.bioParagraph1}</p>
+              <p>{site.bioParagraph2}</p>
+              <p class="font-script bio-sign">{site.bioSign}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Powder Blue Postcard: Info & Commissioni (NO shop/cart) -->
+        <div class="postcard">
+          <div class="postcard-left">
+            <span class="micro-label">SCRIVIMI</span>
+            <h2 class="font-serif postcard-title">Info, chiacchiere &amp; commissioni</h2>
+            <p class="postcard-text">
+              Al momento non c'è uno shop online attivo sul sito, ma se ti sei innamorato di un dipinto, vuoi chiedermi un'illustrazione su commissione o semplicemente fare due chiacchiere d'arte, scrivimi direttamente qui:
+            </p>
+            <div class="postcard-actions">
+              <a href={`mailto:${site.email}`} class="btn-editorial">
+                {site.email.toUpperCase()}
+              </a>
+              <a
+                href={site.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-editorial"
+              >
+                INSTAGRAM {site.instagramHandle.toUpperCase()} ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="postcard-stamp-area" aria-hidden="true">
+            <img src="/graphics/stamp-napoli.svg" alt="" class="postcard-stamp" />
+            <div class="postcard-lines">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</FanzineLayout>
+
+<style>
+  .about-wrap {
+    padding-top: 2.6rem;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 840px) {
+    .about-grid {
+      grid-template-columns: 0.78fr 1.22fr;
+    }
+  }
+
+  .about-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2.1rem;
+    align-items: center;
+  }
+
+  .polaroid-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 310px;
+  }
+
+  .about-clip {
+    position: absolute;
+    top: -24px;
+    right: 28px;
+    width: 28px;
+    z-index: 6;
+    transform: rotate(7deg);
+    pointer-events: none;
+  }
+
+  .about-polaroid {
+    margin: 0;
+    background: #FFFFFF;
+    padding: 0.75rem 0.75rem 1.35rem;
+    box-shadow: var(--shadow-photo);
+    transform: rotate(-2deg);
+  }
+
+  .about-polaroid img {
+    width: 100%;
+    aspect-ratio: 4 / 4.4;
+    object-fit: cover;
+  }
+
+  .about-polaroid figcaption {
+    text-align: center;
+    margin-top: 0.65rem;
+    font-size: 1.65rem;
+    color: var(--pencil);
+  }
+
+  .likes-card {
+    width: 100%;
+    max-width: 310px;
+    background: var(--sage-card);
+    padding: 1.65rem 1.55rem;
+    box-shadow: var(--shadow-paper);
+    transform: rotate(1.6deg);
+  }
+
+  .likes-head {
+    margin: 0 0 0.6rem;
+    color: var(--ink);
+  }
+
+  .likes-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    font-size: 1.55rem;
+    line-height: 1.32;
+    color: var(--ink);
+  }
+
+  .about-right {
+    display: flex;
+    flex-direction: column;
+    gap: 2.2rem;
+  }
+
+  .bio-folder {
+    background: var(--folder-pink);
+    padding: 1.3rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-paper);
+  }
+
+  .bio-sheet {
+    background: var(--sheet-cream);
+    padding: 2rem 2rem 1.9rem 3.2rem;
+    box-shadow: var(--shadow-paper);
+    --hole-bg: var(--folder-pink);
+  }
+
+  .bio-title {
+    margin: 0.45rem 0 1.25rem;
+    font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.12;
+  }
+
+  .bio-sign {
+    font-size: 2.25rem;
+    color: var(--berry);
+    margin: 1rem 0 0;
+  }
+
+  .postcard {
+    background: var(--card-blue);
+    padding: 1.85rem;
+    box-shadow: var(--shadow-lift);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .postcard {
+      grid-template-columns: 1fr 150px;
+    }
+  }
+
+  .postcard-title {
+    margin: 0.35rem 0 0.55rem;
+    font-size: 2rem;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.08;
+  }
+
+  .postcard-text {
+    margin: 0 0 1.25rem;
+    line-height: 1.6;
+    font-size: 0.9rem;
+    color: rgba(35, 31, 29, 0.85);
+  }
+
+  .postcard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .postcard-stamp-area {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-left: 1px solid rgba(35, 31, 29, 0.22);
+    padding-left: 1rem;
+  }
+
+  .postcard-stamp {
+    width: 92px;
+    transform: rotate(8deg);
+  }
+
+  .postcard-lines {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding-bottom: 0.4rem;
+  }
+
+  .postcard-lines span {
+    display: block;
+    height: 1px;
+    background: rgba(35, 31, 29, 0.28);
+  }
+
+  @media (max-width: 639px) {
+    .postcard-stamp-area {
+      display: none;
+    }
+    .bio-sheet {
+      padding: 1.4rem 1.2rem 1.4rem 2.3rem;
+    }
+  }
+</style>

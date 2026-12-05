@@ -1,0 +1,250 @@
+---
+import { getCollection } from 'astro:content';
+import FanzineLayout from '../../layouts/FanzineLayout.astro';
+import PageCharms from '../../components/PageCharms.astro';
+
+const ricette = (await getCollection('ricette')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const categories = ['Tutte', 'Dolci', 'Salati', 'Colazione', 'Veloci'];
+---
+
+<FanzineLayout activeNav="ricette" title="Ricette Senza Glutine — Conny Space">
+  <section class="container rec-header" style="position: relative;">
+    <PageCharms theme="ricette" />
+
+    <div class="recipe-box-hero">
+      <div class="recipe-box-inner">
+        <span class="micro-label gf-badge">100% SENZA GLUTINE • RICETTARIO</span>
+        <h1 class="font-serif rec-title">Ricette Senza Glutine</h1>
+        <p class="rec-lead">
+          Il mio piccolo schedario di cucina: ricette testate senza glutine, colazioni veloci, dolci morbidi e piatti semplici da rifare senza stress.
+        </p>
+
+        <div class="filter-tabs" role="group" aria-label="Filtra ricette per categoria">
+          {
+            categories.map((cat, idx) => (
+              <button
+                type="button"
+                class:list={['filter-tab', { 'is-active': idx === 0 }]}
+                data-recipe-filter={cat}
+              >
+                {cat}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container rec-grid-wrap">
+    <div class="rec-grid" id="recipes-grid">
+      {
+        ricette.map((item, idx) => (
+          <a
+            href={`/ricette/${item.id}`}
+            class={`recipe-card ruled-paper rec-tilt-${idx % 3}`}
+            data-category={item.data.category}
+          >
+            <div class="recipe-top-bar">
+              <span class="paper-badge">{item.data.category}</span>
+              <span class="micro-label">⏱ {item.data.prepTime}</span>
+            </div>
+
+            {item.data.image && (
+              <div class="recipe-thumb">
+                <img src={item.data.image} alt={item.data.title} loading="lazy" />
+              </div>
+            )}
+
+            <h2 class="font-serif recipe-title">{item.data.title}</h2>
+            <p class="recipe-summary">{item.data.summary}</p>
+
+            {item.data.glutenFreeNote && (
+              <p class="gf-note font-pencil">✦ {item.data.glutenFreeNote}</p>
+            )}
+
+            <div class="recipe-footer">
+              <span class="micro-label">
+                {item.data.ingredients.length} ingredienti
+              </span>
+              <span class="btn-editorial">APRI RICETTA</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <p class="empty-msg font-pencil" id="recipe-empty" hidden>
+      Ancora nessuna ricetta in questa categoria… ma puoi aggiungerne una quando vuoi da /admin! ✎
+    </p>
+  </section>
+</FanzineLayout>
+
+<style>
+  .rec-header {
+    padding-top: 2.2rem;
+  }
+
+  .recipe-box-hero {
+    background: var(--card-blue);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-paper);
+  }
+
+  .recipe-box-inner {
+    background: var(--sheet-cream);
+    padding: 2rem 2.2rem;
+  }
+
+  .gf-badge {
+    color: var(--olive-deep);
+  }
+
+  .rec-title {
+    margin: 0.35rem 0 0.5rem;
+    font-size: clamp(2.3rem, 5vw, 3.5rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1;
+  }
+
+  .rec-lead {
+    margin: 0 0 1.45rem;
+    max-width: 640px;
+    font-size: 0.94rem;
+    line-height: 1.62;
+    color: var(--ink-muted);
+  }
+
+  .rec-grid-wrap {
+    padding-top: 2.8rem;
+  }
+
+  .rec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+    gap: 2.2rem 1.85rem;
+    align-items: start;
+  }
+
+  .recipe-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 1.55rem 1.6rem 1.65rem;
+    text-decoration: none;
+    box-shadow: var(--shadow-paper);
+    border-top: 6px solid var(--sage-card);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .rec-tilt-0 { transform: rotate(-0.9deg); }
+  .rec-tilt-1 { transform: rotate(0.9deg); }
+  .rec-tilt-2 { transform: rotate(-0.5deg); }
+
+  .recipe-card:hover {
+    transform: translateY(-4px) rotate(0deg);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .recipe-card.is-hidden {
+    display: none;
+  }
+
+  .recipe-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .recipe-thumb {
+    background: #FFFFFF;
+    padding: 0.45rem;
+    box-shadow: var(--shadow-photo);
+    margin: 0.2rem 0;
+  }
+
+  .recipe-thumb img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .recipe-title {
+    margin: 0.25rem 0 0;
+    font-size: 1.75rem;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.12;
+  }
+
+  .recipe-summary {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+  }
+
+  .gf-note {
+    margin: 0;
+    font-size: 1.38rem;
+    line-height: 1.1;
+    color: var(--olive-deep);
+  }
+
+  .recipe-footer {
+    margin-top: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(35, 31, 29, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .empty-msg {
+    margin: 2.2rem 0;
+    font-size: 1.75rem;
+    text-align: center;
+    background: var(--card-blue);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-paper);
+  }
+</style>
+
+<script>
+  function initRecipeFilters() {
+    const btns = document.querySelectorAll<HTMLButtonElement>('[data-recipe-filter]');
+    const cards = document.querySelectorAll<HTMLElement>('#recipes-grid .recipe-card');
+    const emptyMsg = document.getElementById('recipe-empty');
+
+    btns.forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.recipeFilter || 'Tutte';
+        btns.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+
+        let visible = 0;
+        cards.forEach((card) => {
+          const match = target === 'Tutte' || card.dataset.category === target;
+          card.classList.toggle('is-hidden', !match);
+          if (match) visible++;
+        });
+
+        if (emptyMsg) {
+          emptyMsg.toggleAttribute('hidden', visible > 0);
+        }
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initRecipeFilters);
+</script>

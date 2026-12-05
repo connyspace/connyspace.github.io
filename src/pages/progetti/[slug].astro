@@ -1,0 +1,136 @@
+---
+import { getCollection, render } from 'astro:content';
+import FanzineLayout from '../../layouts/FanzineLayout.astro';
+
+export async function getStaticPaths() {
+  const progetti = await getCollection('progetti');
+  return progetti.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<FanzineLayout
+  activeNav="progetti"
+  title={`${entry.data.title} — Progetti Accademici`}
+  description={entry.data.summary}
+>
+  <article class="container dossier-detail-wrap">
+    <a href="/progetti" class="back-link">← Torna ai dossier</a>
+
+    <div class="manila-dossier">
+      <div class="dossier-tab">{entry.data.course} • {entry.data.year}</div>
+
+      <div class="dossier-sheet binder-holes">
+        <div class="sheet-badges">
+          <span class="paper-badge">{entry.data.course}</span>
+          {entry.data.status && <span class="paper-badge">{entry.data.status}</span>}
+        </div>
+
+        <h1 class="font-serif sheet-title">{entry.data.title}</h1>
+        <p class="sheet-summary">{entry.data.summary}</p>
+
+        <div class="sheet-cover">
+          <img src={entry.data.cover} alt={entry.data.title} />
+        </div>
+
+        <div class="editorial-prose">
+          <Content />
+        </div>
+      </div>
+    </div>
+  </article>
+</FanzineLayout>
+
+<style>
+  .dossier-detail-wrap {
+    padding-top: 2rem;
+    max-width: 840px;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 2.2rem;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink-muted);
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 2px;
+  }
+
+  .manila-dossier {
+    position: relative;
+    background: var(--folder-pink);
+    border-radius: 0 14px 14px 14px;
+    padding: 1.4rem;
+    box-shadow: var(--shadow-lift);
+  }
+
+  .dossier-tab {
+    position: absolute;
+    top: -25px;
+    left: 0;
+    background: var(--folder-pink);
+    border-radius: 10px 10px 0 0;
+    padding: 0.36rem 1.05rem;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .dossier-sheet {
+    background: var(--sheet-cream);
+    padding: clamp(1.4rem, 3.8vw, 2.6rem) clamp(1.4rem, 3.8vw, 2.6rem) clamp(1.6rem, 3.8vw, 2.6rem) 3.2rem;
+    box-shadow: var(--shadow-paper);
+    --hole-bg: var(--folder-pink);
+  }
+
+  .sheet-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .sheet-title {
+    margin: 0 0 0.65rem;
+    font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.04;
+  }
+
+  .sheet-summary {
+    margin: 0 0 1.6rem;
+    color: var(--ink-muted);
+    font-size: 0.98rem;
+    line-height: 1.62;
+  }
+
+  .sheet-cover {
+    margin-bottom: 1.9rem;
+    padding: 0.5rem;
+    background: #FFFFFF;
+    box-shadow: var(--shadow-photo);
+  }
+
+  .sheet-cover img {
+    width: 100%;
+    max-height: 440px;
+    object-fit: cover;
+  }
+
+  @media (max-width: 600px) {
+    .dossier-sheet {
+      padding-left: 2.3rem;
+    }
+  }
+</style>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
+  <g stroke="#5E444D" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" opacity="0.72">
+    <!-- Botanical branch + fine-line Betta silhouette for translucent pink vellum -->
+    <path d="M35 148C56 118 80 92 122 55"/>
+    <path d="M52 126C42 110 32 104 24 108C29 118 39 124 52 126Z"/>
+    <path d="M74 102C90 108 106 104 114 94C99 88 84 92 74 102Z"/>
+    <path d="M92 84C84 66 86 50 96 42C102 54 100 70 92 84Z"/>
+    <circle cx="128" cy="49" r="9"/>
+    <circle cx="128" cy="49" r="3"/>
+    <!-- Delicate betta swirl -->
+    <path d="M110 128C123 117 140 118 148 126C139 134 123 135 110 128Z"/>
+    <path d="M110 128C96 116 78 118 72 128C79 138 97 139 110 128Z"/>
+    <path d="M123 121C124 110 132 106 138 111"/>
+    <path d="M125 133C128 144 137 146 142 140"/>
+    <circle cx="141" cy="125" r="1.2" fill="#5E444D"/>
+  </g>
+</svg>

@@ -1,0 +1,180 @@
+---
+interface Props {
+  theme: 'arte' | 'recensioni' | 'acquario' | 'progetti' | 'pensieri' | 'chi-sono' | 'ricette';
+}
+
+const { theme } = Astro.props;
+
+const charmMap = {
+  arte: [
+    { src: '/graphics/charm-brush.svg', cls: 'pc-top-left pc-w-lg', tilt: '-14deg', label: 'Pennello trascinabile' },
+    { src: '/graphics/sticker-star.svg', cls: 'pc-top-right pc-w-sm', tilt: '16deg', label: 'Stella d\'argento trascinabile' },
+    { src: '/graphics/sticker-flower.svg', cls: 'pc-bottom-right pc-w-md', tilt: '-8deg', label: 'Fiore pressato trascinabile' },
+  ],
+  recensioni: [
+    { src: '/graphics/charm-ticket.svg', cls: 'pc-top-right pc-w-lg', tilt: '10deg', label: 'Biglietto cinema trascinabile' },
+    { src: '/graphics/sticker-star.svg', cls: 'pc-top-left pc-w-sm', tilt: '-12deg', label: 'Stella d\'argento trascinabile' },
+    { src: '/graphics/charm-seal.svg', cls: 'pc-bottom-right pc-w-sm', tilt: '-6deg', label: 'Sigillo trascinabile' },
+  ],
+  acquario: [
+    { src: '/graphics/charm-leaf.svg', cls: 'pc-top-left pc-w-md', tilt: '-10deg', label: 'Foglia acquatica trascinabile' },
+    { src: '/graphics/sticker-star.svg', cls: 'pc-bottom-right pc-w-sm', tilt: '15deg', label: 'Stella d\'argento trascinabile' },
+  ],
+  progetti: [
+    { src: '/graphics/charm-seal.svg', cls: 'pc-top-right pc-w-md', tilt: '8deg', label: 'Sigillo d\'archivio trascinabile' },
+    { src: '/graphics/sticker-star.svg', cls: 'pc-top-left pc-w-sm', tilt: '-16deg', label: 'Stella d\'argento trascinabile' },
+    { src: '/graphics/sticker-flower.svg', cls: 'pc-bottom-right pc-w-md', tilt: '12deg', label: 'Fiore perlato trascinabile' },
+  ],
+  pensieri: [
+    { src: '/graphics/charm-envelope.svg', cls: 'pc-top-right pc-w-lg', tilt: '9deg', label: 'Letterina trascinabile' },
+    { src: '/graphics/sticker-flower.svg', cls: 'pc-top-left pc-w-md', tilt: '-12deg', label: 'Fiore pressato trascinabile' },
+    { src: '/graphics/sticker-star.svg', cls: 'pc-bottom-right pc-w-sm', tilt: '18deg', label: 'Stella d\'argento trascinabile' },
+  ],
+  'chi-sono': [
+    { src: '/graphics/sticker-flower.svg', cls: 'pc-top-left pc-w-md', tilt: '-10deg', label: 'Fiore pressato trascinabile' },
+    { src: '/graphics/sticker-star.svg', cls: 'pc-top-right pc-w-sm', tilt: '14deg', label: 'Stella d\'argento trascinabile' },
+    { src: '/graphics/charm-envelope.svg', cls: 'pc-bottom-right pc-w-md', tilt: '-6deg', label: 'Letterina trascinabile' },
+  ],
+  ricette: [
+    { src: '/graphics/charm-teacup.svg', cls: 'pc-top-right pc-w-lg', tilt: '8deg', label: 'Tazzina illustrata trascinabile' },
+    { src: '/graphics/sticker-flower.svg', cls: 'pc-top-left pc-w-md', tilt: '-10deg', label: 'Fiore pressato trascinabile' },
+    { src: '/graphics/sticker-star.svg', cls: 'pc-bottom-right pc-w-sm', tilt: '16deg', label: 'Stella d\'argento trascinabile' },
+  ],
+} as const;
+
+const charms = charmMap[theme];
+---
+
+<div class="page-charms" aria-hidden="false">
+  {
+    charms.map((c) => (
+      <button
+        type="button"
+        class={`page-charm ${c.cls}`}
+        style={`--charm-tilt: ${c.tilt};`}
+        data-page-charm
+        aria-label={`${c.label} — trascina o doppio clic per rimettere a posto`}
+        title="Trascinami! (Doppio clic per rimettermi a posto)"
+      >
+        <img src={c.src} alt="" draggable="false" />
+      </button>
+    ))
+  }
+</div>
+
+<style>
+  .page-charms {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 25;
+  }
+
+  .page-charm {
+    position: absolute;
+    pointer-events: auto;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    transform: rotate(var(--charm-tilt, 0deg));
+    filter: drop-shadow(0 6px 10px rgba(36, 28, 22, 0.2));
+    transition: transform 0.18s ease, filter 0.18s ease;
+  }
+
+  .page-charm:hover {
+    transform: rotate(var(--charm-tilt, 0deg)) scale(1.08);
+    filter: drop-shadow(0 12px 18px rgba(36, 28, 22, 0.28));
+  }
+
+  .page-charm.is-dragging {
+    cursor: grabbing;
+    transform: scale(1.14) rotate(5deg);
+    filter: drop-shadow(0 16px 24px rgba(36, 28, 22, 0.34));
+    z-index: 80;
+    transition: none;
+  }
+
+  .page-charm img {
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+  }
+
+  .pc-w-sm { width: 42px; }
+  .pc-w-md { width: 68px; }
+  .pc-w-lg { width: 96px; }
+
+  .pc-top-left {
+    top: 10px;
+    left: -14px;
+  }
+
+  .pc-top-right {
+    top: -12px;
+    right: -14px;
+  }
+
+  .pc-bottom-right {
+    bottom: -14px;
+    right: 16px;
+  }
+
+  @media (max-width: 900px) {
+    .pc-w-sm { width: 32px; }
+    .pc-w-md { width: 48px; }
+    .pc-w-lg { width: 68px; }
+    .pc-top-left { top: -10px; left: 4px; }
+    .pc-top-right { top: -14px; right: 4px; }
+    .pc-bottom-right { bottom: -14px; right: 10px; }
+  }
+</style>
+
+<script>
+  function initPageCharms() {
+    document.querySelectorAll<HTMLElement>('[data-page-charm]').forEach((el) => {
+      if (el.dataset.bound === 'true') return;
+      el.dataset.bound = 'true';
+
+      let startX = 0;
+      let startY = 0;
+      let currentX = 0;
+      let currentY = 0;
+      let dragging = false;
+
+      el.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        el.setPointerCapture(e.pointerId);
+        startX = e.clientX - currentX;
+        startY = e.clientY - currentY;
+        el.classList.add('is-dragging');
+      });
+
+      el.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        currentX = e.clientX - startX;
+        currentY = e.clientY - startY;
+        el.style.translate = `${currentX}px ${currentY}px`;
+      });
+
+      const stopDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        el.classList.remove('is-dragging');
+      };
+
+      el.addEventListener('pointerup', stopDrag);
+      el.addEventListener('pointercancel', stopDrag);
+
+      el.addEventListener('dblclick', () => {
+        currentX = 0;
+        currentY = 0;
+        el.style.translate = '0px 0px';
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initPageCharms);
+</script>

@@ -1,0 +1,289 @@
+---
+import { getCollection, render } from 'astro:content';
+import FanzineLayout from '../../layouts/FanzineLayout.astro';
+
+export async function getStaticPaths() {
+  const ricette = await getCollection('ricette');
+  return ricette.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<FanzineLayout
+  activeNav="ricette"
+  title={`${entry.data.title} — Ricette Senza Glutine`}
+  description={entry.data.summary}
+>
+  <article class="container recipe-detail-wrap">
+    <a href="/ricette" class="back-link">← Torna al ricettario</a>
+
+    <div class="recipe-folder">
+      <div class="recipe-sheet binder-holes">
+        <header class="recipe-head">
+          <div class="recipe-badges">
+            <span class="paper-badge">{entry.data.category}</span>
+            <span class="paper-badge">⏱ {entry.data.prepTime}</span>
+            {entry.data.servings && <span class="paper-badge">🍽 {entry.data.servings}</span>}
+            <span class="paper-badge gf-pill">100% Senza Glutine</span>
+          </div>
+
+          <h1 class="font-serif recipe-title">{entry.data.title}</h1>
+          <p class="recipe-summary">{entry.data.summary}</p>
+
+          {entry.data.glutenFreeNote && (
+            <p class="gf-note font-pencil">✦ {entry.data.glutenFreeNote}</p>
+          )}
+        </header>
+
+        {entry.data.image && (
+          <div class="recipe-photo">
+            <img src={entry.data.image} alt={entry.data.title} />
+          </div>
+        )}
+
+        {
+          entry.data.ingredients && entry.data.ingredients.length > 0 && (
+            <aside class="ingredients-card">
+              <div class="ing-head">
+                <p class="micro-label">LISTA INGREDIENTI</p>
+                <span class="ing-hint font-pencil">clicca per spuntare mentre cucini ✓</span>
+              </div>
+              <ul class="ingredients-list">
+                {entry.data.ingredients.map((item) => (
+                  <li>
+                    <button type="button" class="ing-check-btn" data-ingredient-check>
+                      <span class="check-box" aria-hidden="true"></span>
+                      <span class="ing-text">{item}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )
+        }
+
+        <div class="editorial-prose recipe-prose">
+          <Content />
+        </div>
+
+        <footer class="recipe-foot">
+          <span class="font-script sign-off">Conny</span>
+          <a href="/ricette" class="btn-editorial">ALTRE RICETTE</a>
+        </footer>
+      </div>
+    </div>
+  </article>
+</FanzineLayout>
+
+<style>
+  .recipe-detail-wrap {
+    padding-top: 2rem;
+    max-width: 860px;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 1.35rem;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink-muted);
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 2px;
+  }
+
+  .back-link:hover {
+    color: var(--ink);
+  }
+
+  .recipe-folder {
+    background: var(--sage-card);
+    padding: 1.35rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lift);
+  }
+
+  .recipe-sheet {
+    background: var(--sheet-cream);
+    padding: clamp(1.5rem, 4vw, 2.8rem) clamp(1.5rem, 4vw, 2.8rem) clamp(1.7rem, 4vw, 2.8rem) 3.2rem;
+    box-shadow: var(--shadow-paper);
+    --hole-bg: var(--sage-card);
+  }
+
+  .recipe-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .gf-pill {
+    background: rgba(161, 177, 155, 0.35);
+    color: var(--olive-deep);
+  }
+
+  .recipe-title {
+    margin: 0 0 0.65rem;
+    font-size: clamp(2.1rem, 4.8vw, 3.25rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.04;
+  }
+
+  .recipe-summary {
+    margin: 0 0 0.75rem;
+    font-size: 0.98rem;
+    line-height: 1.62;
+    color: var(--ink-muted);
+  }
+
+  .gf-note {
+    margin: 0 0 1.6rem;
+    font-size: 1.48rem;
+    color: var(--olive-deep);
+  }
+
+  .recipe-photo {
+    margin: 0 0 1.9rem;
+    padding: 0.5rem;
+    background: #FFFFFF;
+    box-shadow: var(--shadow-photo);
+    transform: rotate(-0.5deg);
+  }
+
+  .recipe-photo img {
+    width: 100%;
+    max-height: 430px;
+    object-fit: cover;
+  }
+
+  .ingredients-card {
+    background: var(--card-blue);
+    padding: 1.35rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-paper);
+  }
+
+  .ing-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .ing-head .micro-label {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .ing-hint {
+    font-size: 1.28rem;
+    color: var(--pencil);
+  }
+
+  .ingredients-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .ing-check-btn {
+    width: 100%;
+    text-align: left;
+    background: rgba(250, 247, 240, 0.55);
+    border: none;
+    padding: 0.5rem 0.7rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    color: var(--ink);
+    transition: background-color 0.16s ease, opacity 0.16s ease;
+  }
+
+  .ing-check-btn:hover {
+    background: rgba(250, 247, 240, 0.88);
+  }
+
+  .check-box {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    border: 1px solid rgba(35, 31, 29, 0.48);
+    background: #FFFFFF;
+    position: relative;
+  }
+
+  .ing-check-btn.is-checked {
+    opacity: 0.58;
+  }
+
+  .ing-check-btn.is-checked .ing-text {
+    text-decoration: line-through;
+  }
+
+  .ing-check-btn.is-checked .check-box {
+    background: var(--olive);
+    border-color: var(--olive);
+  }
+
+  .ing-check-btn.is-checked .check-box::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 1px;
+    width: 4px;
+    height: 8px;
+    border: solid #FFFFFF;
+    border-width: 0 1.6px 1.6px 0;
+    transform: rotate(45deg);
+  }
+
+  .recipe-foot {
+    margin-top: 2.5rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid rgba(35, 31, 29, 0.14);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .sign-off {
+    font-size: 2.45rem;
+    color: var(--olive-deep);
+  }
+
+  @media (max-width: 600px) {
+    .recipe-sheet {
+      padding-left: 2.3rem;
+    }
+  }
+</style>
+
+<script>
+  function initIngredientChecks() {
+    document.querySelectorAll<HTMLButtonElement>('[data-ingredient-check]').forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('is-checked');
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initIngredientChecks);
+</script>

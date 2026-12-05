@@ -1,0 +1,210 @@
+---
+import { getCollection, render } from 'astro:content';
+import FanzineLayout from '../layouts/FanzineLayout.astro';
+import PageCharms from '../components/PageCharms.astro';
+
+const pensieri = (await getCollection('pensieri')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const rendered = await Promise.all(
+  pensieri.map(async (entry) => ({
+    entry,
+    rendered: await render(entry),
+  }))
+);
+
+const moods = ['Tutti', ...Array.from(new Set(pensieri.map((p) => p.data.mood).filter(Boolean)))];
+
+const formatDate = (d: Date) =>
+  d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+
+<FanzineLayout activeNav="pensieri" title="Pensieri & Zibaldone — Conny Space">
+  <section class="container pensieri-header" style="position: relative;">
+    <PageCharms theme="pensieri" />
+    <div class="pensieri-hero">
+      <span class="micro-label">ZIBALDONE LIBERO</span>
+      <h1 class="font-serif pensieri-title">Pensieri sparsi</h1>
+      <p class="pensieri-lead">
+        Foglietti da scrivania, appunti veloci e cartoline per scrivere tutto quello che mi passa per la testa, senza formati fissi né regole.
+      </p>
+
+      <div class="filter-tabs" role="group" aria-label="Filtra pensieri per mood">
+        {
+          moods.map((m, idx) => (
+            <button
+              type="button"
+              class:list={['filter-tab', { 'is-active': idx === 0 }]}
+              data-mood-filter={m}
+            >
+              {m === 'Tutti' ? 'Tutti' : `#${m}`}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="container zibaldone-wall">
+    <div class="notes-grid" id="notes-grid">
+      {
+        rendered.map(({ entry, rendered: { Content } }, idx) => (
+          <article
+            class={`note-card note-${entry.data.paperStyle} note-tilt-${idx % 4}`}
+            data-mood={entry.data.mood || ''}
+          >
+            <div class="note-top">
+              <span class="micro-label">{formatDate(entry.data.date)}</span>
+              {entry.data.mood && <span class="note-mood">#{entry.data.mood}</span>}
+            </div>
+
+            <h2 class="font-serif note-title">{entry.data.title}</h2>
+
+            <div class="editorial-prose note-body">
+              <Content />
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</FanzineLayout>
+
+<style>
+  .pensieri-header {
+    padding-top: 2.2rem;
+  }
+
+  .pensieri-hero {
+    background: var(--sheet-cream);
+    padding: 2rem 2.2rem;
+    box-shadow: var(--shadow-paper);
+  }
+
+  .pensieri-title {
+    margin: 0.35rem 0 0.5rem;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1;
+  }
+
+  .pensieri-lead {
+    margin: 0 0 1.45rem;
+    max-width: 620px;
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+    line-height: 1.62;
+  }
+
+  .zibaldone-wall {
+    padding-top: 2.8rem;
+  }
+
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    gap: 2.2rem 1.8rem;
+    align-items: start;
+  }
+
+  .note-card {
+    padding: 1.65rem 1.55rem 1.5rem;
+    box-shadow: var(--shadow-paper);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .note-card:hover {
+    transform: rotate(0deg) translateY(-4px) !important;
+    box-shadow: var(--shadow-lift);
+    z-index: 5;
+  }
+
+  .note-card.is-hidden {
+    display: none;
+  }
+
+  .note-postit {
+    background: var(--sheet-cream);
+    border-top: 12px solid rgba(227, 155, 176, 0.55);
+  }
+
+  .note-quadretti {
+    background-color: var(--sheet-cream);
+    background-image:
+      linear-gradient(to right, rgba(47, 85, 164, 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(47, 85, 164, 0.1) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .note-strappato {
+    background: rgba(232, 165, 186, 0.44);
+    backdrop-filter: blur(2px);
+  }
+
+  .note-cartolina {
+    background: var(--card-blue);
+  }
+
+  .note-tilt-0 { transform: rotate(-1.6deg); }
+  .note-tilt-1 { transform: rotate(1.4deg); }
+  .note-tilt-2 { transform: rotate(-0.9deg); }
+  .note-tilt-3 { transform: rotate(1.8deg); }
+
+  .note-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.7rem;
+  }
+
+  .note-mood {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--berry);
+  }
+
+  .note-title {
+    margin: 0 0 0.75rem;
+    font-size: 1.7rem;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.12;
+  }
+
+  .note-body {
+    font-size: 1.12rem;
+    line-height: 1.62;
+  }
+
+  .note-body :global(p:last-child),
+  .note-body :global(ul:last-child) {
+    margin-bottom: 0;
+  }
+</style>
+
+<script>
+  function initPensieriFilters() {
+    const btns = document.querySelectorAll<HTMLButtonElement>('[data-mood-filter]');
+    const notes = document.querySelectorAll<HTMLElement>('#notes-grid .note-card');
+
+    btns.forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        const mood = btn.dataset.moodFilter || 'Tutti';
+        btns.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+
+        notes.forEach((note) => {
+          const match = mood === 'Tutti' || note.dataset.mood === mood;
+          note.classList.toggle('is-hidden', !match);
+        });
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initPensieriFilters);
+</script>

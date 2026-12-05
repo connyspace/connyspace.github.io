@@ -1,0 +1,514 @@
+---
+import { getCollection } from 'astro:content';
+import FanzineLayout from '../layouts/FanzineLayout.astro';
+import BinderHero from '../components/BinderHero.astro';
+import site from '../data/site.json';
+
+const allReviews = (await getCollection('recensioni')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const contactThumbs = [
+  { num: '01', label: 'Dipinto Capra', img: '/uploads/paintings/dipinto-01-capra.jpg', href: '/arte' },
+  { num: '02', label: 'Rosso & Verde', img: '/uploads/paintings/dipinto-02-rosso-verde.jpeg', href: '/arte' },
+  { num: '03', label: 'Acquario Betta', img: '/uploads/misc/acquario-betta.jpg', href: '/acquario' },
+  { num: '04', label: 'Twin Peaks', img: '/uploads/reviews/twin-peaks.jpg', href: '/recensioni/twin-peaks' },
+  { num: '05', label: 'Topolino Sketch', img: '/uploads/sketches/sketch-01-topolino.jpeg', href: '/arte' },
+  { num: '06', label: 'Cairn', img: '/uploads/reviews/cairn.jpg', href: '/recensioni/recensione-cairn' },
+  { num: '07', label: 'Studio III', img: '/uploads/paintings/dipinto-03.jpeg', href: '/arte' },
+  { num: '08', label: 'Fotografia', img: '/uploads/photos/foto-01.jpg', href: '/arte' },
+  { num: '09', label: 'Dipinto V', img: '/uploads/paintings/dipinto-05.jpg', href: '/arte' },
+];
+
+const formatDate = (d: Date) =>
+  d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<FanzineLayout activeNav="home" title="Conny Space — Archivio & Fanzine Personale">
+  <!-- Screen 1: Dusty Pink Folder, Punched Loose-Leaf Sheet & Paperclipped Polaroid -->
+  <BinderHero />
+
+  <!-- Screen 2: 3-Piece Angled Scrapbook Collage + Giant Script Watermark -->
+  <section class="collage-section">
+    <div class="container collage-stage">
+      <!-- Floating silver stars around collage -->
+      <img src="/graphics/sticker-star.svg" alt="" class="collage-star cs-left" aria-hidden="true" />
+      <img src="/graphics/sticker-star.svg" alt="" class="collage-star cs-right" aria-hidden="true" />
+
+      <div class="trio-collage">
+        <!-- 1. Left (-5deg): Berry Mauve Contact Sheet -->
+        <div class="berry-sheet">
+          <p class="berry-title">ESPLORA IL MIO ARCHIVIO IN</p>
+          <div class="contact-grid">
+            {
+              contactThumbs.map((item) => (
+                <a href={item.href} class="contact-cell" title={item.label}>
+                  <div class="cell-head">
+                    <span class="cell-num">{item.num}</span>
+                    <span class="cell-name font-serif">{item.label}</span>
+                  </div>
+                  <div class="cell-photo">
+                    <img src={item.img} alt={item.label} loading="lazy" />
+                  </div>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- 2. Center (0deg): Powder Blue Editorial Card -->
+        <div class="blue-welcome-card">
+          <div class="blue-header">
+            <h2 class="blue-script font-script">Benvenuti nel mio</h2>
+            <p class="blue-sub-script font-script">Spazio</p>
+            <span class="blue-est">CONNY.SPACE — EST. 2026</span>
+          </div>
+
+          <div class="blue-columns">
+            <p>{site.homeWelcomeLeft}</p>
+            <p>{site.homeWelcomeRight}</p>
+          </div>
+
+          <div class="blue-cta-wrap">
+            <a href="/chi-sono" class="btn-editorial">SCOPRI CHI SONO</a>
+          </div>
+        </div>
+
+        <!-- 3. Right (+6deg): Sage Green Index Card + Translucent Pink Vellum -->
+        <div class="sage-cluster">
+          <div class="sage-card">
+            <div class="sage-group">
+              <p class="sage-heading">SEZIONI DELLA FANZINE</p>
+              <ul class="sage-links">
+                <li><a href="/arte">DIPINTI CONFUSI</a></li>
+                <li><a href="/arte">SKETCH &amp; FOTOGRAFIA</a></li>
+                <li><a href="/recensioni">RECENSIONI LIBERE</a></li>
+                <li><a href="/acquario">DIARIO DELL'ACQUARIO</a></li>
+              </ul>
+            </div>
+
+            <div class="sage-group">
+              <p class="sage-heading">ALTRO DAL TACCUINO</p>
+              <ul class="sage-links">
+                <li><a href="/ricette">RICETTE SENZA GLUTINE</a></li>
+                <li><a href="/progetti">PROGETTI ACCADEMICI</a></li>
+                <li><a href="/pensieri">PENSIERI &amp; ZIBALDONE</a></li>
+                <li><a href="/chi-sono">INFO &amp; COMMISSIONI</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pink-vellum" aria-hidden="true">
+            <img src="/graphics/vellum-sketch.svg" alt="" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Sweeping Calligraphic Watermark across bottom -->
+      <div class="watermark-flourish font-script" aria-hidden="true">
+        Conny Space
+      </div>
+    </div>
+  </section>
+
+  <!-- Below Collage: Clean Paper Review Clippings -->
+  <section class="container home-reviews">
+    <div class="reviews-head">
+      <div>
+        <span class="micro-label">ULTIME PAGINE</span>
+        <h2 class="reviews-title font-serif">Recensioni &amp; Riflessioni</h2>
+      </div>
+      <a href="/recensioni" class="btn-editorial">TUTTE LE RECENSIONI →</a>
+    </div>
+
+    <div class="reviews-pair">
+      {
+        allReviews.slice(0, 2).map((post, idx) => (
+          <a href={`/recensioni/${post.id}`} class={`review-slip slip-tilt-${idx % 2}`}>
+            <div class="slip-cover">
+              <img src={post.data.cover} alt={post.data.title} loading="lazy" />
+            </div>
+            <div class="slip-body">
+              <span class="paper-badge">{post.data.category}</span>
+              <p class="micro-label slip-date">{formatDate(post.data.date)}</p>
+              <h3 class="font-serif slip-title">{post.data.title}</h3>
+              <p class="slip-excerpt">{post.data.excerpt}</p>
+              <span class="slip-read">Leggi l'articolo →</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</FanzineLayout>
+
+<style>
+  .collage-section {
+    padding: 3.5rem 0 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .collage-stage {
+    position: relative;
+    padding-bottom: 3.5rem;
+  }
+
+  .collage-star {
+    position: absolute;
+    pointer-events: none;
+    z-index: 15;
+    filter: drop-shadow(0 4px 8px rgba(36, 28, 22, 0.18));
+  }
+
+  .cs-left {
+    width: 34px;
+    top: 32%;
+    left: 0;
+    transform: rotate(-14deg);
+  }
+
+  .cs-right {
+    width: 52px;
+    top: 36%;
+    right: 0;
+    transform: rotate(15deg);
+  }
+
+  .trio-collage {
+    position: relative;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+    align-items: center;
+    max-width: 1020px;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 920px) {
+    .trio-collage {
+      grid-template-columns: 1.05fr 0.95fr 0.85fr;
+      gap: 0;
+      padding: 1.5rem 0;
+    }
+  }
+
+  /* 1. Berry Mauve Contact Sheet */
+  .berry-sheet {
+    background: var(--berry);
+    padding: 1.15rem 1rem 1.25rem;
+    box-shadow: var(--shadow-lift);
+    transform: rotate(-4.5deg);
+    position: relative;
+    z-index: 4;
+  }
+
+  .berry-title {
+    margin: 0 0 0.85rem;
+    text-align: center;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: rgba(250, 247, 240, 0.92);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.45rem;
+  }
+
+  .contact-cell {
+    display: block;
+    background: #FFFFFF;
+    padding: 0.25rem;
+    text-decoration: none;
+    transition: transform 0.18s ease;
+  }
+
+  .contact-cell:hover {
+    transform: scale(1.06);
+    z-index: 10;
+  }
+
+  .cell-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.2rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .cell-num {
+    font-size: 0.5rem;
+    color: var(--ink-muted);
+  }
+
+  .cell-name {
+    font-size: 0.58rem;
+    font-style: italic;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cell-photo {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--paper-cream);
+  }
+
+  .cell-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* 2. Powder Blue Welcome Card */
+  .blue-welcome-card {
+    background: var(--card-blue);
+    padding: 2rem 1.65rem 1.9rem;
+    box-shadow: var(--shadow-lift);
+    position: relative;
+    z-index: 7;
+  }
+
+  @media (min-width: 920px) {
+    .blue-welcome-card {
+      margin: 0 -18px;
+      transform: translateY(14px);
+    }
+  }
+
+  .blue-header {
+    text-align: center;
+    margin-bottom: 1.35rem;
+  }
+
+  .blue-script {
+    margin: 0;
+    font-size: 2.6rem;
+    line-height: 0.78;
+    color: var(--ink);
+  }
+
+  .blue-sub-script {
+    margin: 0;
+    font-size: 2.9rem;
+    line-height: 0.88;
+    color: var(--ink);
+  }
+
+  .blue-est {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-size: 0.54rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: rgba(35, 31, 29, 0.72);
+  }
+
+  .blue-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.95rem;
+    margin-bottom: 1.55rem;
+  }
+
+  .blue-columns p {
+    margin: 0;
+    font-size: 0.74rem;
+    line-height: 1.55;
+    color: rgba(35, 31, 29, 0.86);
+  }
+
+  .blue-cta-wrap {
+    text-align: center;
+  }
+
+  /* 3. Sage Index Card + Translucent Pink Vellum */
+  .sage-cluster {
+    position: relative;
+    z-index: 6;
+    display: flex;
+    justify-content: center;
+  }
+
+  .sage-card {
+    background: var(--sage-card);
+    padding: 1.9rem 1.5rem 2.2rem;
+    box-shadow: var(--shadow-lift);
+    transform: rotate(6.5deg);
+    width: 100%;
+    max-width: 265px;
+    display: flex;
+    flex-direction: column;
+    gap: 2.2rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .sage-heading {
+    margin: 0 0 0.7rem;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--ink);
+  }
+
+  .sage-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+  }
+
+  .sage-links a {
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    color: rgba(35, 31, 29, 0.88);
+    transition: color 0.15s ease;
+  }
+
+  .sage-links a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+  }
+
+  .pink-vellum {
+    position: absolute;
+    right: -40px;
+    bottom: -24px;
+    width: 142px;
+    height: 142px;
+    background: var(--vellum-pink);
+    backdrop-filter: blur(2px);
+    box-shadow: 0 8px 20px rgba(36, 28, 22, 0.09);
+    transform: rotate(-3deg);
+    z-index: 4;
+    pointer-events: none;
+    display: grid;
+    place-items: center;
+    padding: 0.45rem;
+  }
+
+  /* Calligraphic Watermark Flourish */
+  .watermark-flourish {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    font-size: clamp(4.2rem, 11vw, 9.2rem);
+    line-height: 0.8;
+    color: rgba(35, 31, 29, 0.12);
+    margin-top: -2.2rem;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* Editorial Reviews Below */
+  .home-reviews {
+    padding-top: 2.5rem;
+  }
+
+  .reviews-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+    border-bottom: 1px solid rgba(35, 31, 29, 0.12);
+    padding-bottom: 0.9rem;
+  }
+
+  .reviews-title {
+    margin: 0.25rem 0 0;
+    font-size: clamp(2rem, 3.8vw, 2.8rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1;
+  }
+
+  .reviews-pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .review-slip {
+    display: grid;
+    grid-template-columns: 1fr;
+    background: var(--sheet-cream);
+    box-shadow: var(--shadow-paper);
+    text-decoration: none;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  @media (min-width: 600px) {
+    .review-slip {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+  }
+
+  .slip-tilt-0 { transform: rotate(-0.8deg); }
+  .slip-tilt-1 { transform: rotate(0.8deg); }
+
+  .review-slip:hover {
+    transform: rotate(0deg) translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .slip-cover {
+    min-height: 210px;
+    background: var(--paper-cream);
+    padding: 0.55rem;
+  }
+
+  .slip-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .slip-body {
+    padding: 1.35rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+
+  .slip-date {
+    margin: 0.2rem 0 0;
+  }
+
+  .slip-title {
+    margin: 0;
+    font-size: 1.55rem;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .slip-excerpt {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.58;
+    color: var(--ink-muted);
+    flex: 1;
+  }
+
+  .slip-read {
+    margin-top: 0.4rem;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--berry);
+  }
+</style>

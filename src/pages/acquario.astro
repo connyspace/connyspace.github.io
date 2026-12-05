@@ -1,0 +1,307 @@
+---
+import { getCollection, render } from 'astro:content';
+import FanzineLayout from '../layouts/FanzineLayout.astro';
+import PageCharms from '../components/PageCharms.astro';
+
+const entries = (await getCollection('acquario')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const renderedEntries = await Promise.all(
+  entries.map(async (entry) => ({
+    entry,
+    rendered: await render(entry),
+  }))
+);
+
+const formatDate = (d: Date) =>
+  d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<FanzineLayout activeNav="acquario" title="Diario dell'Acquario — Conny Space">
+  <section class="aquarium-hero">
+    <div class="container" style="position: relative;">
+      <PageCharms theme="acquario" />
+      <div class="tank-card">
+        <div class="bubbles-layer" aria-hidden="true">
+          <span class="bubble b1"></span>
+          <span class="bubble b2"></span>
+          <span class="bubble b3"></span>
+          <span class="bubble b4"></span>
+        </div>
+
+        <div class="tank-grid">
+          <div class="tank-photo-wrap">
+            <img src="/graphics/paperclip.svg" alt="" class="tank-clip" />
+            <div class="tank-polaroid">
+              <img
+                src="/uploads/misc/acquario-betta.jpg"
+                alt="Acquario con pesce betta e piante"
+              />
+              <span class="font-pencil tank-caption">il mio piccolo angolo d'acqua</span>
+            </div>
+          </div>
+
+          <div class="tank-intro">
+            <div class="tank-top-row">
+              <span class="paper-badge">TACCUINO NATURALISTICO</span>
+              <img src="/graphics/sticker-betta.svg" alt="" class="betta-illu" />
+            </div>
+
+            <h1 class="tank-title font-serif">Diario dell'Acquario</h1>
+            <p class="tank-lead">
+              Di recente ho iniziato a prendermi cura di un acquario naturale con piante vere, il mio pesce Betta, neocaridine e caridine japoniche. Qui annoto osservazioni botaniche, piccole scoperte e l'evoluzione della vasca.
+            </p>
+
+            <div class="tank-facts">
+              <span class="paper-badge">Piante vere</span>
+              <span class="paper-badge">Betta splendens</span>
+              <span class="paper-badge">Neocaridine &amp; Caridine japoniche</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container journal-section">
+    <div class="journal-head">
+      <h2 class="font-serif journal-heading">Pagine del taccuino</h2>
+      <p class="micro-label">AGGIORNABILE DAL PANNELLO /ADMIN</p>
+    </div>
+
+    <div class="journal-list">
+      {
+        renderedEntries.map(({ entry, rendered: { Content } }) => (
+          <article class="journal-entry ruled-paper">
+            <div class="entry-header">
+              <span class="paper-badge">{entry.data.entryType}</span>
+              <span class="micro-label">{formatDate(entry.data.date)}</span>
+            </div>
+
+            <h3 class="font-serif entry-title">{entry.data.title}</h3>
+
+            {entry.data.waterNote && (
+              <p class="water-note font-pencil">{entry.data.waterNote}</p>
+            )}
+
+            <div class="entry-content">
+              {entry.data.image && (
+                <div class="entry-img">
+                  <img src={entry.data.image} alt={entry.data.title} loading="lazy" />
+                </div>
+              )}
+              <div class="editorial-prose entry-prose">
+                <Content />
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</FanzineLayout>
+
+<style>
+  .aquarium-hero {
+    padding-top: 2.2rem;
+  }
+
+  .tank-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, var(--card-blue) 0%, var(--sheet-cream) 58%, rgba(161, 177, 155, 0.55) 100%);
+    padding: clamp(1.5rem, 3.8vw, 2.8rem);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .bubbles-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .bubble {
+    position: absolute;
+    bottom: -20px;
+    border-radius: 50%;
+    border: 1px solid rgba(47, 85, 164, 0.3);
+    background: rgba(255, 255, 255, 0.45);
+    animation: bubbleRise 8s infinite ease-in;
+  }
+
+  .b1 { width: 11px; height: 11px; left: 14%; animation-delay: 0s; }
+  .b2 { width: 16px; height: 16px; left: 32%; animation-delay: 2.2s; animation-duration: 9.5s; }
+  .b3 { width: 10px; height: 10px; left: 62%; animation-delay: 1s; animation-duration: 7s; }
+  .b4 { width: 15px; height: 15px; left: 82%; animation-delay: 3.4s; }
+
+  .tank-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  @media (min-width: 780px) {
+    .tank-grid {
+      grid-template-columns: 0.92fr 1.08fr;
+    }
+  }
+
+  .tank-photo-wrap {
+    position: relative;
+  }
+
+  .tank-clip {
+    position: absolute;
+    top: -22px;
+    right: 26px;
+    width: 26px;
+    z-index: 5;
+    transform: rotate(6deg);
+    pointer-events: none;
+  }
+
+  .tank-polaroid {
+    background: #FFFFFF;
+    padding: 0.65rem 0.65rem 1.2rem;
+    box-shadow: var(--shadow-photo);
+    transform: rotate(-1.8deg);
+  }
+
+  .tank-polaroid img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .tank-caption {
+    display: block;
+    text-align: center;
+    margin-top: 0.55rem;
+    font-size: 1.55rem;
+    color: var(--pencil);
+  }
+
+  .tank-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .betta-illu {
+    width: 86px;
+    animation: floatGentle 4.5s ease-in-out infinite;
+  }
+
+  .tank-title {
+    margin: 0.45rem 0 0.65rem;
+    font-size: clamp(2.3rem, 4.8vw, 3.4rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1;
+  }
+
+  .tank-lead {
+    margin: 0 0 1.25rem;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--ink-muted);
+  }
+
+  .tank-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .journal-section {
+    padding-top: 3rem;
+  }
+
+  .journal-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(35, 31, 29, 0.12);
+    padding-bottom: 0.75rem;
+  }
+
+  .journal-heading {
+    margin: 0;
+    font-size: 2.3rem;
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  .journal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.9rem;
+  }
+
+  .journal-entry {
+    padding: 1.65rem 1.85rem;
+    box-shadow: var(--shadow-paper);
+    border-left: 2px solid var(--sage-card);
+  }
+
+  .entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .entry-title {
+    margin: 0 0 0.35rem;
+    font-size: 1.9rem;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.12;
+  }
+
+  .water-note {
+    margin: 0 0 0.9rem;
+    font-size: 1.45rem;
+    color: var(--stamp-blue);
+  }
+
+  .entry-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+    align-items: start;
+  }
+
+  @media (min-width: 720px) {
+    .entry-content:has(.entry-img) {
+      grid-template-columns: 260px 1fr;
+    }
+  }
+
+  .entry-img {
+    padding: 0.45rem;
+    background: #FFFFFF;
+    box-shadow: var(--shadow-photo);
+    transform: rotate(-1.2deg);
+  }
+
+  .entry-img img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .entry-prose {
+    line-height: 30px;
+  }
+</style>

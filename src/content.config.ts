@@ -1,0 +1,94 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const recensioni = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/recensioni' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    category: z.enum(['Serie TV', 'Videogames', 'Film', 'Libri', 'Musica', 'Altro']),
+    rating: z.number().min(1).max(5).default(4),
+    cover: z.string(),
+    excerpt: z.string(),
+    accent: z.enum(['coral', 'magenta', 'olive', 'blue']).default('coral'),
+    meta: z
+      .array(
+        z.object({
+          label: z.string(),
+          value: z.string(),
+        })
+      )
+      .optional(),
+  }),
+});
+
+const arte = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/arte' }),
+  schema: z.object({
+    title: z.string(),
+    kind: z.enum(['dipinto', 'sketch', 'fotografia']),
+    year: z.string().default('2026'),
+    image: z.string(),
+    medium: z.string().optional(),
+    backNote: z.string().default('Un appunto sul retro di questo foglio...'),
+    featured: z.boolean().default(false),
+    order: z.number().default(10),
+  }),
+});
+
+const progetti = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/progetti' }),
+  schema: z.object({
+    title: z.string(),
+    course: z.string(),
+    year: z.string().default('2026'),
+    cover: z.string(),
+    summary: z.string(),
+    status: z.string().optional(),
+  }),
+});
+
+const acquario = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/acquario' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    entryType: z.enum(['Diario', 'Piante', 'Abitanti', 'Setup']).default('Diario'),
+    image: z.string().optional(),
+    waterNote: z.string().optional(),
+  }),
+});
+
+const pensieri = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pensieri' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    paperStyle: z.enum(['postit', 'quadretti', 'strappato', 'cartolina']).default('postit'),
+    mood: z.string().optional(),
+  }),
+});
+
+const ricette = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/ricette' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    category: z.enum(['Dolci', 'Salati', 'Colazione', 'Veloci', 'Altro']).default('Dolci'),
+    prepTime: z.string().default('25 min'),
+    servings: z.string().optional(),
+    image: z.string().optional(),
+    summary: z.string(),
+    glutenFreeNote: z.string().optional(),
+    ingredients: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = {
+  recensioni,
+  arte,
+  progetti,
+  acquario,
+  pensieri,
+  ricette,
+};

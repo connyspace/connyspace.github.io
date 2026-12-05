@@ -1,0 +1,147 @@
+backend:
+  name: git-gateway
+  branch: main
+
+local_backend: true
+
+locale: it
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "impostazioni"
+    label: "Bio & Home"
+    files:
+      - name: "site"
+        label: "Scheda Home, Bio & Contatti"
+        file: "src/data/site.json"
+        fields:
+          - { label: "Nome", name: "name", widget: "string" }
+          - { label: "Foto ritratto (Polaroid)", name: "portrait", widget: "image" }
+          - { label: "Studi & Formazione (Home)", name: "studies", widget: "string" }
+          - { label: "Cosa faccio (Home)", name: "whatIDo", widget: "string" }
+          - { label: "Dove sono (Home)", name: "location", widget: "string" }
+          - { label: "Acquario (Home)", name: "aquarium", widget: "string" }
+          - { label: "Mezzi creativi (Home)", name: "creativeMedium", widget: "string" }
+          - { label: "Testo Benvenuti — colonna sinistra (Home)", name: "homeWelcomeLeft", widget: "text" }
+          - { label: "Testo Benvenuti — colonna destra (Home)", name: "homeWelcomeRight", widget: "text" }
+          - { label: "Titolo pagina Chi sono", name: "bioTitle", widget: "string" }
+          - { label: "Biografia — primo paragrafo", name: "bioParagraph1", widget: "text" }
+          - { label: "Biografia — secondo paragrafo", name: "bioParagraph2", widget: "text" }
+          - { label: "Firma sotto la bio", name: "bioSign", widget: "string" }
+          - label: "Cose che amo (lista)"
+            name: "likes"
+            widget: "list"
+            field: { label: "Voce", name: "item", widget: "string" }
+          - { label: "Email di contatto", name: "email", widget: "string" }
+          - { label: "Nome Instagram (es. @karren_vr)", name: "instagramHandle", widget: "string" }
+          - { label: "Link profilo Instagram", name: "instagramUrl", widget: "string" }
+
+  - name: "recensioni"
+    label: "Recensioni"
+    label_singular: "Recensione"
+    folder: "src/content/recensioni"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    fields:
+      - { label: "Titolo", name: "title", widget: "string" }
+      - { label: "Data", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "Categoria", name: "category", widget: "select", options: ["Serie TV", "Videogames", "Film", "Libri", "Musica", "Altro"] }
+      - { label: "Voto (da 1 a 5 stelle)", name: "rating", widget: "number", value_type: "int", min: 1, max: 5, default: 4 }
+      - { label: "Immagine di copertina", name: "cover", widget: "image" }
+      - { label: "Anteprima breve", name: "excerpt", widget: "text", hint: "Una o due frasi che invogliano a leggere la recensione." }
+      - { label: "Colore etichetta", name: "accent", widget: "select", options: ["coral", "magenta", "olive", "blue"], default: "coral" }
+      - label: "Scheda tecnica (facoltativa)"
+        name: "meta"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Voce (es. Regia, Anno, Piattaforma)", name: "label", widget: "string" }
+          - { label: "Valore", name: "value", widget: "string" }
+      - { label: "Testo della recensione", name: "body", widget: "markdown" }
+
+  - name: "arte"
+    label: "Arte (Dipinti, Sketch, Foto)"
+    label_singular: "Opera"
+    folder: "src/content/arte"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    fields:
+      - { label: "Titolo", name: "title", widget: "string" }
+      - { label: "Sezione", name: "kind", widget: "select", options: ["dipinto", "sketch", "fotografia"] }
+      - { label: "Anno", name: "year", widget: "string", default: "2026" }
+      - { label: "Immagine dell'opera", name: "image", widget: "image" }
+      - { label: "Tecnica / Materiali (facoltativo)", name: "medium", widget: "string", required: false }
+      - { label: "Appunto sul retro del foglio", name: "backNote", widget: "text", hint: "Appare quando qualcuno gira la card in 3D! Scrivi dubbi, ispirazioni o curiosità." }
+      - { label: "Mostra in Home?", name: "featured", widget: "boolean", default: false }
+      - { label: "Ordine", name: "order", widget: "number", value_type: "int", default: 10 }
+
+  - name: "progetti"
+    label: "Progetti Accademici"
+    label_singular: "Progetto"
+    folder: "src/content/progetti"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    fields:
+      - { label: "Titolo progetto", name: "title", widget: "string" }
+      - { label: "Corso / Materia (es. Pittura, Scultura...)", name: "course", widget: "string" }
+      - { label: "Anno accademico", name: "year", widget: "string", default: "2025/2026" }
+      - { label: "Immagine di copertina", name: "cover", widget: "image" }
+      - { label: "Riassunto del dossier", name: "summary", widget: "text" }
+      - { label: "Stato (es. Completato, In corso)", name: "status", widget: "string", required: false }
+      - { label: "Racconto, bozzetti e riflessioni", name: "body", widget: "markdown" }
+
+  - name: "acquario"
+    label: "Diario dell'Acquario"
+    label_singular: "Nota Acquario"
+    folder: "src/content/acquario"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    fields:
+      - { label: "Titolo", name: "title", widget: "string" }
+      - { label: "Data", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "Tipo di scheda", name: "entryType", widget: "select", options: ["Diario", "Piante", "Abitanti", "Setup"], default: "Diario" }
+      - { label: "Foto (facoltativa)", name: "image", widget: "image", required: false }
+      - { label: "Appunto rapido (es. temperatura / piante)", name: "waterNote", widget: "string", required: false }
+      - { label: "Appunti del taccuino", name: "body", widget: "markdown" }
+
+  - name: "pensieri"
+    label: "Pensieri & Zibaldone"
+    label_singular: "Pensiero"
+    folder: "src/content/pensieri"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    fields:
+      - { label: "Titolo breve", name: "title", widget: "string" }
+      - { label: "Data", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "Stile del foglietto", name: "paperStyle", widget: "select", options: ["postit", "quadretti", "strappato", "cartolina"], default: "postit" }
+      - { label: "Mood / Etichetta (facoltativa)", name: "mood", widget: "string", required: false }
+      - { label: "Pensiero libero", name: "body", widget: "markdown" }
+
+  - name: "ricette"
+    label: "Ricette Senza Glutine"
+    label_singular: "Ricetta"
+    folder: "src/content/ricette"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    fields:
+      - { label: "Nome della ricetta", name: "title", widget: "string" }
+      - { label: "Data", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "Categoria", name: "category", widget: "select", options: ["Dolci", "Salati", "Colazione", "Veloci", "Altro"], default: "Dolci" }
+      - { label: "Tempo di preparazione", name: "prepTime", widget: "string", default: "25 min" }
+      - { label: "Porzioni (facoltativo)", name: "servings", widget: "string", required: false }
+      - { label: "Foto del piatto (facoltativa)", name: "image", widget: "image", required: false }
+      - { label: "Descrizione breve", name: "summary", widget: "text" }
+      - { label: "Nota senza glutine (es. farina usata)", name: "glutenFreeNote", widget: "string", required: false }
+      - label: "Ingredienti"
+        name: "ingredients"
+        widget: "list"
+        field: { label: "Ingrediente", name: "item", widget: "string" }
+      - { label: "Procedimento e consigli", name: "body", widget: "markdown" }

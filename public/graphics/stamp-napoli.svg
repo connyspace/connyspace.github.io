@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 120" fill="none">
+  <g stroke="#2F55A4" fill="none" opacity="0.82">
+    <rect x="12" y="14" width="116" height="92" rx="6" stroke-width="2" stroke-dasharray="5 3"/>
+    <rect x="19" y="21" width="102" height="78" rx="3" stroke-width="1"/>
+    <path d="M26 52H114" stroke-width="1" opacity="0.6"/>
+    <path d="M26 74H114" stroke-width="1" opacity="0.6"/>
+    <text x="70" y="40" text-anchor="middle" font-family="serif" font-style="italic" font-size="14" fill="#2F55A4">Conny.space</text>
+    <text x="70" y="67" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#2F55A4" letter-spacing="1.6">NAPOLI • ABANA</text>
+    <text x="70" y="90" text-anchor="middle" font-family="monospace" font-size="8" fill="#2F55A4" letter-spacing="1.4">ARCHIVIO ✦ 2026</text>
+  </g>
+</svg>

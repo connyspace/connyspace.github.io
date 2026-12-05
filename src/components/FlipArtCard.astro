@@ -1,0 +1,313 @@
+---
+interface Props {
+  title: string;
+  kind: 'dipinto' | 'sketch' | 'fotografia';
+  year: string;
+  image: string;
+  medium?: string;
+  backNote: string;
+  tilt?: string;
+}
+
+const {
+  title,
+  kind,
+  year,
+  image,
+  medium,
+  backNote,
+  tilt = '0deg',
+} = Astro.props;
+
+const kindLabel =
+  kind === 'dipinto' ? 'Dipinto' : kind === 'sketch' ? 'Sketch' : 'Fotografia';
+---
+
+<article
+  class="flip-card"
+  data-art-card
+  data-kind={kind}
+  style={`--card-tilt: ${tilt};`}
+>
+  <div class="flip-inner" data-flip-inner>
+    <!-- FRONT: Borderless white Polaroid paper with soft ambient shadow -->
+    <div class="flip-face flip-front">
+      <button
+        type="button"
+        class="art-image-btn"
+        data-lightbox-trigger
+        data-src={image}
+        data-title={title}
+        data-meta={`${kindLabel} • ${year}${medium ? ' • ' + medium : ''}`}
+        data-note={backNote}
+        aria-label={`Ingrandisci ${title}`}
+      >
+        <img src={image} alt={title} loading="lazy" />
+        <span class="zoom-hint">⤢ Ingrandisci</span>
+      </button>
+
+      <div class="polaroid-caption">
+        <div class="caption-top">
+          <h3 class="art-title font-pencil">{title}</h3>
+          <span class="art-year">{year}</span>
+        </div>
+        <div class="caption-actions">
+          <span class="kind-label">{kindLabel}</span>
+          <button
+            type="button"
+            class="flip-link"
+            data-flip-toggle
+            aria-label={`Gira il foglio per leggere l'appunto su ${title}`}
+          >
+            gira il foglio ↻
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BACK: Delicate ruled paper handwritten note -->
+    <div class="flip-face flip-back ruled-paper">
+      <div class="back-header">
+        <span class="back-stamp">APPUNTO SUL RETRO</span>
+        <span class="back-year">{year}</span>
+      </div>
+
+      <h3 class="back-title font-serif">{title}</h3>
+      {medium && <p class="back-medium">{medium}</p>}
+
+      <p class="back-note font-pencil">{backNote}</p>
+
+      <div class="back-footer">
+        <button type="button" class="flip-link" data-flip-toggle>
+          ↺ torna al fronte
+        </button>
+      </div>
+    </div>
+  </div>
+</article>
+
+<style>
+  .flip-card {
+    perspective: 1200px;
+    transform: rotate(var(--card-tilt, 0deg));
+    transition: transform 0.25s ease;
+  }
+
+  .flip-card:hover {
+    transform: rotate(0deg) translateY(-4px);
+    z-index: 10;
+  }
+
+  .flip-inner {
+    position: relative;
+    width: 100%;
+    transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+  }
+
+  .flip-card.is-flipped .flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: #FFFFFF;
+    box-shadow: var(--shadow-photo);
+  }
+
+  .flip-front {
+    padding: 0.72rem 0.72rem 0.95rem;
+  }
+
+  .art-image-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: var(--paper-cream);
+    cursor: zoom-in;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+  }
+
+  .art-image-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.38s ease;
+  }
+
+  .art-image-btn:hover img {
+    transform: scale(1.03);
+  }
+
+  .zoom-hint {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    background: rgba(35, 31, 29, 0.78);
+    color: var(--paper-ivory);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.55rem;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .art-image-btn:hover .zoom-hint {
+    opacity: 1;
+  }
+
+  .polaroid-caption {
+    padding-top: 0.75rem;
+  }
+
+  .caption-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .art-title {
+    margin: 0;
+    font-size: 1.55rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .art-year {
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
+  .caption-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 0.25rem;
+    border-top: 1px solid rgba(35, 31, 29, 0.08);
+  }
+
+  .kind-label {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .flip-link {
+    background: none;
+    border: none;
+    padding: 0.15rem 0;
+    font-family: var(--font-sans);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--berry);
+    cursor: pointer;
+    border-bottom: 1px solid rgba(170, 88, 115, 0.35);
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .flip-link:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .flip-back {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+    background-color: var(--sheet-cream);
+    padding: 1.25rem 1.2rem 1rem 1.85rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .flip-back::before {
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(170, 88, 115, 0.38);
+  }
+
+  .back-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.55rem;
+  }
+
+  .back-stamp {
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--berry);
+  }
+
+  .back-year {
+    font-size: 0.62rem;
+    color: var(--ink-muted);
+  }
+
+  .back-title {
+    margin: 0 0 0.2rem;
+    font-size: 1.38rem;
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .back-medium {
+    margin: 0 0 0.75rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+
+  .back-note {
+    margin: 0;
+    font-size: 1.48rem;
+    line-height: 1.18;
+    color: var(--pencil);
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .back-footer {
+    margin-top: 0.75rem;
+    display: flex;
+    justify-content: flex-end;
+  }
+</style>
+
+<script>
+  function initFlipCards() {
+    document.querySelectorAll<HTMLElement>('[data-art-card]').forEach((card) => {
+      if (card.dataset.flipBound === 'true') return;
+      card.dataset.flipBound = 'true';
+
+      card.querySelectorAll('[data-flip-toggle]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          card.classList.toggle('is-flipped');
+        });
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initFlipCards);
+</script>
