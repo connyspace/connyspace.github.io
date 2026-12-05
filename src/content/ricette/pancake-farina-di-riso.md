@@ -1,27 +1,37 @@
 ---
-title: "Pancake morbidi con farina di riso (esempio)"
+title: Torta di mele facile
 date: 2026-12-05
-category: "Colazione"
-prepTime: "15 min"
-servings: "2 persone"
-summary: "Ricetta di esempio leggera e veloce senza glutine per la colazione: puoi modificarla o sostituirla con le tue preferite da /admin!"
-glutenFreeNote: "Naturalmente senza glutine • Farina di riso fine"
+category: Dolci
+prepTime: 15 min, 45 min cottura
+servings: "8 persone "
+image: /uploads/IMG_8963.jpeg
+summary: >-
+  Questa torta mi ricorda i sapori dell'infanzia, a quei tempi non sapevo di
+  essere celiaca!
+glutenFreeNote: Farina Senza glutine • Mele
 ingredients:
-  - "120 g di farina di riso fine (certificata senza glutine)"
-  - "1 uovo medio a temperatura ambiente"
-  - "150 ml di latte (o bevanda vegetale d'avena senza glutine / mandorla)"
-  - "1 cucchiaio di zucchero di canna o sciroppo d'acero"
-  - "1 cucchiaino di lievito per dolci senza glutine"
-  - "Un pizzico di sale e vaniglia"
-  - "Poco olio o burro per ungere la padella"
+  - 3 mele (2 dentro 1 per decorazione)
+  - >-
+    200 gr di farina senza glutine (io metto quella che ho disponibile, cambio
+    spesso marca)
+  - "2 uova medie "
+  - 130 gr di zucchero (normale o di canna, o metà e metà!)
+  - 50 gr burro (olio, margarina)
+  - 120 ml latte (normale o vegetale)
+  - 16 gr lievito per dolci (normale o vanigliato)
+  - Un goccio essenza di vaniglia
+  - 2 cucchiai di zucchero per la decorazione
+  - >-
+    100 gr di frutta secca facoltativa (noci, nocciole, mandorle, quello che
+    volete!)
 ---
-
-Questa è una **ricetta segnaposto** pronta per il tuo ricettario senza glutine: puoi cambiarla, aggiungerne di nuove o caricare le foto dei tuoi piatti direttamente dal pannello privato (`/admin`).
+Questa è una **ricetta è semplicissima ed adatta ai pigri come me!**
 
 ## Procedimento
 
-1. In una ciotola mescola gli ingredienti secchi: **farina di riso**, **zucchero**, **lievito** e un pizzico di **sale**.
-2. A parte sbatti leggermente l'**uovo** con il **latte** (e la vaniglia, se ti piace).
-3. Unisci i liquidi alle polveri mescolando con una frusta a mano finché la pastella diventa liscia e senza grumi. Lasciala riposare 5 minuti mentre scaldi una padella antiaderente.
-4. Versa un mestolino di pastella sulla padella leggermente unta a fuoco medio-basso. Quando compaiono le prime bollicine in superficie, gira il pancake e cuoci per un altro minuto.
-5. Servi subito ancora caldi con frutta fresca, miele o crema di nocciole!
+1. In una ciotola mescola gli ingredienti secchi: **farina**, **lievito** e **zucchero**.
+2. Unisci nella ciotola l'**uovo**, il **latte, burro** (e la vaniglia, se ti piace).
+3. Unisci i liquidi alle polveri mescolando con una frusta a mano finché la pastella diventa liscia e senza grumi. 
+4. Aggiungi le **mele** e la **frutta secca**, mischia bene!
+5. Usa uno stampo di 22-24 cm (io uso quello del plumcake di solito), metti la carta forno, versa il composto e decora con fettine di mele e zucchero. 
+6. Inforna in forno statico preriscaldato a 180 gradi per 40/45 min, regolati anche in base al tuo forno!
