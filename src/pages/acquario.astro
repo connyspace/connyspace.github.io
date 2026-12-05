@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import FanzineLayout from '../layouts/FanzineLayout.astro';
 import PageCharms from '../components/PageCharms.astro';
+import site from '../data/site.json';
 
 const entries = (await getCollection('acquario')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
@@ -35,7 +36,7 @@ const formatDate = (d: Date) =>
             <img src="/graphics/paperclip.svg" alt="" class="tank-clip" />
             <div class="tank-polaroid">
               <img
-                src="/uploads/misc/acquario-betta.jpg"
+                src={site.aquariumHeroImage}
                 alt="Acquario con pesce betta e piante"
               />
               <span class="font-pencil tank-caption">il mio piccolo angolo d'acqua</span>

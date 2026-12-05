@@ -11,6 +11,7 @@ content:
     fields:
       - { name: name, label: Nome, type: string, required: true }
       - { name: portrait, label: Foto ritratto (Polaroid), type: image, required: true }
+      - { name: aquariumHeroImage, label: Foto principale Acquario, type: image }
       - { name: studies, label: Studi & Formazione (Home), type: string }
       - { name: whatIDo, label: Cosa faccio (Home), type: string }
       - { name: location, label: Dove sono (Home), type: string }
