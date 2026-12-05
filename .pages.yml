@@ -1,0 +1,162 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: impostazioni
+    label: Bio & Home
+    type: file
+    path: src/data/site.json
+    format: json
+    fields:
+      - { name: name, label: Nome, type: string, required: true }
+      - { name: portrait, label: Foto ritratto (Polaroid), type: image, required: true }
+      - { name: studies, label: Studi & Formazione (Home), type: string }
+      - { name: whatIDo, label: Cosa faccio (Home), type: string }
+      - { name: location, label: Dove sono (Home), type: string }
+      - { name: aquarium, label: Acquario (Home), type: string }
+      - { name: creativeMedium, label: Mezzi creativi (Home), type: string }
+      - { name: homeWelcomeLeft, label: Testo Benvenuti — colonna sinistra (Home), type: text }
+      - { name: homeWelcomeRight, label: Testo Benvenuti — colonna destra (Home), type: text }
+      - { name: bioTitle, label: Titolo pagina Chi sono, type: string }
+      - { name: bioParagraph1, label: Biografia — primo paragrafo, type: text }
+      - { name: bioParagraph2, label: Biografia — secondo paragrafo, type: text }
+      - { name: bioSign, label: Firma sotto la bio, type: string }
+      - { name: likes, label: Cose che amo (lista), type: string, list: true }
+      - { name: email, label: Email di contatto, type: string }
+      - { name: instagramHandle, label: Nome Instagram (es. @karren_vr), type: string }
+      - { name: instagramUrl, label: Link profilo Instagram, type: string }
+
+  - name: recensioni
+    label: Recensioni
+    type: collection
+    path: src/content/recensioni
+    view:
+      fields: [title, category, date, rating]
+    fields:
+      - { name: title, label: Titolo, type: string, required: true }
+      - { name: date, label: Data, type: date, required: true }
+      - name: category
+        label: Categoria
+        type: select
+        options:
+          values: ["Serie TV", "Videogames", "Film", "Libri", "Musica", "Altro"]
+      - name: rating
+        label: Voto (da 1 a 5 stelle)
+        type: number
+        default: 4
+        options:
+          min: 1
+          max: 5
+      - { name: cover, label: Immagine di copertina, type: image, required: true }
+      - { name: excerpt, label: Anteprima breve, type: text, required: true }
+      - name: accent
+        label: Colore etichetta
+        type: select
+        default: coral
+        options:
+          values: ["coral", "magenta", "olive", "blue"]
+      - name: meta
+        label: Scheda tecnica (facoltativa)
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Voce (es. Regia, Anno), type: string }
+          - { name: value, label: Valore, type: string }
+      - { name: body, label: Testo della recensione, type: rich-text }
+
+  - name: arte
+    label: Arte (Dipinti, Sketch, Foto)
+    type: collection
+    path: src/content/arte
+    view:
+      fields: [title, kind, year, order]
+    fields:
+      - { name: title, label: Titolo, type: string, required: true }
+      - name: kind
+        label: Sezione
+        type: select
+        default: dipinto
+        options:
+          values: ["dipinto", "sketch", "fotografia"]
+      - { name: year, label: Anno, type: string, default: "2026" }
+      - { name: image, label: Immagine dell'opera, type: image, required: true }
+      - { name: medium, label: Tecnica / Materiali (facoltativo), type: string }
+      - { name: backNote, label: Appunto sul retro del foglio, type: text }
+      - { name: featured, label: Mostra in Home?, type: boolean, default: false }
+      - { name: order, label: Ordine, type: number, default: 10 }
+
+  - name: ricette
+    label: Ricette Senza Glutine
+    type: collection
+    path: src/content/ricette
+    view:
+      fields: [title, category, prepTime, date]
+    fields:
+      - { name: title, label: Nome della ricetta, type: string, required: true }
+      - { name: date, label: Data, type: date, required: true }
+      - name: category
+        label: Categoria
+        type: select
+        default: Dolci
+        options:
+          values: ["Dolci", "Salati", "Colazione", "Veloci", "Altro"]
+      - { name: prepTime, label: Tempo di preparazione, type: string, default: "25 min" }
+      - { name: servings, label: Porzioni (facoltativo), type: string }
+      - { name: image, label: Foto del piatto (facoltativa), type: image }
+      - { name: summary, label: Descrizione breve, type: text, required: true }
+      - { name: glutenFreeNote, label: Nota senza glutine, type: string }
+      - { name: ingredients, label: Ingredienti, type: string, list: true }
+      - { name: body, label: Procedimento e consigli, type: rich-text }
+
+  - name: progetti
+    label: Progetti Accademici
+    type: collection
+    path: src/content/progetti
+    view:
+      fields: [title, course, year, status]
+    fields:
+      - { name: title, label: Titolo progetto, type: string, required: true }
+      - { name: course, label: Corso / Materia, type: string, required: true }
+      - { name: year, label: Anno accademico, type: string, default: "2025/2026" }
+      - { name: cover, label: Immagine di copertina, type: image, required: true }
+      - { name: summary, label: Riassunto del dossier, type: text, required: true }
+      - { name: status, label: Stato (es. Completato), type: string }
+      - { name: body, label: Racconto, bozzetti e riflessioni, type: rich-text }
+
+  - name: acquario
+    label: Diario dell'Acquario
+    type: collection
+    path: src/content/acquario
+    view:
+      fields: [title, entryType, date]
+    fields:
+      - { name: title, label: Titolo, type: string, required: true }
+      - { name: date, label: Data, type: date, required: true }
+      - name: entryType
+        label: Tipo di scheda
+        type: select
+        default: Diario
+        options:
+          values: ["Diario", "Piante", "Abitanti", "Setup"]
+      - { name: image, label: Foto (facoltativa), type: image }
+      - { name: waterNote, label: Appunto rapido, type: string }
+      - { name: body, label: Appunti del taccuino, type: rich-text }
+
+  - name: pensieri
+    label: Pensieri & Zibaldone
+    type: collection
+    path: src/content/pensieri
+    view:
+      fields: [title, paperStyle, mood, date]
+    fields:
+      - { name: title, label: Titolo breve, type: string, required: true }
+      - { name: date, label: Data, type: date, required: true }
+      - name: paperStyle
+        label: Stile del foglietto
+        type: select
+        default: postit
+        options:
+          values: ["postit", "quadretti", "strappato", "cartolina"]
+      - { name: mood, label: Mood / Etichetta (facoltativa), type: string }
+      - { name: body, label: Pensiero libero, type: rich-text }

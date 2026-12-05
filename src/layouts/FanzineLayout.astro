@@ -39,18 +39,6 @@ const rightNav = [
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/graphics/sticker-star.svg" />
     <ClientRouter />
-    <script is:inline src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-    <script is:inline>
-      if (window.netlifyIdentity) {
-        window.netlifyIdentity.on('init', function (user) {
-          if (!user) {
-            window.netlifyIdentity.on('login', function () {
-              document.location.href = '/admin/';
-            });
-          }
-        });
-      }
-    </script>
   </head>
   <body>
     <!-- Symmetrical Delicate Editorial Header -->
@@ -143,7 +131,14 @@ const rightNav = [
           <span class="visit-counter" title="Contatore visite della fanzine">
             VISITE № <strong id="visit-count">00001</strong>
           </span>
-          <a href="/admin/index.html" class="admin-link" data-astro-reload>Area Conny ✎</a>
+          <a
+            href="https://app.pagescms.org/connyspace/connyspace.github.io/main"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="admin-link"
+          >
+            Area Conny ✎
+          </a>
         </div>
       </div>
     </footer>
