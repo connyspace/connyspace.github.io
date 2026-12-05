@@ -1,10 +1,10 @@
 ---
-title: "Taccuino Maggio — Pagina III"
-kind: "sketch"
+title: Sketchbook Maggio pag 22
+kind: sketch
 year: "2025"
-image: "/uploads/sketches/sketch-10.jpg"
-medium: "Matita su carta"
-backNote: "Terzo appunto visivo dal taccuino di maggio 2025."
+image: /uploads/sketches/sketch-10.jpg
+medium: Pastello su carta
+backNote: La mia amata Zeldina
 featured: false
 order: 22
 ---
