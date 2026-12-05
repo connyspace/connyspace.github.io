@@ -1,10 +1,12 @@
 ---
-title: "Abstract Goat Art"
-kind: "dipinto"
-year: "2026"
-image: "/uploads/paintings/dipinto-01-capra.jpg"
-medium: "Acrilico e linee psichedeliche su tela"
-backNote: "Una capra dai toni verde pallido e giallo immersa in onde concentriche colorate. Tra i miei lavori preferiti!"
+title: Capra Mistica
+kind: dipinto
+year: "2025"
+image: /uploads/paintings/dipinto-01-capra.jpg
+medium: Acrilico e pastelli ad olio.
+backNote: Questo dipinto è nato dopo un trekking sul molare, lì sulla vetta tre
+  capre guardavano verso lo strapiombo. Una delle esperienze più "mistiche" mai
+  vissute!
 featured: true
 order: 1
 ---
