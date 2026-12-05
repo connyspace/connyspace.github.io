@@ -1,10 +1,10 @@
 ---
-title: "Frammento Ritagliato II"
-kind: "dipinto"
-year: "2026"
-image: "/uploads/paintings/dipinto-12.jpg"
-medium: "Pittura"
-backNote: "Secondo studio ravvicinato dalla serie dei Dipinti Confusi."
+title: Mostra beneficenza
+kind: dipinto
+year: "2025"
+image: /uploads/paintings/dipinto-12.jpg
+medium: Acrilico, sabbia del deserto e carta su tela
+backNote: "Non è stato acquistato, soggiorna nel mio salotto "
 featured: false
 order: 12
 ---
