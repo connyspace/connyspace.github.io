@@ -1,10 +1,10 @@
 ---
-title: "Frammento Ritagliato I"
-kind: "dipinto"
+title: "Mostra beneficenza "
+kind: dipinto
 year: "2026"
-image: "/uploads/paintings/dipinto-11.jpg"
-medium: "Pittura"
-backNote: "Dettaglio e composizione ravvicinata: mi piace guardare i quadri da vicinissimo."
+image: /uploads/paintings/dipinto-11.jpg
+medium: Acrilico su tela
+backNote: Flora e fauna palestinese
 featured: false
 order: 11
 ---
