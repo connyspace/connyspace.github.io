@@ -2,8 +2,6 @@ backend:
   name: git-gateway
   branch: main
 
-local_backend: true
-
 locale: it
 
 media_folder: "public/uploads"

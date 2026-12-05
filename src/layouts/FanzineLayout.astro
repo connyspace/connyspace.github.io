@@ -39,22 +39,16 @@ const rightNav = [
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/graphics/sticker-star.svg" />
     <ClientRouter />
+    <script is:inline src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
     <script is:inline>
-      if (window.location.hash && window.location.hash.includes('token=')) {
-        var s = document.createElement('script');
-        s.src = 'https://identity.netlify.com/v1/netlify-identity-widget.js';
-        s.onload = function () {
-          if (window.netlifyIdentity) {
-            window.netlifyIdentity.on('init', function (user) {
-              if (!user) {
-                window.netlifyIdentity.on('login', function () {
-                  document.location.href = '/admin/index.html';
-                });
-              }
+      if (window.netlifyIdentity) {
+        window.netlifyIdentity.on('init', function (user) {
+          if (!user) {
+            window.netlifyIdentity.on('login', function () {
+              document.location.href = '/admin/';
             });
           }
-        };
-        document.head.appendChild(s);
+        });
       }
     </script>
   </head>
