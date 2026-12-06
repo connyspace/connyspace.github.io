@@ -4,7 +4,6 @@ date: 2026-12-05
 category: Dolci
 prepTime: 15 min, 45 min cottura
 servings: "8 persone "
-image: /uploads/IMG_8963.jpeg
 summary: >-
   Questa torta mi ricorda i sapori dell'infanzia, a quei tempi non sapevo di
   essere celiaca!
