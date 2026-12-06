@@ -1,6 +1,6 @@
 ---
 title: "Torta cioccolato e pere "
-date: 2026-12-05
+date: 2026-12-06
 category: Dolci
 prepTime: 15 min, 45 min cottura
 servings: "8 persone "
