@@ -3,8 +3,17 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
+export type UpdateTopic =
+  | 'arte'
+  | 'ricette'
+  | 'recensioni'
+  | 'progetti'
+  | 'acquario'
+  | 'pensieri';
+
 export interface UpdateItem {
   uid: string;
+  topic: UpdateTopic;
   sectionLabel: string;
   title: string;
   excerpt: string;
@@ -76,6 +85,7 @@ export async function getLatestUpdates(limit = 6): Promise<UpdateItem[]> {
     const ts = r.data.date.getTime();
     items.push({
       uid: `recensioni:${r.id}`,
+      topic: 'recensioni',
       sectionLabel: `Recensione · ${r.data.category}`,
       title: r.data.title,
       excerpt: r.data.excerpt,
@@ -90,6 +100,7 @@ export async function getLatestUpdates(limit = 6): Promise<UpdateItem[]> {
     const ts = r.data.date.getTime();
     items.push({
       uid: `ricette:${r.id}`,
+      topic: 'ricette',
       sectionLabel: 'Ricetta Senza Glutine',
       title: r.data.title,
       excerpt: r.data.summary,
@@ -104,6 +115,7 @@ export async function getLatestUpdates(limit = 6): Promise<UpdateItem[]> {
     const ts = a.data.date.getTime();
     items.push({
       uid: `acquario:${a.id}`,
+      topic: 'acquario',
       sectionLabel: "Diario dell'Acquario",
       title: a.data.title,
       excerpt: stripMarkdown(a.body || a.data.waterNote || ''),
@@ -118,6 +130,7 @@ export async function getLatestUpdates(limit = 6): Promise<UpdateItem[]> {
     const ts = getFileTimestamp(`src/content/progetti/${p.id}.md`);
     items.push({
       uid: `progetti:${p.id}`,
+      topic: 'progetti',
       sectionLabel: 'Progetto Accademico',
       title: p.data.title,
       excerpt: p.data.summary,
@@ -132,6 +145,7 @@ export async function getLatestUpdates(limit = 6): Promise<UpdateItem[]> {
     const ts = t.data.date.getTime();
     items.push({
       uid: `pensieri:${t.id}`,
+      topic: 'pensieri',
       sectionLabel: 'Pensiero',
       title: t.data.title,
       excerpt: stripMarkdown(t.body || ''),
@@ -151,6 +165,7 @@ export async function getLatestUpdates(limit = 6): Promise<UpdateItem[]> {
           : 'Fotografia';
     items.push({
       uid: `arte:${a.id}`,
+      topic: 'arte',
       sectionLabel: `Arte · ${kindLabel}`,
       title: a.data.title,
       excerpt: a.data.backNote,
