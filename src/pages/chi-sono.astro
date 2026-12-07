@@ -1,6 +1,7 @@
 ---
 import FanzineLayout from '../layouts/FanzineLayout.astro';
 import PageCharms from '../components/PageCharms.astro';
+import PlaylistCassette from '../components/PlaylistCassette.astro';
 import site from '../data/site.json';
 ---
 
@@ -29,6 +30,12 @@ import site from '../data/site.json';
             ))}
           </ul>
         </div>
+
+        <PlaylistCassette
+          title={site.playlistTitle}
+          note={site.playlistNote}
+          url={site.playlistUrl}
+        />
       </div>
 
       <!-- Right: Punched Loose-Leaf Bio Sheet + Powder Blue Postcard -->
@@ -106,6 +113,8 @@ import site from '../data/site.json';
     flex-direction: column;
     gap: 2.1rem;
     align-items: center;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .polaroid-wrap {
@@ -171,6 +180,8 @@ import site from '../data/site.json';
     display: flex;
     flex-direction: column;
     gap: 2.2rem;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .bio-folder {
@@ -235,6 +246,12 @@ import site from '../data/site.json';
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
+    max-width: 100%;
+  }
+
+  .postcard-actions .btn-editorial {
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 
   .postcard-stamp-area {
@@ -266,6 +283,12 @@ import site from '../data/site.json';
   }
 
   @media (max-width: 639px) {
+    .postcard {
+      padding: 1.35rem 1.15rem;
+    }
+    .postcard-left {
+      min-width: 0;
+    }
     .postcard-stamp-area {
       display: none;
     }

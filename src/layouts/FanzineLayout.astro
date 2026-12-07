@@ -28,6 +28,14 @@ const rightNav = [
   { id: 'pensieri', label: 'PENSIERI', href: '/pensieri' },
   { id: 'chi-sono', label: 'CHI SONO', href: '/chi-sono' },
 ] as const;
+
+const rawGcCode = String((site as Record<string, unknown>).goatcounterCode || '')
+  .trim()
+  .toLowerCase()
+  .replace(/^https?:\/\//, '')
+  .replace(/\.goatcounter\.com.*$/, '')
+  .replace(/[^a-z0-9-]/g, '');
+const goatcounterCode = rawGcCode;
 ---
 
 <!doctype html>
@@ -39,6 +47,17 @@ const rightNav = [
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/graphics/sticker-star.svg" />
     <ClientRouter />
+    {
+      goatcounterCode && (
+        <script
+          is:inline
+          data-goatcounter={`https://${goatcounterCode}.goatcounter.com/count`}
+          data-goatcounter-settings='{"no_onload": true}'
+          async
+          src="https://gc.zgo.at/count.js"
+        ></script>
+      )
+    }
   </head>
   <body>
     <!-- Symmetrical Delicate Editorial Header -->
@@ -129,7 +148,7 @@ const rightNav = [
         <span>© 2026 Conny.space — Napoli</span>
         <div class="footer-right-tools">
           <span class="visit-counter" title="Contatore visite della fanzine">
-            VISITE № <strong id="visit-count">00001</strong>
+            VISITE № <strong id="visit-count" data-gc-code={goatcounterCode}>00001</strong>
           </span>
           <a
             href="https://app.pagescms.org"
@@ -144,33 +163,60 @@ const rightNav = [
     </footer>
 
     <script>
+      let lastTrackedRoute = '';
+
+      function triggerGoatCounter(gcCode: string) {
+        if (!gcCode) return;
+        const routeKey = location.pathname + location.search;
+        if (lastTrackedRoute === routeKey) return;
+
+        let attempts = 0;
+        const tryCount = () => {
+          const gc = (window as any).goatcounter;
+          if (gc && typeof gc.count === 'function') {
+            lastTrackedRoute = routeKey;
+            gc.count({ path: routeKey });
+            return;
+          }
+          if (attempts < 10) {
+            attempts += 1;
+            setTimeout(tryCount, 300);
+          }
+        };
+        tryCount();
+      }
+
       async function updateVisitCounter() {
         const el = document.getElementById('visit-count');
         if (!el) return;
 
+        const gcCode = (el.dataset.gcCode || '').trim();
         const formatCount = (n: number) => String(Math.max(1, n)).padStart(5, '0');
         const alreadyCounted = sessionStorage.getItem('conny_visit_counted') === '1';
-        const endpoint = alreadyCounted
-          ? 'https://api.counterapi.dev/v1/connyspace-fanzine/visits'
-          : 'https://api.counterapi.dev/v1/connyspace-fanzine/visits/up';
 
-        try {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 4000);
-          const res = await fetch(endpoint, { signal: controller.signal });
-          clearTimeout(timer);
+        if (gcCode) {
+          triggerGoatCounter(gcCode);
+          try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 4000);
+            const res = await fetch(`https://${gcCode}.goatcounter.com/counter/TOTAL.json`, {
+              signal: controller.signal,
+            });
+            clearTimeout(timer);
 
-          if (res.ok) {
-            const data = await res.json();
-            if (typeof data?.count === 'number') {
-              sessionStorage.setItem('conny_visit_counted', '1');
-              localStorage.setItem('conny_local_visits', String(data.count));
-              el.textContent = formatCount(data.count);
-              return;
+            if (res.ok) {
+              const data = await res.json();
+              const parsed = parseInt(String(data?.count || '').replace(/[^\d]/g, ''), 10);
+              if (Number.isFinite(parsed) && parsed > 0) {
+                sessionStorage.setItem('conny_visit_counted', '1');
+                localStorage.setItem('conny_local_visits', String(parsed));
+                el.textContent = formatCount(parsed);
+                return;
+              }
             }
+          } catch {
+            // Silent local fallback if offline or blocked
           }
-        } catch {
-          // Silent local fallback if offline or blocked
         }
 
         let localCount = parseInt(localStorage.getItem('conny_local_visits') || '1', 10);

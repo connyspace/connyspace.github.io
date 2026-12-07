@@ -28,6 +28,10 @@ content:
       - { name: email, label: Email di contatto, type: string }
       - { name: instagramHandle, label: Nome Instagram (es. @karren_vr), type: string }
       - { name: instagramUrl, label: Link profilo Instagram, type: string }
+      - { name: playlistTitle, label: Playlist del mese — Titolo (Chi sono), type: string }
+      - { name: playlistNote, label: Playlist del mese — Breve nota (Chi sono), type: text }
+      - { name: playlistUrl, label: Playlist del mese — Link Spotify, YouTube o Apple Music, type: string }
+      - { name: goatcounterCode, label: Codice GoatCounter per visite reali (es. connyspace), type: string }
 
   - name: recensioni
     label: Recensioni

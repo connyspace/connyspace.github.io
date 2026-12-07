@@ -1,0 +1,358 @@
+---
+interface Props {
+  title?: string;
+  note?: string;
+  url?: string;
+}
+
+const {
+  title = 'In cuffia questo mese',
+  note = '',
+  url = '',
+} = Astro.props;
+
+interface ParsedEmbed {
+  embedUrl: string | null;
+  originalUrl: string | null;
+  platform: string;
+  height: number;
+}
+
+function parseMusicEmbed(rawUrl?: string): ParsedEmbed {
+  const trimmed = (rawUrl || '').trim();
+  if (!trimmed) {
+    return { embedUrl: null, originalUrl: null, platform: '', height: 0 };
+  }
+
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return { embedUrl: null, originalUrl: null, platform: '', height: 0 };
+  }
+
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+    return { embedUrl: null, originalUrl: null, platform: '', height: 0 };
+  }
+
+  const host = parsed.hostname.toLowerCase();
+
+  // Spotify
+  const spotifyMatch = parsed.href.match(
+    /open\.spotify\.com\/(?:intl-[a-z-]+\/)?(playlist|album|track|episode)\/([A-Za-z0-9]+)/i
+  );
+  if (spotifyMatch) {
+    const type = spotifyMatch[1].toLowerCase();
+    const id = spotifyMatch[2];
+    return {
+      embedUrl: `https://open.spotify.com/embed/${type}/${id}?utm_source=generator&theme=0`,
+      originalUrl: parsed.href,
+      platform: 'Spotify',
+      height: type === 'track' || type === 'episode' ? 152 : 210,
+    };
+  }
+
+  // YouTube & YouTube Music
+  if (
+    host === 'youtu.be' ||
+    host === 'youtube.com' ||
+    host === 'www.youtube.com' ||
+    host === 'm.youtube.com' ||
+    host === 'music.youtube.com'
+  ) {
+    let videoId = '';
+    const listId = parsed.searchParams.get('list') || '';
+
+    if (host === 'youtu.be') {
+      videoId = parsed.pathname.replace(/^\/+/, '').split('/')[0] || '';
+    } else if (parsed.pathname.startsWith('/embed/')) {
+      videoId = parsed.pathname.split('/')[2] || '';
+    } else if (parsed.pathname.startsWith('/shorts/')) {
+      videoId = parsed.pathname.split('/')[2] || '';
+    } else {
+      videoId = parsed.searchParams.get('v') || '';
+    }
+
+    if (videoId && /^[A-Za-z0-9_-]{6,20}$/.test(videoId)) {
+      const qs = listId ? `?list=${encodeURIComponent(listId)}` : '';
+      return {
+        embedUrl: `https://www.youtube-nocookie.com/embed/${videoId}${qs}`,
+        originalUrl: parsed.href,
+        platform: 'YouTube',
+        height: 175,
+      };
+    }
+
+    if (listId && /^[A-Za-z0-9_-]{6,64}$/.test(listId)) {
+      return {
+        embedUrl: `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(listId)}`,
+        originalUrl: parsed.href,
+        platform: 'YouTube',
+        height: 175,
+      };
+    }
+  }
+
+  // Apple Music
+  if (host === 'music.apple.com') {
+    const embedUrl = new URL(parsed.href);
+    embedUrl.hostname = 'embed.music.apple.com';
+    const isTrack = parsed.searchParams.has('i');
+    return {
+      embedUrl: embedUrl.toString(),
+      originalUrl: parsed.href,
+      platform: 'Apple Music',
+      height: isTrack ? 175 : 220,
+    };
+  }
+
+  return {
+    embedUrl: null,
+    originalUrl: parsed.href,
+    platform: 'Musica',
+    height: 0,
+  };
+}
+
+const media = parseMusicEmbed(url);
+const displayTitle = title.trim() || 'In cuffia questo mese';
+---
+
+<aside class="cassette-corner" aria-label="Playlist del mese di Conny">
+  <div class="cassette-shell">
+    <div class="cassette-header">
+      <div class="cassette-kicker-row">
+        <span class="micro-label cassette-side">SIDE A • IN CUFFIA</span>
+        {media.platform && <span class="cassette-platform">{media.platform}</span>}
+      </div>
+
+      <!-- Vintage dual-reel decorative strip -->
+      <div class="cassette-reels-bar" aria-hidden="true">
+        <svg viewBox="0 0 180 34" class="reels-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="4" width="168" height="26" rx="13" fill="#EFE8D7" stroke="rgba(35,31,29,0.14)" />
+          <rect x="46" y="10" width="88" height="14" rx="4" fill="#2B2523" opacity="0.86" />
+          <rect x="58" y="13" width="64" height="8" rx="2" fill="#4B403B" />
+          <g class="reel reel-left">
+            <circle cx="30" cy="17" r="10" fill="#FAF7F0" stroke="#AA5873" stroke-width="1.6" />
+            <circle cx="30" cy="17" r="3" fill="#231F1D" />
+            <line x1="30" y1="8.5" x2="30" y2="12" stroke="#AA5873" stroke-width="1.4" />
+            <line x1="30" y1="22" x2="30" y2="25.5" stroke="#AA5873" stroke-width="1.4" />
+            <line x1="21.5" y1="17" x2="25" y2="17" stroke="#AA5873" stroke-width="1.4" />
+            <line x1="35" y1="17" x2="38.5" y2="17" stroke="#AA5873" stroke-width="1.4" />
+          </g>
+          <g class="reel reel-right">
+            <circle cx="150" cy="17" r="10" fill="#FAF7F0" stroke="#AA5873" stroke-width="1.6" />
+            <circle cx="150" cy="17" r="3" fill="#231F1D" />
+            <line x1="150" y1="8.5" x2="150" y2="12" stroke="#AA5873" stroke-width="1.4" />
+            <line x1="150" y1="22" x2="150" y2="25.5" stroke="#AA5873" stroke-width="1.4" />
+            <line x1="141.5" y1="17" x2="145" y2="17" stroke="#AA5873" stroke-width="1.4" />
+            <line x1="155" y1="17" x2="158.5" y2="17" stroke="#AA5873" stroke-width="1.4" />
+          </g>
+        </svg>
+      </div>
+
+      <h2 class="font-serif cassette-title">{displayTitle}</h2>
+      {note.trim() && <p class="font-pencil cassette-note">{note.trim()}</p>}
+    </div>
+
+    <div class="cassette-window">
+      {
+        media.embedUrl ? (
+          <div class="cassette-embed-wrap">
+            <iframe
+              src={media.embedUrl}
+              height={media.height}
+              loading="lazy"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              title={`Playlist: ${displayTitle}`}
+            />
+            <a
+              href={media.originalUrl || media.embedUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cassette-ext-link"
+            >
+              APRI SU {media.platform.toUpperCase()} ↗
+            </a>
+          </div>
+        ) : media.originalUrl ? (
+          <div class="cassette-fallback-link">
+            <a
+              href={media.originalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-editorial"
+            >
+              ASCOLTA LA PLAYLIST ↗
+            </a>
+          </div>
+        ) : (
+          <div class="cassette-empty-state">
+            <p class="font-pencil cassette-placeholder">
+              Spazio pronto per la tua playlist del mese (incolla un link Spotify, YouTube o Apple Music da Pages CMS) ✿
+            </p>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</aside>
+
+<style>
+  .cassette-corner {
+    position: relative;
+    width: 100%;
+    max-width: 310px;
+    background: var(--sheet-cream);
+    padding: 1.25rem 1.1rem 1.15rem;
+    box-shadow: var(--shadow-paper);
+    transform: rotate(-1.3deg);
+    transition: transform 0.24s ease, box-shadow 0.24s ease;
+  }
+
+  .cassette-corner::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(1.5deg);
+    width: 78px;
+    height: 20px;
+    background: rgba(227, 155, 176, 0.56);
+    box-shadow: 0 2px 5px rgba(35, 31, 29, 0.08);
+    pointer-events: none;
+  }
+
+  .cassette-corner:hover {
+    transform: rotate(0deg) translateY(-2px);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .cassette-corner:hover .reel-left,
+  .cassette-corner:hover .reel-right {
+    animation: reelSpin 5s linear infinite;
+  }
+
+  .reel-left {
+    transform-origin: 30px 17px;
+  }
+
+  .reel-right {
+    transform-origin: 150px 17px;
+  }
+
+  @keyframes reelSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .cassette-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.72rem;
+  }
+
+  .cassette-kicker-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .cassette-side {
+    color: var(--berry);
+  }
+
+  .cassette-platform {
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.16rem 0.48rem;
+    background: rgba(196, 217, 236, 0.52);
+    color: var(--ink);
+  }
+
+  .cassette-reels-bar {
+    margin: 0.42rem 0 0.25rem;
+  }
+
+  .reels-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .cassette-title {
+    margin: 0.15rem 0 0.2rem;
+    font-size: 1.48rem;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .cassette-note {
+    margin: 0;
+    font-size: 1.32rem;
+    line-height: 1.18;
+    color: var(--pencil);
+  }
+
+  .cassette-window {
+    background: rgba(241, 237, 224, 0.75);
+    padding: 0.5rem;
+    border: 1px solid rgba(35, 31, 29, 0.08);
+  }
+
+  .cassette-embed-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .cassette-embed-wrap iframe {
+    width: 100%;
+    border: 0;
+    border-radius: 6px;
+    display: block;
+    background: #EFE9DA;
+  }
+
+  .cassette-ext-link {
+    align-self: flex-end;
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--berry);
+    border-bottom: 1px solid rgba(170, 88, 115, 0.35);
+    padding-bottom: 0.08rem;
+  }
+
+  .cassette-ext-link:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .cassette-fallback-link {
+    display: flex;
+    justify-content: center;
+    padding: 0.55rem 0;
+  }
+
+  .cassette-empty-state {
+    padding: 0.55rem 0.65rem;
+    border: 1px dashed rgba(35, 31, 29, 0.18);
+    background: rgba(250, 247, 240, 0.72);
+  }
+
+  .cassette-placeholder {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.18;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+</style>
