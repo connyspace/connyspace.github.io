@@ -219,7 +219,7 @@ const serializedItems = JSON.stringify(items);
   .mini-envelope {
     position: relative;
     display: block;
-    width: 94px;
+    width: 88px;
     height: 62px;
     background: #E8E1D0;
     box-shadow: var(--shadow-lift);
@@ -239,7 +239,7 @@ const serializedItems = JSON.stringify(items);
     top: 0;
     left: 0;
     right: 0;
-    height: 41px;
+    height: 40px;
     background: linear-gradient(180deg, #EFE9DA 0%, #FAF7F0 100%);
     clip-path: polygon(0 0, 100% 0, 50% 100%);
     filter: drop-shadow(0 2px 3px rgba(35, 31, 29, 0.14));
@@ -337,8 +337,8 @@ const serializedItems = JSON.stringify(items);
   .peeking-envelope-box {
     position: relative;
     width: 100%;
-    max-width: 470px;
-    height: 410px;
+    max-width: 390px;
+    height: 460px;
     margin: 0 auto;
     perspective: 1200px;
   }
@@ -352,7 +352,7 @@ const serializedItems = JSON.stringify(items);
     left: 0;
     right: 0;
     bottom: 0;
-    height: 190px;
+    height: 268px;
     background: #DDD4C1;
     box-shadow: var(--shadow-lift);
     z-index: 1;
@@ -362,8 +362,8 @@ const serializedItems = JSON.stringify(items);
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 72px;
-    height: 118px;
+    bottom: 112px;
+    height: 156px;
     background: linear-gradient(180deg, #EFE9D8 0%, #DFD6C2 100%);
     clip-path: polygon(0 0, 100% 0, 50% 100%);
     transform-origin: top center;
@@ -379,10 +379,10 @@ const serializedItems = JSON.stringify(items);
   .env-flap-seal {
     position: absolute;
     left: 50%;
-    bottom: 8px;
+    bottom: 12px;
     transform: translateX(-50%);
-    width: 34px;
-    height: 34px;
+    width: 38px;
+    height: 38px;
     transition: opacity 0.2s ease, transform 0.3s ease;
   }
 
@@ -413,7 +413,7 @@ const serializedItems = JSON.stringify(items);
   .peeking-stack {
     position: absolute;
     inset: 0;
-    transform: translateY(230px);
+    transform: translateY(260px);
     opacity: 0;
     pointer-events: none;
     transition:
@@ -431,7 +431,7 @@ const serializedItems = JSON.stringify(items);
     position: absolute;
     left: 3%;
     right: 3%;
-    bottom: 24px;
+    bottom: 28px;
     text-align: left;
     border: 1px solid rgba(35, 31, 29, 0.08);
     cursor: pointer;
@@ -447,19 +447,19 @@ const serializedItems = JSON.stringify(items);
   }
 
   :global(.peek-sheet-0) {
-    height: 224px;
+    height: 288px;
     z-index: 4;
     transform: rotate(-0.8deg);
   }
 
   :global(.peek-sheet-1) {
-    height: 288px;
+    height: 346px;
     z-index: 3;
     transform: rotate(1.5deg) translateX(5px);
   }
 
   :global(.peek-sheet-2) {
-    height: 356px;
+    height: 406px;
     z-index: 2;
     transform: rotate(-1.7deg) translateX(-4px);
   }
@@ -504,8 +504,8 @@ const serializedItems = JSON.stringify(items);
 
   /* Peeking Real Polaroid Card for Art/Photos/Sketches */
   :global(.peek-sheet-btn.peek-is-polaroid) {
-    left: 11%;
-    right: 11%;
+    left: 9%;
+    right: 9%;
     background: #FFFFFF;
     padding: 0.48rem 0.55rem 0.7rem;
     gap: 0.34rem;
@@ -541,7 +541,7 @@ const serializedItems = JSON.stringify(items);
 
   :global(.peek-polaroid-frame) {
     width: 100%;
-    height: 135px;
+    height: 155px;
     background: #F0EBE1;
     overflow: hidden;
     box-shadow: inset 0 0 0 1px rgba(35, 31, 29, 0.08);
@@ -592,7 +592,7 @@ const serializedItems = JSON.stringify(items);
     left: 0;
     right: 0;
     bottom: 0;
-    height: 180px;
+    height: 256px;
     z-index: 4;
     pointer-events: none;
     overflow: hidden;
@@ -628,7 +628,7 @@ const serializedItems = JSON.stringify(items);
     left: 0;
     right: 0;
     bottom: 0;
-    height: 190px;
+    height: 268px;
     z-index: 7;
     background: transparent;
     border: none;
@@ -637,12 +637,13 @@ const serializedItems = JSON.stringify(items);
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
-    padding-bottom: 1.15rem;
+    padding-bottom: 2rem;
     gap: 0.28rem;
   }
 
   .peeking-envelope-box.is-flap-open .env-pocket-btn {
-    height: 112px;
+    height: 155px;
+    padding-bottom: 1.85rem;
     z-index: 5;
   }
 
@@ -969,40 +970,42 @@ const serializedItems = JSON.stringify(items);
       bottom: 1rem;
     }
     .mini-envelope {
-      width: 80px;
+      width: 76px;
       height: 54px;
     }
     .mini-flap {
-      height: 36px;
+      height: 35px;
     }
     .peeking-envelope-box {
-      height: 350px;
+      max-width: 332px;
+      height: 396px;
     }
     .env-back {
-      height: 164px;
+      height: 228px;
     }
     .env-top-flap {
-      bottom: 62px;
-      height: 102px;
+      bottom: 94px;
+      height: 134px;
     }
     .env-front-pocket {
-      height: 154px;
+      height: 218px;
     }
     .env-pocket-btn {
-      height: 164px;
-      padding-bottom: 0.85rem;
+      height: 228px;
+      padding-bottom: 1.5rem;
     }
     .peeking-envelope-box.is-flap-open .env-pocket-btn {
-      height: 94px;
+      height: 132px;
+      padding-bottom: 1.35rem;
     }
     :global(.peek-sheet-btn) {
-      bottom: 18px;
+      bottom: 22px;
     }
-    :global(.peek-sheet-0) { height: 196px; }
-    :global(.peek-sheet-1) { height: 250px; }
-    :global(.peek-sheet-2) { height: 306px; }
+    :global(.peek-sheet-0) { height: 244px; }
+    :global(.peek-sheet-1) { height: 298px; }
+    :global(.peek-sheet-2) { height: 352px; }
     :global(.peek-sheet-title) { font-size: 1.14rem; }
-    :global(.peek-polaroid-frame) { height: 112px; }
+    :global(.peek-polaroid-frame) { height: 126px; }
     .letter-sheet {
       padding: 1rem 1rem 1.1rem;
     }
