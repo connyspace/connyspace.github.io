@@ -264,8 +264,12 @@ import site from '../data/site.json';
   }
 
   .postcard-stamp {
-    width: 92px;
-    transform: rotate(8deg);
+    width: 108px;
+    transform: rotate(6deg);
+  }
+
+  :global(html[data-theme="lamp"]) .postcard-stamp {
+    filter: brightness(0.92) sepia(0.06);
   }
 
   .postcard-lines {

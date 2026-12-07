@@ -321,10 +321,15 @@ import site from '../data/site.json';
   }
 
   .ink-stamp {
-    width: 82px;
+    width: 96px;
+    max-width: 100%;
     height: auto;
-    transform: rotate(-10deg);
+    transform: rotate(-7deg);
     margin-top: 0.1rem;
+  }
+
+  :global(html[data-theme="lamp"]) .ink-stamp {
+    filter: brightness(0.92) sepia(0.06);
   }
 
   /* Right Cluster */
