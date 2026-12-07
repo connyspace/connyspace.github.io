@@ -1,16 +1,15 @@
 ---
-title: Laboratorio Artistico Maria Lai
-course: Tecniche Miste — ABANA
+title: Laboratorio Artistico
+course: Didattica dei linguaggi artistici — ABANA
 year: 2025/2026
 cover: /uploads/img_7155.jpg
-summary: "Per l'esame di \"Didattica dei linguaggi artistici\", insieme ad altri
-  miei colleghi abbiamo realizzato una serie di laboratori ispirati alla
-  produzione artistica di Maria Lai, Richard Sennet e Sheila Hicks. Il titolo
-  \"Trame di Silenzio\". Parole chiave: Comunicazione, Silenzio, Filo,
-  Tessitura."
+summary: >-
+  Per l'esame di "Didattica dei linguaggi artistici", insieme ad altri miei
+  colleghi abbiamo realizzato una serie di laboratori ispirati alla produzione
+  artistica di Maria Lai, Richard Sennet e Sheila Hicks. Il titolo "Trame di
+  Silenzio". Parole chiave: Comunicazione, Silenzio, Filo, Tessitura.
 status: "Completato! "
 ---
-
 ***"Trame di Silenzio"*** Progetto di laboratorio artistico.
 
 Il progetto esplora il filo non solo come materiale, ma come strumento epistemologico. Attraverso il gesto del tessere, intendiamo recuperare il "silenzio operoso" tipico dell'artigianato, trasformando l'azione individuale in un rituale collettivo di cooperazione, come suggerito da Richard Sennett.
