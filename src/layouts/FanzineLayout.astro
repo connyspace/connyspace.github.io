@@ -29,13 +29,9 @@ const rightNav = [
   { id: 'chi-sono', label: 'CHI SONO', href: '/chi-sono' },
 ] as const;
 
-const rawGcCode = String((site as Record<string, unknown>).goatcounterCode || '')
-  .trim()
-  .toLowerCase()
-  .replace(/^https?:\/\//, '')
-  .replace(/\.goatcounter\.com.*$/, '')
-  .replace(/[^a-z0-9-]/g, '');
-const goatcounterCode = rawGcCode;
+const gcInput = String((site as Record<string, unknown>).goatcounterCode || '').trim().toLowerCase();
+const gcUrlMatch = gcInput.match(/([a-z0-9-]+)\.goatcounter\.com/);
+const goatcounterCode = (gcUrlMatch ? gcUrlMatch[1] : gcInput).replace(/[^a-z0-9-]/g, '');
 ---
 
 <!doctype html>
