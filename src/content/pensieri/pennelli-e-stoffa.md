@@ -1,8 +1,7 @@
 ---
-title: "Tra pennelli, stoffa e fogli sparsi"
+title: Tra pennelli, stoffa e fogli sparsi
 date: 2026-08-20
-paperStyle: "postit"
-mood: "creatività"
+paperStyle: postit
+mood: creatività
 ---
-
-Definirsi con una sola parola è proprio impossibile: un giorno ho voglia solo di dipingere con colori assurdi, quello dopo sto lì a cucire o a scrivere quattro pagine su un videogioco che mi ha spezzato il cuore. Questo spazietto serve proprio a non dover scegliere!
+Sono proprio in crisi: un giorno ho voglia solo di dipingere, quello dopo sto lì per cucire o scrivere quattro pagine di un racconto assurdamente e *intenzionalmente* trash. Questo spazietto serve proprio a non dover scegliere!
