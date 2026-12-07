@@ -1,8 +1,7 @@
 ---
-title: "Perché mi piacciono le cose lente"
+title: Perché mi piacciono le cose strane?
 date: 2026-08-10
-paperStyle: "cartolina"
-mood: "riflessioni"
+paperStyle: cartolina
+mood: riflessioni
 ---
-
-Che sia *Twin Peaks* o una tela lasciata asciugare sul cavalletto, le cose migliori hanno bisogno di tempo per depositarsi. Se ti spiegano tutto nei primi cinque minuti, finisce la magia.
+Più una cosa è strana e brutta, potenzialmente più mi piace. Perchè? Sono forse per caso una pick me girl?
