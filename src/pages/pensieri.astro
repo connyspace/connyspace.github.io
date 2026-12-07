@@ -51,7 +51,14 @@ const formatDate = (d: Date) =>
       {
         rendered.map(({ entry, rendered: { Content } }, idx) => (
           <article
-            class={`note-card note-${entry.data.paperStyle} note-tilt-${idx % 4}`}
+            class:list={[
+              'note-card',
+              `note-${entry.data.paperStyle}`,
+              entry.data.paperColor &&
+                entry.data.paperColor !== 'auto' &&
+                `note-color-${entry.data.paperColor}`,
+              `note-tilt-${idx % 4}`,
+            ]}
             data-mood={entry.data.mood || ''}
           >
             <div class="note-top">
@@ -126,12 +133,12 @@ const formatDate = (d: Date) =>
   }
 
   .note-postit {
-    background: var(--sheet-cream);
-    border-top: 12px solid rgba(227, 155, 176, 0.55);
+    background: var(--note-bg, var(--sheet-cream));
+    border-top: 12px solid var(--note-accent, rgba(227, 155, 176, 0.55));
   }
 
   .note-quadretti {
-    background-color: var(--sheet-cream);
+    background-color: var(--note-bg, var(--sheet-cream));
     background-image:
       linear-gradient(to right, rgba(47, 85, 164, 0.1) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(47, 85, 164, 0.1) 1px, transparent 1px);
@@ -139,12 +146,57 @@ const formatDate = (d: Date) =>
   }
 
   .note-strappato {
-    background: rgba(232, 165, 186, 0.44);
+    background: var(--note-vellum, rgba(232, 165, 186, 0.44));
     backdrop-filter: blur(2px);
+    border-left: 3px dashed rgba(35, 31, 29, 0.16);
   }
 
   .note-cartolina {
-    background: var(--card-blue);
+    background: var(--note-bg, var(--card-blue));
+    outline: 1px solid rgba(35, 31, 29, 0.12);
+    outline-offset: -8px;
+  }
+
+  .note-color-crema {
+    --note-bg: #F7F2E8;
+    --note-vellum: rgba(247, 242, 232, 0.82);
+    --note-accent: #D7C9AE;
+  }
+
+  .note-color-rosa {
+    --note-bg: #F6DFE6;
+    --note-vellum: rgba(232, 165, 186, 0.46);
+    --note-accent: #DF9AB0;
+  }
+
+  .note-color-azzurro {
+    --note-bg: #C4D9EC;
+    --note-vellum: rgba(196, 217, 236, 0.65);
+    --note-accent: #95B8DA;
+  }
+
+  .note-color-salvia {
+    --note-bg: #DCE6D8;
+    --note-vellum: rgba(185, 204, 179, 0.58);
+    --note-accent: #A1B19B;
+  }
+
+  .note-color-giallo {
+    --note-bg: #FAF0C8;
+    --note-vellum: rgba(246, 231, 173, 0.68);
+    --note-accent: #E2C66E;
+  }
+
+  .note-color-lavanda {
+    --note-bg: #E9E2F4;
+    --note-vellum: rgba(214, 200, 236, 0.62);
+    --note-accent: #BFAEDB;
+  }
+
+  .note-color-pesca {
+    --note-bg: #F9E4D4;
+    --note-vellum: rgba(242, 205, 178, 0.62);
+    --note-accent: #E0AE8E;
   }
 
   .note-tilt-0 { transform: rotate(-1.6deg); }

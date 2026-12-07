@@ -65,6 +65,9 @@ const pensieri = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     paperStyle: z.enum(['postit', 'quadretti', 'strappato', 'cartolina']).default('postit'),
+    paperColor: z
+      .enum(['auto', 'crema', 'rosa', 'azzurro', 'salvia', 'giallo', 'lavanda', 'pesca'])
+      .default('auto'),
     mood: z.string().optional(),
   }),
 });

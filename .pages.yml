@@ -150,7 +150,7 @@ content:
     type: collection
     path: src/content/pensieri
     view:
-      fields: [title, paperStyle, mood, date]
+      fields: [title, paperStyle, paperColor, mood, date]
     fields:
       - { name: title, label: Titolo breve, type: string, required: true }
       - { name: date, label: Data, type: date, required: true }
@@ -160,5 +160,11 @@ content:
         default: postit
         options:
           values: ["postit", "quadretti", "strappato", "cartolina"]
+      - name: paperColor
+        label: Colore del foglietto
+        type: select
+        default: auto
+        options:
+          values: ["auto", "crema", "rosa", "azzurro", "salvia", "giallo", "lavanda", "pesca"]
       - { name: mood, label: Mood / Etichetta (facoltativa), type: string }
       - { name: body, label: Pensiero libero, type: rich-text }
