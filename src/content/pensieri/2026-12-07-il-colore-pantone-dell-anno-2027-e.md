@@ -2,7 +2,7 @@
 title: Il colore Pantone dell'anno 2027 è...?
 date: 2026-12-07
 paperStyle: cartolina
-paperColor: azzurro
+paperColor: salvia
 mood: trend
 ---
 ## ***Acqua Splash!***
