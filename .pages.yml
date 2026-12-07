@@ -19,6 +19,7 @@ content:
       - { name: creativeMedium, label: Mezzi creativi (Home), type: string }
       - { name: homeWelcomeLeft, label: Testo Benvenuti — colonna sinistra (Home), type: text }
       - { name: homeWelcomeRight, label: Testo Benvenuti — colonna destra (Home), type: text }
+      - { name: letterGreeting, label: Saluto nella lettera in Home (facoltativo), type: text }
       - { name: bioTitle, label: Titolo pagina Chi sono, type: string }
       - { name: bioParagraph1, label: Biografia — primo paragrafo, type: text }
       - { name: bioParagraph2, label: Biografia — secondo paragrafo, type: text }

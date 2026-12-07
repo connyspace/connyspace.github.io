@@ -1,0 +1,676 @@
+---
+import type { UpdateItem } from '../utils/latestUpdates';
+
+interface Props {
+  items: UpdateItem[];
+  greeting?: string;
+}
+
+const { items, greeting = '' } = Astro.props;
+const serializedItems = JSON.stringify(items);
+---
+
+<!-- Delicate Floating Wax-Sealed Envelope Trigger (Home only) -->
+<div class="letter-fab-wrap" id="letter-fab-wrap" hidden>
+  <button
+    type="button"
+    class="letter-fab"
+    id="letter-fab"
+    aria-label="Apri la lettera con le ultime novità di Conny"
+    title="Apri la posta da Conny"
+  >
+    <span class="fab-pill font-pencil" id="letter-fab-pill">C'è posta per te ✦</span>
+    <span class="fab-badge" id="letter-fab-badge" aria-hidden="true">1</span>
+
+    <span class="mini-envelope" aria-hidden="true">
+      <span class="mini-flap"></span>
+      <img src="/graphics/charm-seal.svg" alt="" class="mini-seal" />
+    </span>
+  </button>
+</div>
+
+<!-- 3D Opening Envelope + Sliding Paper Sheet Modal -->
+<div
+  class="letter-modal"
+  id="letter-modal"
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="letter-sheet-title"
+>
+  <div class="letter-backdrop" data-letter-close></div>
+
+  <div class="letter-stage">
+    <div class="envelope-stage" id="envelope-stage">
+      <!-- Envelope back & 3D triangular top flap -->
+      <div class="env-back" aria-hidden="true"></div>
+      <div class="env-flap" aria-hidden="true">
+        <img src="/graphics/charm-seal.svg" alt="" class="env-flap-seal" />
+      </div>
+
+      <!-- Paper Letter Sheet sliding out of the pocket -->
+      <article class="letter-sheet">
+        <header class="sheet-top-bar">
+          <span class="micro-label sheet-kicker">POSTA DA CONNY • CONNY.SPACE</span>
+          <button type="button" class="sheet-close" data-letter-close aria-label="Chiudi la lettera">
+            ✕ Chiudi
+          </button>
+        </header>
+
+        {
+          greeting && greeting.trim().length > 0 && (
+            <p class="sheet-greeting font-pencil">{greeting.trim()}</p>
+          )
+        }
+
+        <div class="sheet-content">
+          <div class="sheet-meta-row">
+            <span class="paper-badge" id="letter-section-label"></span>
+            <span class="micro-label" id="letter-date-label"></span>
+          </div>
+
+          <div class="sheet-main-grid" id="letter-main-grid">
+            <div class="sheet-polaroid" id="letter-photo-wrap" hidden>
+              <img id="letter-photo" src="" alt="" />
+            </div>
+
+            <div class="sheet-copy">
+              <h2 class="font-serif sheet-title" id="letter-sheet-title"></h2>
+              <p class="sheet-excerpt" id="letter-sheet-excerpt"></p>
+              <a href="/" class="btn-editorial" id="letter-read-link">APRI E LEGGI →</a>
+            </div>
+          </div>
+        </div>
+
+        <footer class="sheet-pagination" id="letter-pagination" hidden>
+          <button type="button" class="page-arrow" id="letter-prev">← Foglio prec.</button>
+          <span class="micro-label" id="letter-counter">FOGLIO 1 DI 1</span>
+          <button type="button" class="page-arrow" id="letter-next">Foglio succ. →</button>
+        </footer>
+      </article>
+
+      <!-- Envelope front pocket flaps -->
+      <div class="env-pocket" aria-hidden="true"></div>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="letter-items-data" set:html={serializedItems}></script>
+
+<style>
+  /* Floating Delicate Trigger */
+  .letter-fab-wrap {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 90;
+  }
+
+  .letter-fab-wrap[hidden] {
+    display: none;
+  }
+
+  .letter-fab {
+    position: relative;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.45rem;
+    transition: transform 0.22s ease, opacity 0.22s ease;
+  }
+
+  .letter-fab.is-read {
+    opacity: 0.84;
+  }
+
+  .letter-fab:hover {
+    opacity: 1;
+    transform: translateY(-4px) rotate(-1.5deg);
+  }
+
+  .letter-fab.is-unread .mini-envelope {
+    animation: envelopeBob 3.6s ease-in-out infinite;
+  }
+
+  .fab-pill {
+    background: var(--sheet-cream);
+    color: var(--ink);
+    font-size: 1.28rem;
+    line-height: 1;
+    padding: 0.35rem 0.78rem;
+    box-shadow: var(--shadow-paper);
+    transform: rotate(-2deg);
+    white-space: nowrap;
+  }
+
+  .letter-fab.is-read .fab-pill,
+  .letter-fab.is-read .fab-badge {
+    display: none;
+  }
+
+  .fab-badge {
+    position: absolute;
+    top: 1.65rem;
+    right: -6px;
+    z-index: 4;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--berry);
+    color: var(--paper-ivory);
+    font-family: var(--font-sans);
+    font-size: 0.66rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 3px 8px rgba(35, 31, 29, 0.24);
+  }
+
+  .mini-envelope {
+    position: relative;
+    display: block;
+    width: 92px;
+    height: 60px;
+    background: #FAF7F0;
+    box-shadow: var(--shadow-lift);
+    overflow: hidden;
+    border: 1px solid rgba(35, 31, 29, 0.08);
+  }
+
+  .mini-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 36px;
+    background: linear-gradient(180deg, #EFE9DA 0%, #FAF7F0 100%);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    border-bottom: 1px solid rgba(35, 31, 29, 0.08);
+  }
+
+  .mini-seal {
+    position: absolute;
+    left: 50%;
+    top: 56%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+  }
+
+  @keyframes envelopeBob {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-4px) rotate(-1.5deg); }
+  }
+
+  /* Modal & 3D Envelope Stage */
+  .letter-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+    overflow-y: auto;
+  }
+
+  .letter-modal[hidden] {
+    display: none;
+  }
+
+  .letter-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(35, 31, 29, 0.48);
+    backdrop-filter: blur(4px);
+  }
+
+  .letter-stage {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 610px;
+    perspective: 1100px;
+    margin: auto;
+  }
+
+  .envelope-stage {
+    position: relative;
+    padding-bottom: 54px;
+  }
+
+  .env-back {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 0;
+    height: 150px;
+    background: #E6DFCE;
+    box-shadow: var(--shadow-lift);
+    z-index: 1;
+  }
+
+  .env-flap {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 62px;
+    height: 92px;
+    background: linear-gradient(180deg, #EFE9D8 0%, #E3DAC6 100%);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transform: rotateX(0deg);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  .env-flap-seal {
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    transform: translateX(-50%);
+    width: 34px;
+    height: 34px;
+  }
+
+  .envelope-stage.is-open .env-flap {
+    transform: rotateX(-170deg);
+    opacity: 0.35;
+    z-index: 1;
+  }
+
+  .env-pocket {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 0;
+    height: 82px;
+    background: linear-gradient(180deg, #F3EEE1 0%, #E9E2D1 100%);
+    clip-path: polygon(0 0, 50% 42%, 100% 0, 100% 100%, 0 100%);
+    box-shadow: 0 -4px 12px rgba(35, 31, 29, 0.08);
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .letter-sheet {
+    position: relative;
+    z-index: 3;
+    background: var(--sheet-cream);
+    padding: 1.55rem 1.75rem 1.65rem;
+    box-shadow: var(--shadow-lift);
+    transform: translateY(58px) scale(0.95);
+    opacity: 0;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.14s, opacity 0.4s ease 0.14s;
+  }
+
+  .envelope-stage.is-open .letter-sheet {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    z-index: 6;
+  }
+
+  .sheet-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .sheet-kicker {
+    color: var(--berry);
+  }
+
+  .sheet-close {
+    background: none;
+    border: 1px solid var(--hairline);
+    font-family: var(--font-sans);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.32rem 0.68rem;
+    color: var(--ink);
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .sheet-close:hover {
+    background: var(--paper-cream);
+  }
+
+  .sheet-greeting {
+    margin: 0 0 1rem;
+    padding: 0.55rem 0.8rem;
+    background: rgba(196, 217, 236, 0.35);
+    font-size: 1.48rem;
+    line-height: 1.12;
+    color: var(--pencil);
+  }
+
+  .sheet-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .sheet-main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+    align-items: center;
+  }
+
+  @media (min-width: 560px) {
+    .sheet-main-grid.has-photo {
+      grid-template-columns: 185px 1fr;
+    }
+  }
+
+  .sheet-polaroid {
+    background: #FFFFFF;
+    padding: 0.42rem;
+    box-shadow: var(--shadow-photo);
+    transform: rotate(-1.5deg);
+  }
+
+  .sheet-polaroid[hidden] {
+    display: none;
+  }
+
+  .sheet-polaroid img {
+    width: 100%;
+    aspect-ratio: 4 / 4.2;
+    object-fit: cover;
+  }
+
+  .sheet-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+
+  .sheet-title {
+    margin: 0;
+    font-size: clamp(1.55rem, 3.2vw, 2rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.1;
+  }
+
+  .sheet-excerpt {
+    margin: 0 0 0.45rem;
+    font-size: 0.88rem;
+    line-height: 1.58;
+    color: var(--ink-muted);
+  }
+
+  .sheet-pagination {
+    margin-top: 1.35rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(35, 31, 29, 0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .sheet-pagination[hidden] {
+    display: none;
+  }
+
+  .page-arrow {
+    background: none;
+    border: none;
+    padding: 0.2rem 0;
+    font-family: var(--font-sans);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--berry);
+    cursor: pointer;
+  }
+
+  .page-arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  @media (max-width: 600px) {
+    .letter-fab-wrap {
+      right: 1rem;
+      bottom: 1rem;
+    }
+    .mini-envelope {
+      width: 78px;
+      height: 52px;
+    }
+    .letter-sheet {
+      padding: 1.25rem 1.2rem 1.35rem;
+    }
+  }
+</style>
+
+<script>
+  interface ClientUpdateItem {
+    uid: string;
+    sectionLabel: string;
+    title: string;
+    excerpt: string;
+    image?: string;
+    href: string;
+    dateFormatted: string;
+  }
+
+  const STORAGE_KEY = 'conny_letter_seen_v1';
+
+  function initLetterPopup() {
+    const dataEl = document.getElementById('letter-items-data');
+    const fabWrap = document.getElementById('letter-fab-wrap');
+    const fab = document.getElementById('letter-fab');
+    const badge = document.getElementById('letter-fab-badge');
+    const pill = document.getElementById('letter-fab-pill');
+    const modal = document.getElementById('letter-modal');
+    const stage = document.getElementById('envelope-stage');
+
+    if (!dataEl || !fabWrap || !fab || !badge || !pill || !modal || !stage) return;
+    if (fab.dataset.bound === 'true') return;
+    fab.dataset.bound = 'true';
+
+    document.body.style.overflow = '';
+    if ((window as any).__letterAbort) {
+      (window as any).__letterAbort.abort();
+    }
+    (window as any).__letterAbort = new AbortController();
+
+    let allItems: ClientUpdateItem[] = [];
+    try {
+      allItems = JSON.parse(dataEl.textContent || '[]');
+    } catch {
+      allItems = [];
+    }
+    if (allItems.length === 0) return;
+
+    // Determine new vs returning visitor state
+    let storedSeen: string[] | null = null;
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed?.seenIds)) {
+          storedSeen = parsed.seenIds;
+        }
+      }
+    } catch {
+      storedSeen = null;
+    }
+
+    let activeSheets: ClientUpdateItem[] = [];
+    let hasUnread = false;
+
+    if (storedSeen === null) {
+      // First-time visitor: Option 1 -> show 1 newest item
+      activeSheets = allItems.slice(0, 1);
+      hasUnread = activeSheets.length > 0;
+    } else {
+      const seenSet = new Set(storedSeen);
+      const unseen = allItems.filter((item) => !seenSet.has(item.uid)).slice(0, 3);
+      if (unseen.length > 0) {
+        activeSheets = unseen;
+        hasUnread = true;
+      } else {
+        activeSheets = allItems.slice(0, 3);
+        hasUnread = false;
+      }
+    }
+
+    if (hasUnread) {
+      fab.classList.add('is-unread');
+      fab.classList.remove('is-read');
+      badge.textContent = String(activeSheets.length);
+      pill.textContent =
+        activeSheets.length > 1
+          ? `Ci sono ${activeSheets.length} novità ✦`
+          : "C'è posta per te ✦";
+    } else {
+      fab.classList.remove('is-unread');
+      fab.classList.add('is-read');
+    }
+
+    fabWrap.removeAttribute('hidden');
+
+    // Sheet rendering
+    const sectionEl = document.getElementById('letter-section-label');
+    const dateEl = document.getElementById('letter-date-label');
+    const mainGrid = document.getElementById('letter-main-grid');
+    const photoWrap = document.getElementById('letter-photo-wrap');
+    const photoEl = document.getElementById('letter-photo') as HTMLImageElement | null;
+    const titleEl = document.getElementById('letter-sheet-title');
+    const excerptEl = document.getElementById('letter-sheet-excerpt');
+    const linkEl = document.getElementById('letter-read-link') as HTMLAnchorElement | null;
+    const paginationEl = document.getElementById('letter-pagination');
+    const counterEl = document.getElementById('letter-counter');
+    const prevBtn = document.getElementById('letter-prev') as HTMLButtonElement | null;
+    const nextBtn = document.getElementById('letter-next') as HTMLButtonElement | null;
+
+    let currentIndex = 0;
+
+    function renderSheet(idx: number) {
+      const item = activeSheets[idx];
+      if (!item || !sectionEl || !dateEl || !mainGrid || !photoWrap || !photoEl || !titleEl || !excerptEl || !linkEl) {
+        return;
+      }
+
+      sectionEl.textContent = item.sectionLabel;
+      dateEl.textContent = item.dateFormatted;
+      titleEl.textContent = item.title;
+      excerptEl.textContent = item.excerpt;
+      linkEl.href = item.href;
+
+      if (item.image) {
+        photoEl.src = item.image;
+        photoEl.alt = item.title;
+        photoWrap.removeAttribute('hidden');
+        mainGrid.classList.add('has-photo');
+      } else {
+        photoEl.removeAttribute('src');
+        photoEl.alt = '';
+        photoWrap.setAttribute('hidden', '');
+        mainGrid.classList.remove('has-photo');
+      }
+
+      if (paginationEl && counterEl && prevBtn && nextBtn) {
+        if (activeSheets.length > 1) {
+          paginationEl.removeAttribute('hidden');
+          counterEl.textContent = `FOGLIO ${idx + 1} DI ${activeSheets.length}`;
+          prevBtn.disabled = idx === 0;
+          nextBtn.disabled = idx === activeSheets.length - 1;
+        } else {
+          paginationEl.setAttribute('hidden', '');
+        }
+      }
+    }
+
+    function markAllSeen() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({ seenIds: allItems.map((i) => i.uid) })
+        );
+      } catch {
+        // Ignore storage errors
+      }
+      fab?.classList.remove('is-unread');
+      fab?.classList.add('is-read');
+    }
+
+    function openLetter() {
+      currentIndex = 0;
+      renderSheet(currentIndex);
+      markAllSeen();
+      modal?.removeAttribute('hidden');
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          stage?.classList.add('is-open');
+        });
+      });
+    }
+
+    function closeLetter() {
+      stage?.classList.remove('is-open');
+      modal?.setAttribute('hidden', '');
+      document.body.style.overflow = '';
+    }
+
+    fab.addEventListener('click', openLetter);
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        if (currentIndex > 0) {
+          currentIndex -= 1;
+          renderSheet(currentIndex);
+        }
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        if (currentIndex < activeSheets.length - 1) {
+          currentIndex += 1;
+          renderSheet(currentIndex);
+        }
+      });
+    }
+
+    modal.querySelectorAll('[data-letter-close]').forEach((el) => {
+      el.addEventListener('click', closeLetter);
+    });
+
+    if (linkEl) {
+      linkEl.addEventListener('click', () => {
+        document.body.style.overflow = '';
+      });
+    }
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !modal.hasAttribute('hidden')) {
+        closeLetter();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown, { signal: (window as any).__letterAbort?.signal });
+  }
+
+  document.addEventListener('astro:page-load', initLetterPopup);
+</script>

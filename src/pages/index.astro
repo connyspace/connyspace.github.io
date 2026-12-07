@@ -2,7 +2,11 @@
 import { getCollection } from 'astro:content';
 import FanzineLayout from '../layouts/FanzineLayout.astro';
 import BinderHero from '../components/BinderHero.astro';
+import LetterPopup from '../components/LetterPopup.astro';
+import { getLatestUpdates } from '../utils/latestUpdates';
 import site from '../data/site.json';
+
+const latestUpdates = await getLatestUpdates(6);
 
 const allReviews = (await getCollection('recensioni')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
@@ -140,6 +144,8 @@ const formatDate = (d: Date) =>
       }
     </div>
   </section>
+
+  <LetterPopup items={latestUpdates} greeting={site.letterGreeting} />
 </FanzineLayout>
 
 <style>
