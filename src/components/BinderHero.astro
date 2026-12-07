@@ -176,7 +176,7 @@ import site from '../data/site.json';
   .tilted-photo {
     display: block;
     width: 235px;
-    background: #FFFFFF;
+    background: var(--polaroid-bg);
     padding: 0.45rem;
     box-shadow: var(--shadow-photo);
     transform: rotate(-4.5deg);
@@ -267,12 +267,12 @@ import site from '../data/site.json';
   }
 
   .hairline-form {
-    border: 1px solid rgba(35, 31, 29, 0.36);
+    border: 1px solid var(--hairline);
   }
 
   .form-cell {
     padding: 0.42rem 0.6rem 0.35rem;
-    border-bottom: 1px solid rgba(35, 31, 29, 0.32);
+    border-bottom: 1px solid var(--hairline);
     display: flex;
     flex-direction: column;
     gap: 0.08rem;
@@ -284,7 +284,7 @@ import site from '../data/site.json';
   }
 
   .form-split .form-cell:first-child {
-    border-right: 1px solid rgba(35, 31, 29, 0.32);
+    border-right: 1px solid var(--hairline);
   }
 
   .form-bottom-row {
@@ -294,7 +294,7 @@ import site from '../data/site.json';
 
   .form-bottom-row .form-cell {
     border-bottom: none;
-    border-right: 1px solid rgba(35, 31, 29, 0.32);
+    border-right: 1px solid var(--hairline);
   }
 
   .stamp-cell {
@@ -367,7 +367,7 @@ import site from '../data/site.json';
   .portrait-polaroid {
     display: block;
     width: 220px;
-    background: #FFFFFF;
+    background: var(--polaroid-bg);
     padding: 0.6rem 0.6rem 1.85rem;
     box-shadow: var(--shadow-photo);
   }
@@ -466,7 +466,7 @@ import site from '../data/site.json';
     font-size: 0.54rem;
     font-weight: 700;
     letter-spacing: 0.14em;
-    color: var(--olive-deep);
+    color: var(--berry);
   }
 
   .ricette-mini-hand {

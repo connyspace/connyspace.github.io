@@ -227,7 +227,7 @@ const formatDate = (d: Date) =>
 
   .contact-cell {
     display: block;
-    background: #FFFFFF;
+    background: var(--polaroid-bg);
     padding: 0.25rem;
     text-decoration: none;
     transition: transform 0.18s ease;
@@ -313,7 +313,7 @@ const formatDate = (d: Date) =>
     font-size: 0.54rem;
     font-weight: 600;
     letter-spacing: 0.16em;
-    color: rgba(35, 31, 29, 0.72);
+    color: var(--ink-muted);
   }
 
   .blue-columns {
@@ -327,7 +327,7 @@ const formatDate = (d: Date) =>
     margin: 0;
     font-size: 0.74rem;
     line-height: 1.55;
-    color: rgba(35, 31, 29, 0.86);
+    color: var(--ink);
   }
 
   .blue-cta-wrap {
@@ -378,7 +378,7 @@ const formatDate = (d: Date) =>
     font-weight: 500;
     letter-spacing: 0.08em;
     text-decoration: none;
-    color: rgba(35, 31, 29, 0.88);
+    color: var(--ink);
     transition: color 0.15s ease;
   }
 
@@ -411,7 +411,7 @@ const formatDate = (d: Date) =>
     text-align: center;
     font-size: clamp(4.2rem, 11vw, 9.2rem);
     line-height: 0.8;
-    color: rgba(35, 31, 29, 0.12);
+    color: var(--watermark-ink);
     margin-top: -2.2rem;
     pointer-events: none;
     user-select: none;

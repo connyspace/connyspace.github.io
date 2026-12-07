@@ -355,4 +355,18 @@ const displayTitle = title.trim() || 'In cuffia questo mese';
     color: var(--ink-muted);
     text-align: center;
   }
+
+  :global(html[data-theme="lamp"]) .cassette-platform {
+    background: rgba(41, 58, 74, 0.72);
+  }
+
+  :global(html[data-theme="lamp"]) .cassette-window {
+    background: rgba(20, 16, 13, 0.45);
+    border-color: rgba(242, 232, 216, 0.12);
+  }
+
+  :global(html[data-theme="lamp"]) .cassette-empty-state {
+    background: rgba(31, 26, 22, 0.55);
+    border-color: rgba(242, 232, 216, 0.22);
+  }
 </style>

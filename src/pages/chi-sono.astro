@@ -135,7 +135,7 @@ import site from '../data/site.json';
 
   .about-polaroid {
     margin: 0;
-    background: #FFFFFF;
+    background: var(--polaroid-bg);
     padding: 0.75rem 0.75rem 1.35rem;
     box-shadow: var(--shadow-photo);
     transform: rotate(-2deg);
@@ -239,7 +239,7 @@ import site from '../data/site.json';
     margin: 0 0 1.25rem;
     line-height: 1.6;
     font-size: 0.9rem;
-    color: rgba(35, 31, 29, 0.85);
+    color: var(--ink-muted);
   }
 
   .postcard-actions {
@@ -259,7 +259,7 @@ import site from '../data/site.json';
     flex-direction: column;
     align-items: flex-end;
     justify-content: space-between;
-    border-left: 1px solid rgba(35, 31, 29, 0.22);
+    border-left: 1px solid var(--hairline);
     padding-left: 1rem;
   }
 
@@ -279,7 +279,7 @@ import site from '../data/site.json';
   .postcard-lines span {
     display: block;
     height: 1px;
-    background: rgba(35, 31, 29, 0.28);
+    background: var(--hairline);
   }
 
   @media (max-width: 639px) {

@@ -5,6 +5,7 @@
   --paper-cream: #F1EDE0;
   --sheet-cream: #F7F2E8;
   --paper-ivory: #FAF7F0;
+  --polaroid-bg: #FFFFFF;
   --olive: #78833D;
   --olive-deep: #5C652D;
   --olive-card: #868E35;
@@ -21,6 +22,20 @@
   --stamp-blue: #2F55A4;
   --hairline: rgba(35, 31, 29, 0.24);
 
+  /* Semantic Surface & Accent Tokens */
+  --header-bg: rgba(241, 237, 224, 0.92);
+  --header-border: rgba(35, 31, 29, 0.08);
+  --surface-soft: rgba(250, 247, 240, 0.72);
+  --btn-bg: rgba(250, 247, 240, 0.78);
+  --btn-border: rgba(35, 31, 29, 0.38);
+  --btn-outline: rgba(35, 31, 29, 0.18);
+  --badge-bg: rgba(255, 255, 255, 0.68);
+  --footer-ink: #FAF7F0;
+  --watermark-ink: rgba(35, 31, 29, 0.12);
+  --rule-line: rgba(47, 85, 164, 0.14);
+  --grid-line: rgba(120, 131, 61, 0.1);
+  --quote-bg: rgba(196, 217, 236, 0.32);
+
   /* Typography */
   --font-script: 'Pinyon Script', cursive;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
@@ -36,6 +51,42 @@
   --max-w: 1180px;
 }
 
+/* Modalita Lampada da Scrivania (Warm Sepia / Tungsten Night) */
+html[data-theme="lamp"] {
+  --paper-cream: #1F1A16;
+  --sheet-cream: #2A231E;
+  --paper-ivory: #342B24;
+  --polaroid-bg: #362D26;
+  --olive: #2D331E;
+  --olive-deep: #1D2213;
+  --olive-card: #3D4526;
+  --folder-pink: #6A3D4D;
+  --berry: #E395AD;
+  --card-blue: #293A4A;
+  --sage-card: #2D3C30;
+  --vellum-pink: rgba(138, 76, 98, 0.42);
+  --ink: #F2E8D8;
+  --ink-muted: #C4B6A3;
+  --pencil: #DFCEB8;
+  --stamp-blue: #9AB7E4;
+  --hairline: rgba(242, 232, 216, 0.22);
+  --header-bg: rgba(31, 26, 22, 0.92);
+  --header-border: rgba(242, 232, 216, 0.1);
+  --surface-soft: rgba(52, 43, 36, 0.72);
+  --btn-bg: rgba(52, 43, 36, 0.86);
+  --btn-border: rgba(242, 232, 216, 0.34);
+  --btn-outline: rgba(242, 232, 216, 0.16);
+  --badge-bg: rgba(52, 43, 36, 0.85);
+  --footer-ink: #F2E8D8;
+  --watermark-ink: rgba(242, 232, 216, 0.08);
+  --rule-line: rgba(242, 232, 216, 0.11);
+  --grid-line: rgba(242, 232, 216, 0.08);
+  --quote-bg: rgba(41, 58, 74, 0.55);
+  --shadow-paper: 0 12px 30px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-lift: 0 20px 44px rgba(0, 0, 0, 0.55), 0 6px 14px rgba(0, 0, 0, 0.34);
+  --shadow-photo: 0 14px 28px rgba(0, 0, 0, 0.5), 0 3px 8px rgba(0, 0, 0, 0.32);
+}
+
 *,
 *::before,
 *::after {
@@ -48,6 +99,7 @@ html {
   color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.28s ease, color 0.28s ease;
 }
 
 body {
@@ -57,6 +109,16 @@ body {
   color: var(--ink);
   overflow-x: hidden;
   position: relative;
+  transition: background-color 0.28s ease, color 0.28s ease;
+}
+
+html[data-theme="lamp"] body {
+  background-image: radial-gradient(
+    ellipse 80% 55% at 50% 0%,
+    rgba(255, 198, 120, 0.09) 0%,
+    transparent 72%
+  );
+  background-attachment: fixed;
 }
 
 /* Delicate parchment paper grain */
@@ -113,8 +175,8 @@ a {
     to bottom,
     transparent,
     transparent 29px,
-    rgba(47, 85, 164, 0.14) 29px,
-    rgba(47, 85, 164, 0.14) 30px
+    var(--rule-line) 29px,
+    var(--rule-line) 30px
   );
   line-height: 30px;
 }
@@ -122,8 +184,8 @@ a {
 .grid-paper-subtle {
   background-color: var(--sheet-cream);
   background-image:
-    linear-gradient(to right, rgba(120, 131, 61, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(120, 131, 61, 0.1) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -164,7 +226,7 @@ a {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   padding: 0.28rem 0.7rem;
-  background: rgba(255, 255, 255, 0.68);
+  background: var(--badge-bg);
   border: 1px solid var(--hairline);
   color: var(--ink);
 }
@@ -183,9 +245,9 @@ a {
   text-decoration: none;
   padding: 0.72rem 1.35rem;
   color: var(--ink);
-  background: rgba(250, 247, 240, 0.78);
-  border: 1px solid rgba(35, 31, 29, 0.38);
-  outline: 1px solid rgba(35, 31, 29, 0.18);
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  outline: 1px solid var(--btn-outline);
   outline-offset: -4px;
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
@@ -203,7 +265,7 @@ a {
   flex-wrap: wrap;
   gap: 0.5rem 1.4rem;
   align-items: center;
-  border-bottom: 1px solid rgba(35, 31, 29, 0.14);
+  border-bottom: 1px solid var(--hairline);
   padding-bottom: 0.65rem;
 }
 
@@ -277,7 +339,7 @@ a {
 .editorial-prose blockquote {
   margin: 1.8rem 0;
   padding: 1.1rem 1.5rem;
-  background: rgba(196, 217, 236, 0.32);
+  background: var(--quote-bg);
   border-left: 2px solid var(--berry);
   font-family: var(--font-serif);
   font-style: italic;

@@ -42,6 +42,15 @@ const goatcounterCode = (gcUrlMatch ? gcUrlMatch[1] : gcInput).replace(/[^a-z0-9
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/graphics/sticker-star.svg" />
+    <script is:inline>
+      (function () {
+        try {
+          if (localStorage.getItem('conny_theme') === 'lamp') {
+            document.documentElement.setAttribute('data-theme', 'lamp');
+          }
+        } catch {}
+      })();
+    </script>
     <ClientRouter />
     {
       goatcounterCode && (
@@ -87,6 +96,22 @@ const goatcounterCode = (gcUrlMatch ? gcUrlMatch[1] : gcInput).replace(/[^a-z0-9
               </a>
             ))
           }
+          <button
+            type="button"
+            class="lamp-toggle"
+            id="theme-toggle"
+            aria-pressed="false"
+            aria-label="Attiva modalità lampada da scrivania"
+            title="Modalità lampada da scrivania"
+          >
+            <svg class="lamp-icon icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+            </svg>
+            <svg class="lamp-icon icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
         </nav>
       </div>
     </header>
@@ -225,6 +250,54 @@ const goatcounterCode = (gcUrlMatch ? gcUrlMatch[1] : gcInput).replace(/[^a-z0-9
       }
 
       document.addEventListener('astro:page-load', updateVisitCounter);
+
+      function applyStoredTheme() {
+        try {
+          if (localStorage.getItem('conny_theme') === 'lamp') {
+            document.documentElement.setAttribute('data-theme', 'lamp');
+          } else {
+            document.documentElement.removeAttribute('data-theme');
+          }
+        } catch {
+          // Ignore storage errors
+        }
+      }
+
+      function syncLampButton() {
+        const btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+        const isLamp = document.documentElement.getAttribute('data-theme') === 'lamp';
+        btn.setAttribute('aria-pressed', String(isLamp));
+        const label = isLamp
+          ? 'Torna alla luce del giorno'
+          : 'Attiva modalità lampada da scrivania';
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+
+        if (btn.dataset.bound !== 'true') {
+          btn.dataset.bound = 'true';
+          btn.addEventListener('click', () => {
+            const nextLamp = document.documentElement.getAttribute('data-theme') !== 'lamp';
+            if (nextLamp) {
+              document.documentElement.setAttribute('data-theme', 'lamp');
+            } else {
+              document.documentElement.removeAttribute('data-theme');
+            }
+            try {
+              localStorage.setItem('conny_theme', nextLamp ? 'lamp' : 'day');
+            } catch {
+              // Ignore storage errors
+            }
+            syncLampButton();
+          });
+        }
+      }
+
+      document.addEventListener('astro:after-swap', applyStoredTheme);
+      document.addEventListener('astro:page-load', () => {
+        applyStoredTheme();
+        syncLampButton();
+      });
     </script>
   </body>
 </html>
@@ -234,10 +307,50 @@ const goatcounterCode = (gcUrlMatch ? gcUrlMatch[1] : gcInput).replace(/[^a-z0-9
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(241, 237, 224, 0.92);
+    background: var(--header-bg);
     backdrop-filter: blur(8px);
     padding: 1.05rem 0 0.85rem;
-    border-bottom: 1px solid rgba(35, 31, 29, 0.08);
+    border-bottom: 1px solid var(--header-border);
+    transition: background-color 0.28s ease, border-color 0.28s ease;
+  }
+
+  .lamp-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--hairline);
+    background: var(--surface-soft);
+    color: var(--ink-muted);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+  }
+
+  .lamp-toggle:hover {
+    color: var(--ink);
+    transform: rotate(-10deg);
+  }
+
+  .lamp-toggle .icon-sun {
+    display: none;
+  }
+
+  :global(html[data-theme="lamp"]) .lamp-toggle {
+    color: #F3C982;
+    border-color: rgba(243, 201, 130, 0.38);
+    background: rgba(52, 43, 36, 0.9);
+  }
+
+  :global(html[data-theme="lamp"]) .lamp-toggle .icon-moon {
+    display: none;
+  }
+
+  :global(html[data-theme="lamp"]) .lamp-toggle .icon-sun {
+    display: block;
   }
 
   .header-grid {
@@ -250,8 +363,8 @@ const goatcounterCode = (gcUrlMatch ? gcUrlMatch[1] : gcInput).replace(/[^a-z0-9
   .nav-group {
     display: flex;
     align-items: center;
-    gap: 1.15rem;
-    flex-wrap: wrap;
+    gap: 0.92rem;
+    flex-wrap: nowrap;
   }
 
   .nav-left {
@@ -318,6 +431,7 @@ const goatcounterCode = (gcUrlMatch ? gcUrlMatch[1] : gcInput).replace(/[^a-z0-9
     .nav-left,
     .nav-right {
       justify-content: center;
+      flex-wrap: wrap;
       gap: 0.9rem 1.1rem;
     }
   }
@@ -326,7 +440,7 @@ const goatcounterCode = (gcUrlMatch ? gcUrlMatch[1] : gcInput).replace(/[^a-z0-9
   .site-footer {
     margin-top: 5rem;
     background: var(--olive);
-    color: var(--paper-ivory);
+    color: var(--footer-ink);
     padding: 3.2rem 0 1.8rem;
   }
 
@@ -342,7 +456,7 @@ const goatcounterCode = (gcUrlMatch ? gcUrlMatch[1] : gcInput).replace(/[^a-z0-9
     font-size: 2.8rem;
     line-height: 0.9;
     margin: 0 0 0.75rem;
-    color: var(--paper-ivory);
+    color: var(--footer-ink);
   }
 
   .footer-heading {
@@ -351,7 +465,7 @@ const goatcounterCode = (gcUrlMatch ? gcUrlMatch[1] : gcInput).replace(/[^a-z0-9
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--card-blue);
+    color: #C4D9EC;
   }
 
   .footer-desc {
@@ -442,12 +556,12 @@ const goatcounterCode = (gcUrlMatch ? gcUrlMatch[1] : gcInput).replace(/[^a-z0-9
     text-decoration: none;
     padding: 0.25rem 0.65rem;
     border: 1px solid rgba(250, 247, 240, 0.35);
-    color: var(--paper-ivory);
+    color: var(--footer-ink);
     transition: background-color 0.18s ease, color 0.18s ease;
   }
 
   .admin-link:hover {
-    background: var(--paper-ivory);
+    background: var(--footer-ink);
     color: var(--olive-deep);
   }
 </style>

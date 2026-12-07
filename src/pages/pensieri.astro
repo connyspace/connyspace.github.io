@@ -235,6 +235,62 @@ const formatDate = (d: Date) =>
   .note-body :global(ul:last-child) {
     margin-bottom: 0;
   }
+
+  :global(html[data-theme="lamp"]) .note-quadretti {
+    background-image:
+      linear-gradient(to right, rgba(242, 232, 216, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(242, 232, 216, 0.08) 1px, transparent 1px);
+  }
+
+  :global(html[data-theme="lamp"]) .note-strappato {
+    border-left-color: rgba(242, 232, 216, 0.2);
+  }
+
+  :global(html[data-theme="lamp"]) .note-cartolina {
+    outline-color: rgba(242, 232, 216, 0.16);
+  }
+
+  :global(html[data-theme="lamp"]) .note-color-crema {
+    --note-bg: #2F2821;
+    --note-vellum: rgba(47, 40, 33, 0.88);
+    --note-accent: #6A5C48;
+  }
+
+  :global(html[data-theme="lamp"]) .note-color-rosa {
+    --note-bg: #3D2831;
+    --note-vellum: rgba(61, 40, 49, 0.84);
+    --note-accent: #8F5269;
+  }
+
+  :global(html[data-theme="lamp"]) .note-color-azzurro {
+    --note-bg: #253647;
+    --note-vellum: rgba(37, 54, 71, 0.86);
+    --note-accent: #4F7499;
+  }
+
+  :global(html[data-theme="lamp"]) .note-color-salvia {
+    --note-bg: #28372C;
+    --note-vellum: rgba(40, 55, 44, 0.86);
+    --note-accent: #5C7762;
+  }
+
+  :global(html[data-theme="lamp"]) .note-color-giallo {
+    --note-bg: #3D3421;
+    --note-vellum: rgba(61, 52, 33, 0.86);
+    --note-accent: #9C8344;
+  }
+
+  :global(html[data-theme="lamp"]) .note-color-lavanda {
+    --note-bg: #322940;
+    --note-vellum: rgba(50, 41, 64, 0.86);
+    --note-accent: #766399;
+  }
+
+  :global(html[data-theme="lamp"]) .note-color-pesca {
+    --note-bg: #3E2C23;
+    --note-vellum: rgba(62, 44, 35, 0.86);
+    --note-accent: #9B684E;
+  }
 </style>
 
 <script>

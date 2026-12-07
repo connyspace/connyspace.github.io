@@ -696,6 +696,7 @@ const serializedItems = JSON.stringify(items);
     position: relative;
     z-index: 2;
     background: var(--sheet-cream);
+    color: var(--ink);
     padding: 1.45rem 1.7rem 1.55rem;
     box-shadow: var(--shadow-lift);
     transition: background-color 0.25s ease;
@@ -922,6 +923,7 @@ const serializedItems = JSON.stringify(items);
     font-weight: 500;
     font-style: italic;
     line-height: 1.1;
+    color: var(--ink);
   }
 
   .sheet-excerpt {
@@ -1020,6 +1022,28 @@ const serializedItems = JSON.stringify(items);
       max-height: 195px;
       aspect-ratio: 4 / 3;
     }
+  }
+
+  /* Preserve warm physical paper ink inside the candlelit letter popup */
+  :global(html[data-theme="lamp"]) .letter-stage,
+  :global(html[data-theme="lamp"]) .letter-fab {
+    --ink: #231F1D;
+    --ink-muted: #5A534D;
+    --pencil: #3E3934;
+    --berry: #AA5873;
+    --sheet-cream: #F2EBD9;
+    --paper-ivory: #FAF7F0;
+    --btn-bg: rgba(250, 247, 240, 0.86);
+    --btn-border: rgba(35, 31, 29, 0.38);
+    --btn-outline: rgba(35, 31, 29, 0.18);
+    --badge-bg: rgba(255, 255, 255, 0.72);
+    --hairline: rgba(35, 31, 29, 0.24);
+  }
+
+  :global(html[data-theme="lamp"]) .peeking-envelope-box,
+  :global(html[data-theme="lamp"]) .extracted-stack-shell,
+  :global(html[data-theme="lamp"]) .mini-envelope {
+    filter: brightness(0.93) sepia(0.06);
   }
 </style>
 

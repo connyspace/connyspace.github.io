@@ -128,7 +128,7 @@ const formatDate = (d: Date) =>
     bottom: -20px;
     border-radius: 50%;
     border: 1px solid rgba(47, 85, 164, 0.3);
-    background: rgba(255, 255, 255, 0.45);
+    background: var(--surface-soft);
     animation: bubbleRise 8s infinite ease-in;
   }
 
@@ -167,7 +167,7 @@ const formatDate = (d: Date) =>
   }
 
   .tank-polaroid {
-    background: #FFFFFF;
+    background: var(--polaroid-bg);
     padding: 0.65rem 0.65rem 1.2rem;
     box-shadow: var(--shadow-photo);
     transform: rotate(-1.8deg);
@@ -291,7 +291,7 @@ const formatDate = (d: Date) =>
 
   .entry-img {
     padding: 0.45rem;
-    background: #FFFFFF;
+    background: var(--polaroid-bg);
     box-shadow: var(--shadow-photo);
     transform: rotate(-1.2deg);
   }
