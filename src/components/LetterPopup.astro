@@ -20,16 +20,18 @@ const serializedItems = JSON.stringify(items);
     title="Apri la posta da Conny"
   >
     <span class="fab-pill font-pencil" id="letter-fab-pill">C'è posta per te ✦</span>
-    <span class="fab-badge" id="letter-fab-badge" aria-hidden="true">1</span>
+    <span class="fab-badge" id="letter-fab-badge" aria-hidden="true">3</span>
 
     <span class="mini-envelope" aria-hidden="true">
+      <span class="mini-sheet-peek"></span>
       <span class="mini-flap"></span>
+      <span class="mini-pocket"></span>
       <img src="/graphics/charm-seal.svg" alt="" class="mini-seal" />
     </span>
   </button>
 </div>
 
-<!-- 3D Opening Envelope + Sliding Paper Sheet Modal -->
+<!-- 2-Stage Interactive Envelope Modal -->
 <div
   class="letter-modal"
   id="letter-modal"
@@ -40,57 +42,93 @@ const serializedItems = JSON.stringify(items);
 >
   <div class="letter-backdrop" data-letter-close></div>
 
-  <div class="letter-stage">
-    <div class="envelope-stage" id="envelope-stage">
-      <!-- Envelope back & 3D triangular top flap -->
-      <div class="env-back" aria-hidden="true"></div>
-      <div class="env-flap" aria-hidden="true">
-        <img src="/graphics/charm-seal.svg" alt="" class="env-flap-seal" />
-      </div>
+  <div class="letter-stage" id="letter-stage">
+    <div class="stage-top-actions">
+      <span class="stage-kicker font-pencil" id="stage-hint">
+        clicca sui fogli per estrarli dalla busta ↑
+      </span>
+      <button type="button" class="stage-close-btn" data-letter-close aria-label="Chiudi la lettera">
+        ✕ Chiudi
+      </button>
+    </div>
 
-      <!-- Paper Letter Sheet sliding out of the pocket -->
-      <article class="letter-sheet">
-        <header class="sheet-top-bar">
-          <span class="micro-label sheet-kicker">POSTA DA CONNY • CONNY.SPACE</span>
-          <button type="button" class="sheet-close" data-letter-close aria-label="Chiudi la lettera">
-            ✕ Chiudi
-          </button>
-        </header>
+    <!-- STAGE 1: Physical Envelope with Fanned Sheets Protruding Out the Top -->
+    <div class="peeking-view" id="peeking-view">
+      <div class="peeking-envelope-box" id="peeking-envelope-box">
+        <div class="env-back" aria-hidden="true"></div>
 
-        {
-          greeting && greeting.trim().length > 0 && (
-            <p class="sheet-greeting font-pencil">{greeting.trim()}</p>
-          )
-        }
-
-        <div class="sheet-content">
-          <div class="sheet-meta-row">
-            <span class="paper-badge" id="letter-section-label"></span>
-            <span class="micro-label" id="letter-date-label"></span>
-          </div>
-
-          <div class="sheet-main-grid" id="letter-main-grid">
-            <div class="sheet-polaroid" id="letter-photo-wrap" hidden>
-              <img id="letter-photo" src="" alt="" />
-            </div>
-
-            <div class="sheet-copy">
-              <h2 class="font-serif sheet-title" id="letter-sheet-title"></h2>
-              <p class="sheet-excerpt" id="letter-sheet-excerpt"></p>
-              <a href="/" class="btn-editorial" id="letter-read-link">APRI E LEGGI →</a>
-            </div>
-          </div>
+        <!-- 3D Triangular Flap that flips open -->
+        <div class="env-top-flap" aria-hidden="true">
+          <img src="/graphics/charm-seal.svg" alt="" class="env-flap-seal" />
         </div>
 
-        <footer class="sheet-pagination" id="letter-pagination" hidden>
-          <button type="button" class="page-arrow" id="letter-prev">← Foglio prec.</button>
-          <span class="micro-label" id="letter-counter">FOGLIO 1 DI 1</span>
-          <button type="button" class="page-arrow" id="letter-next">Foglio succ. →</button>
-        </footer>
-      </article>
+        <!-- Stacked Protruding Paper Sheets (rendered dynamically up to 3) -->
+        <div class="peeking-stack" id="peeking-stack"></div>
 
-      <!-- Envelope front pocket flaps -->
-      <div class="env-pocket" aria-hidden="true"></div>
+        <!-- Front Envelope Pocket overlapping the bottom of the sheets -->
+        <div class="env-front-pocket" aria-hidden="true">
+          <span class="pocket-fold pocket-left"></span>
+          <span class="pocket-fold pocket-right"></span>
+          <span class="pocket-bottom"></span>
+        </div>
+        <button
+          type="button"
+          class="env-pocket-btn"
+          id="env-pocket-trigger"
+          aria-label="Estrai i fogli dalla busta"
+        >
+          <span class="pocket-label font-script">Per te da Conny</span>
+          <span class="pocket-sub micro-label" id="pocket-count-label">APRI I FOGLI ↑</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- STAGE 2: Extracted Paper Stack Card -->
+    <div class="extracted-view" id="extracted-view" hidden>
+      <div class="extracted-stack-shell" id="extracted-stack-shell">
+        <article class="letter-sheet" id="letter-sheet">
+          <header class="sheet-top-bar">
+            <span class="micro-label sheet-kicker">POSTA DA CONNY • CONNY.SPACE</span>
+            <button type="button" class="back-to-env-btn" id="back-to-env-btn">
+              ↓ Rimetti nella busta
+            </button>
+          </header>
+
+          {
+            greeting && greeting.trim().length > 0 && (
+              <p class="sheet-greeting font-pencil">{greeting.trim()}</p>
+            )
+          }
+
+          <!-- Numbered Sheet Selector Tabs (shown when >1 sheet) -->
+          <div class="sheet-tabs" id="letter-tabs" hidden role="tablist" aria-label="Fogli nella lettera"></div>
+
+          <div class="sheet-content" id="letter-sheet-content">
+            <div class="sheet-meta-row">
+              <span class="paper-badge" id="letter-section-label"></span>
+              <span class="micro-label" id="letter-date-label"></span>
+            </div>
+
+            <div class="sheet-main-grid" id="letter-main-grid">
+              <div class="sheet-polaroid" id="letter-photo-wrap" hidden>
+                <img id="letter-photo" src="" alt="" />
+              </div>
+
+              <div class="sheet-copy">
+                <h2 class="font-serif sheet-title" id="letter-sheet-title"></h2>
+                <p class="sheet-excerpt" id="letter-sheet-excerpt"></p>
+                <a href="/" class="btn-editorial" id="letter-read-link">APRI E LEGGI →</a>
+              </div>
+            </div>
+          </div>
+
+          <footer class="sheet-pagination" id="letter-pagination" hidden>
+            <button type="button" class="page-arrow" id="letter-prev">← Foglio prec.</button>
+            <span class="micro-label" id="letter-counter">FOGLIO 1 DI 3</span>
+            <button type="button" class="page-arrow" id="letter-next">Foglio succ. →</button>
+          </footer>
+        </article>
+      </div>
     </div>
   </div>
 </div>
@@ -119,12 +157,12 @@ const serializedItems = JSON.stringify(items);
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 0.45rem;
+    gap: 0.5rem;
     transition: transform 0.22s ease, opacity 0.22s ease;
   }
 
   .letter-fab.is-read {
-    opacity: 0.84;
+    opacity: 0.86;
   }
 
   .letter-fab:hover {
@@ -154,9 +192,9 @@ const serializedItems = JSON.stringify(items);
 
   .fab-badge {
     position: absolute;
-    top: 1.65rem;
+    top: 1.55rem;
     right: -6px;
-    z-index: 4;
+    z-index: 6;
     width: 22px;
     height: 22px;
     border-radius: 50%;
@@ -173,12 +211,29 @@ const serializedItems = JSON.stringify(items);
   .mini-envelope {
     position: relative;
     display: block;
-    width: 92px;
-    height: 60px;
-    background: #FAF7F0;
+    width: 94px;
+    height: 62px;
+    background: #E8E1D0;
     box-shadow: var(--shadow-lift);
-    overflow: hidden;
     border: 1px solid rgba(35, 31, 29, 0.08);
+  }
+
+  /* Tiny sheet peeking out of the corner mini-envelope */
+  .mini-sheet-peek {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: -6px;
+    height: 24px;
+    background: #FAF7F0;
+    box-shadow: 0 -2px 6px rgba(35, 31, 29, 0.08);
+    transform: rotate(-1.5deg);
+    transition: transform 0.24s ease;
+    z-index: 1;
+  }
+
+  .letter-fab:hover .mini-sheet-peek {
+    transform: translateY(-5px) rotate(-2.5deg);
   }
 
   .mini-flap {
@@ -189,16 +244,25 @@ const serializedItems = JSON.stringify(items);
     height: 36px;
     background: linear-gradient(180deg, #EFE9DA 0%, #FAF7F0 100%);
     clip-path: polygon(0 0, 100% 0, 50% 100%);
-    border-bottom: 1px solid rgba(35, 31, 29, 0.08);
+    z-index: 3;
+  }
+
+  .mini-pocket {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #F5F0E4 0%, #ECE5D5 100%);
+    clip-path: polygon(0 18%, 50% 56%, 100% 18%, 100% 100%, 0 100%);
+    z-index: 2;
   }
 
   .mini-seal {
     position: absolute;
     left: 50%;
-    top: 56%;
+    top: 58%;
     transform: translate(-50%, -50%);
     width: 24px;
     height: 24px;
+    z-index: 4;
     pointer-events: none;
   }
 
@@ -207,14 +271,14 @@ const serializedItems = JSON.stringify(items);
     50% { transform: translateY(-4px) rotate(-1.5deg); }
   }
 
-  /* Modal & 3D Envelope Stage */
+  /* Modal & Stage */
   .letter-modal {
     position: fixed;
     inset: 0;
     z-index: 1000;
     display: grid;
     place-items: center;
-    padding: 1.25rem;
+    padding: 1.15rem;
     overflow-y: auto;
   }
 
@@ -225,7 +289,7 @@ const serializedItems = JSON.stringify(items);
   .letter-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(35, 31, 29, 0.48);
+    background: rgba(35, 31, 29, 0.5);
     backdrop-filter: blur(4px);
   }
 
@@ -233,38 +297,83 @@ const serializedItems = JSON.stringify(items);
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 610px;
-    perspective: 1100px;
+    max-width: 620px;
     margin: auto;
   }
 
-  .envelope-stage {
+  .stage-top-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.35rem;
     position: relative;
-    padding-bottom: 54px;
+    z-index: 12;
+  }
+
+  .stage-kicker {
+    font-size: 1.38rem;
+    color: var(--paper-ivory);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  .stage-close-btn {
+    background: var(--sheet-cream);
+    border: 1px solid rgba(35, 31, 29, 0.18);
+    font-family: var(--font-sans);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.38rem 0.8rem;
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: var(--shadow-paper);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .stage-close-btn:hover {
+    background: #FFFFFF;
+  }
+
+  /* STAGE 1: Physical Envelope with Protruding Sheets */
+  .peeking-view[hidden],
+  .extracted-view[hidden] {
+    display: none;
+  }
+
+  .peeking-envelope-box {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    margin: 0.25rem auto 0;
+    padding-top: 150px;
+    perspective: 1100px;
   }
 
   .env-back {
     position: absolute;
-    left: 8px;
-    right: 8px;
+    left: 0;
+    right: 0;
     bottom: 0;
-    height: 150px;
-    background: #E6DFCE;
+    height: 170px;
+    background: #DED6C4;
     box-shadow: var(--shadow-lift);
     z-index: 1;
   }
 
-  .env-flap {
+  .env-top-flap {
     position: absolute;
-    left: 8px;
-    right: 8px;
-    bottom: 62px;
-    height: 92px;
-    background: linear-gradient(180deg, #EFE9D8 0%, #E3DAC6 100%);
+    left: 0;
+    right: 0;
+    bottom: 70px;
+    height: 100px;
+    background: linear-gradient(180deg, #EFE9D8 0%, #DFD6C2 100%);
     clip-path: polygon(0 0, 100% 0, 50% 100%);
     transform-origin: top center;
     transform: rotateX(0deg);
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     z-index: 5;
     pointer-events: none;
   }
@@ -274,51 +383,221 @@ const serializedItems = JSON.stringify(items);
     left: 50%;
     bottom: 8px;
     transform: translateX(-50%);
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
   }
 
-  .envelope-stage.is-open .env-flap {
-    transform: rotateX(-170deg);
-    opacity: 0.35;
+  .peeking-envelope-box.is-flap-open .env-top-flap {
+    transform: rotateX(-176deg);
+    opacity: 0.32;
     z-index: 1;
   }
 
-  .env-pocket {
+  /* Stacked sheets protruding cleanly ABOVE the pocket */
+  .peeking-stack {
+    position: relative;
+    z-index: 2;
+    width: 88%;
+    height: 295px;
+    margin: 0 auto 42px;
+    transform: translateY(90px);
+    opacity: 0;
+    transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.14s, opacity 0.35s ease 0.14s;
+  }
+
+  .peeking-envelope-box.is-flap-open .peeking-stack {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  :global(.peek-sheet-btn) {
     position: absolute;
-    left: 8px;
-    right: 8px;
+    left: 0;
+    right: 0;
     bottom: 0;
-    height: 82px;
-    background: linear-gradient(180deg, #F3EEE1 0%, #E9E2D1 100%);
-    clip-path: polygon(0 0, 50% 42%, 100% 0, 100% 100%, 0 100%);
-    box-shadow: 0 -4px 12px rgba(35, 31, 29, 0.08);
+    text-align: left;
+    border: none;
+    cursor: pointer;
+    padding: 0.56rem 1.05rem 1rem;
+    box-shadow: 0 8px 22px rgba(36, 28, 22, 0.15);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+  }
+
+  :global(.peek-sheet-0) {
+    height: 205px;
+    background: #FAF7F0;
+    z-index: 4;
+    transform: rotate(-0.8deg);
+  }
+
+  :global(.peek-sheet-1) {
+    height: 262px;
+    background: #DDE9F5;
+    z-index: 3;
+    transform: rotate(1.6deg) translateX(5px);
+  }
+
+  :global(.peek-sheet-2) {
+    height: 318px;
+    background: #F6E6EB;
+    z-index: 2;
+    transform: rotate(-1.9deg) translateX(-5px);
+  }
+
+  :global(.peek-sheet-btn:hover) {
+    transform: translateY(-14px) rotate(0deg) !important;
+    box-shadow: 0 14px 28px rgba(36, 28, 22, 0.22);
+  }
+
+  :global(.peek-sheet-meta) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--berry);
+  }
+
+  :global(.peek-sheet-title) {
+    font-family: var(--font-serif);
+    font-size: 1.32rem;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :global(.peek-sheet-cta) {
+    font-family: var(--font-pencil);
+    font-size: 1.18rem;
+    line-height: 1;
+    color: var(--ink-muted);
+  }
+
+  /* Decorative Front Pocket (non-occluding) + Bottom Clickable Strip */
+  .env-front-pocket {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 162px;
     z-index: 4;
     pointer-events: none;
+    overflow: hidden;
+  }
+
+  .env-pocket-btn {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 105px;
+    z-index: 5;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 1.15rem;
+    gap: 0.25rem;
+  }
+
+  .pocket-fold {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .pocket-left {
+    background: #EDE6D5;
+    clip-path: polygon(0 0, 56% 52%, 0 100%);
+  }
+
+  .pocket-right {
+    background: #E7DFCC;
+    clip-path: polygon(100% 0, 44% 52%, 100% 100%);
+  }
+
+  .pocket-bottom {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #F6F1E5 0%, #ECE5D4 100%);
+    clip-path: polygon(0 100%, 50% 34%, 100% 100%);
+    box-shadow: 0 -4px 12px rgba(35, 31, 29, 0.06);
+    pointer-events: none;
+  }
+
+  .pocket-label {
+    position: relative;
+    z-index: 2;
+    font-size: 2.15rem;
+    line-height: 0.9;
+    color: rgba(35, 31, 29, 0.72);
+  }
+
+  .pocket-sub {
+    position: relative;
+    z-index: 2;
+    color: var(--berry);
+  }
+
+  /* STAGE 2: Extracted Paper Stack */
+  .extracted-stack-shell {
+    position: relative;
+    animation: sheetExtract 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .extracted-stack-shell.has-multi::before,
+  .extracted-stack-shell.has-multi::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    box-shadow: var(--shadow-paper);
+  }
+
+  .extracted-stack-shell.has-multi::before {
+    background: #DDE9F5;
+    transform: rotate(-1.8deg) translate(-6px, 5px);
+  }
+
+  .extracted-stack-shell.has-multi::after {
+    background: #F6E6EB;
+    transform: rotate(1.5deg) translate(6px, 4px);
+  }
+
+  @keyframes sheetExtract {
+    0% { opacity: 0; transform: translateY(42px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
   }
 
   .letter-sheet {
     position: relative;
-    z-index: 3;
+    z-index: 2;
     background: var(--sheet-cream);
-    padding: 1.55rem 1.75rem 1.65rem;
+    padding: 1.45rem 1.7rem 1.55rem;
     box-shadow: var(--shadow-lift);
-    transform: translateY(58px) scale(0.95);
-    opacity: 0;
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.14s, opacity 0.4s ease 0.14s;
-  }
-
-  .envelope-stage.is-open .letter-sheet {
-    transform: translateY(0) scale(1);
-    opacity: 1;
-    z-index: 6;
   }
 
   .sheet-top-bar {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.65rem;
     margin-bottom: 0.85rem;
   }
 
@@ -326,32 +605,79 @@ const serializedItems = JSON.stringify(items);
     color: var(--berry);
   }
 
-  .sheet-close {
+  .back-to-env-btn {
     background: none;
-    border: 1px solid var(--hairline);
+    border: none;
+    border-bottom: 1px solid var(--hairline);
+    padding: 0.15rem 0;
     font-family: var(--font-sans);
-    font-size: 0.64rem;
+    font-size: 0.62rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    padding: 0.32rem 0.68rem;
-    color: var(--ink);
+    color: var(--ink-muted);
     cursor: pointer;
     white-space: nowrap;
-    flex-shrink: 0;
   }
 
-  .sheet-close:hover {
-    background: var(--paper-cream);
+  .back-to-env-btn:hover {
+    color: var(--ink);
   }
 
   .sheet-greeting {
-    margin: 0 0 1rem;
+    margin: 0 0 0.95rem;
     padding: 0.55rem 0.8rem;
     background: rgba(196, 217, 236, 0.35);
-    font-size: 1.48rem;
+    font-size: 1.46rem;
     line-height: 1.12;
     color: var(--pencil);
+  }
+
+  .sheet-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid rgba(35, 31, 29, 0.12);
+  }
+
+  .sheet-tabs[hidden] {
+    display: none;
+  }
+
+  :global(.sheet-tab-btn) {
+    background: rgba(241, 237, 224, 0.7);
+    border: 1px solid rgba(35, 31, 29, 0.14);
+    padding: 0.32rem 0.65rem;
+    font-family: var(--font-sans);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  :global(.sheet-tab-btn:hover) {
+    color: var(--ink);
+    background: #FFFFFF;
+  }
+
+  :global(.sheet-tab-btn.is-active) {
+    background: var(--berry);
+    border-color: var(--berry);
+    color: var(--paper-ivory);
+  }
+
+  .sheet-content.is-swapping {
+    animation: sheetSwap 0.28s ease;
+  }
+
+  @keyframes sheetSwap {
+    0% { opacity: 0; transform: translateX(12px); }
+    100% { opacity: 1; transform: translateX(0); }
   }
 
   .sheet-meta-row {
@@ -416,8 +742,8 @@ const serializedItems = JSON.stringify(items);
   }
 
   .sheet-pagination {
-    margin-top: 1.35rem;
-    padding-top: 0.85rem;
+    margin-top: 1.3rem;
+    padding-top: 0.8rem;
     border-top: 1px solid rgba(35, 31, 29, 0.12);
     display: flex;
     justify-content: space-between;
@@ -440,6 +766,7 @@ const serializedItems = JSON.stringify(items);
     text-transform: uppercase;
     color: var(--berry);
     cursor: pointer;
+    white-space: nowrap;
   }
 
   .page-arrow:disabled {
@@ -453,11 +780,40 @@ const serializedItems = JSON.stringify(items);
       bottom: 1rem;
     }
     .mini-envelope {
-      width: 78px;
-      height: 52px;
+      width: 80px;
+      height: 54px;
     }
+    .peeking-envelope-box {
+      padding-top: 120px;
+    }
+    .env-back {
+      height: 155px;
+    }
+    .env-top-flap {
+      bottom: 65px;
+      height: 90px;
+    }
+    .env-front-pocket {
+      height: 146px;
+    }
+    .env-pocket-btn {
+      height: 92px;
+      padding-bottom: 0.85rem;
+    }
+    .peeking-stack {
+      height: 265px;
+      margin-bottom: 38px;
+    }
+    :global(.peek-sheet-0) { height: 185px; }
+    :global(.peek-sheet-1) { height: 238px; }
+    :global(.peek-sheet-2) { height: 290px; }
+    :global(.peek-sheet-title) { font-size: 1.18rem; }
     .letter-sheet {
-      padding: 1.25rem 1.2rem 1.35rem;
+      padding: 1.05rem 1.05rem 1.15rem;
+    }
+    .sheet-polaroid img {
+      max-height: 170px;
+      aspect-ratio: 4 / 3;
     }
   }
 </style>
@@ -473,7 +829,7 @@ const serializedItems = JSON.stringify(items);
     dateFormatted: string;
   }
 
-  const STORAGE_KEY = 'conny_letter_seen_v1';
+  const STORAGE_KEY = 'conny_letter_seen_v2';
 
   function initLetterPopup() {
     const dataEl = document.getElementById('letter-items-data');
@@ -482,9 +838,35 @@ const serializedItems = JSON.stringify(items);
     const badge = document.getElementById('letter-fab-badge');
     const pill = document.getElementById('letter-fab-pill');
     const modal = document.getElementById('letter-modal');
-    const stage = document.getElementById('envelope-stage');
+    const stageHint = document.getElementById('stage-hint');
 
-    if (!dataEl || !fabWrap || !fab || !badge || !pill || !modal || !stage) return;
+    const peekingView = document.getElementById('peeking-view');
+    const peekingBox = document.getElementById('peeking-envelope-box');
+    const peekingStack = document.getElementById('peeking-stack');
+    const pocketTrigger = document.getElementById('env-pocket-trigger');
+    const pocketCountLabel = document.getElementById('pocket-count-label');
+
+    const extractedView = document.getElementById('extracted-view');
+    const extractedShell = document.getElementById('extracted-stack-shell');
+    const backToEnvBtn = document.getElementById('back-to-env-btn');
+    const tabsContainer = document.getElementById('letter-tabs');
+    const sheetContent = document.getElementById('letter-sheet-content');
+
+    if (
+      !dataEl ||
+      !fabWrap ||
+      !fab ||
+      !badge ||
+      !pill ||
+      !modal ||
+      !peekingView ||
+      !peekingBox ||
+      !peekingStack ||
+      !extractedView ||
+      !extractedShell
+    ) {
+      return;
+    }
     if (fab.dataset.bound === 'true') return;
     fab.dataset.bound = 'true';
 
@@ -492,7 +874,8 @@ const serializedItems = JSON.stringify(items);
     if ((window as any).__letterAbort) {
       (window as any).__letterAbort.abort();
     }
-    (window as any).__letterAbort = new AbortController();
+    const abortCtrl = new AbortController();
+    (window as any).__letterAbort = abortCtrl;
 
     let allItems: ClientUpdateItem[] = [];
     try {
@@ -502,7 +885,6 @@ const serializedItems = JSON.stringify(items);
     }
     if (allItems.length === 0) return;
 
-    // Determine new vs returning visitor state
     let storedSeen: string[] | null = null;
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -520,8 +902,8 @@ const serializedItems = JSON.stringify(items);
     let hasUnread = false;
 
     if (storedSeen === null) {
-      // First-time visitor: Option 1 -> show 1 newest item
-      activeSheets = allItems.slice(0, 1);
+      // First visit: show up to 3 sheets stacked inside the envelope so the multi-sheet effect shines immediately
+      activeSheets = allItems.slice(0, 3);
       hasUnread = activeSheets.length > 0;
     } else {
       const seenSet = new Set(storedSeen);
@@ -550,7 +932,6 @@ const serializedItems = JSON.stringify(items);
 
     fabWrap.removeAttribute('hidden');
 
-    // Sheet rendering
     const sectionEl = document.getElementById('letter-section-label');
     const dateEl = document.getElementById('letter-date-label');
     const mainGrid = document.getElementById('letter-main-grid');
@@ -566,10 +947,92 @@ const serializedItems = JSON.stringify(items);
 
     let currentIndex = 0;
 
-    function renderSheet(idx: number) {
+    function buildPeekingStack() {
+      if (!peekingStack) return;
+      peekingStack.textContent = '';
+
+      // Render back-to-front (2, 1, 0) cleanly
+      for (let idx = activeSheets.length - 1; idx >= 0; idx--) {
+        const item = activeSheets[idx];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `peek-sheet-btn peek-sheet-${idx}`;
+        btn.setAttribute('aria-label', `Estrai foglio ${idx + 1}: ${item.title}`);
+
+        const meta = document.createElement('span');
+        meta.className = 'peek-sheet-meta';
+        const numSpan = document.createElement('span');
+        numSpan.textContent = `0${idx + 1} · ${item.sectionLabel}`;
+        const dateSpan = document.createElement('span');
+        dateSpan.textContent = item.dateFormatted;
+        meta.appendChild(numSpan);
+        meta.appendChild(dateSpan);
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'peek-sheet-title';
+        titleSpan.textContent = item.title;
+
+        btn.appendChild(meta);
+        btn.appendChild(titleSpan);
+
+        if (idx === 0) {
+          const ctaSpan = document.createElement('span');
+          ctaSpan.className = 'peek-sheet-cta';
+          ctaSpan.textContent =
+            activeSheets.length > 1
+              ? 'clicca sui fogli per estrarli ↑'
+              : 'clicca per estrarlo ↑';
+          btn.appendChild(ctaSpan);
+        }
+
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          showExtracted(idx);
+        });
+
+        peekingStack.appendChild(btn);
+      }
+
+      if (pocketCountLabel) {
+        pocketCountLabel.textContent =
+          activeSheets.length > 1
+            ? `ESTRAI I ${activeSheets.length} FOGLI ↑`
+            : 'ESTRAI IL FOGLIO ↑';
+      }
+    }
+
+    function buildSheetTabs() {
+      if (!tabsContainer) return;
+      tabsContainer.textContent = '';
+      if (activeSheets.length <= 1) {
+        tabsContainer.setAttribute('hidden', '');
+        return;
+      }
+      tabsContainer.removeAttribute('hidden');
+      activeSheets.forEach((item, idx) => {
+        const tabBtn = document.createElement('button');
+        tabBtn.type = 'button';
+        tabBtn.className = `sheet-tab-btn${idx === currentIndex ? ' is-active' : ''}`;
+        const shortSection = item.sectionLabel.split('·')[0].trim();
+        tabBtn.textContent = `0${idx + 1} · ${shortSection}`;
+        tabBtn.addEventListener('click', () => {
+          currentIndex = idx;
+          renderSheet(currentIndex, true);
+        });
+        tabsContainer.appendChild(tabBtn);
+      });
+    }
+
+    function renderSheet(idx: number, animate = false) {
       const item = activeSheets[idx];
       if (!item || !sectionEl || !dateEl || !mainGrid || !photoWrap || !photoEl || !titleEl || !excerptEl || !linkEl) {
         return;
+      }
+
+      if (animate && sheetContent) {
+        sheetContent.classList.remove('is-swapping');
+        void sheetContent.offsetWidth;
+        sheetContent.classList.add('is-swapping');
       }
 
       sectionEl.textContent = item.sectionLabel;
@@ -588,6 +1051,12 @@ const serializedItems = JSON.stringify(items);
         photoEl.alt = '';
         photoWrap.setAttribute('hidden', '');
         mainGrid.classList.remove('has-photo');
+      }
+
+      if (tabsContainer) {
+        tabsContainer.querySelectorAll('.sheet-tab-btn').forEach((el, tIdx) => {
+          el.classList.toggle('is-active', tIdx === idx);
+        });
       }
 
       if (paginationEl && counterEl && prevBtn && nextBtn) {
@@ -615,32 +1084,64 @@ const serializedItems = JSON.stringify(items);
       fab?.classList.add('is-read');
     }
 
-    function openLetter() {
-      currentIndex = 0;
-      renderSheet(currentIndex);
-      markAllSeen();
-      modal?.removeAttribute('hidden');
-      document.body.style.overflow = 'hidden';
+    function showPeeking() {
+      extractedView?.setAttribute('hidden', '');
+      peekingView?.removeAttribute('hidden');
+      peekingBox?.classList.remove('is-flap-open');
+      if (stageHint) {
+        stageHint.textContent = 'clicca sui fogli per estrarli dalla busta ↑';
+      }
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          stage?.classList.add('is-open');
+          peekingBox?.classList.add('is-flap-open');
         });
       });
     }
 
+    function showExtracted(idx = 0) {
+      currentIndex = idx;
+      extractedShell?.classList.toggle('has-multi', activeSheets.length > 1);
+      buildSheetTabs();
+      renderSheet(currentIndex, false);
+      peekingView?.setAttribute('hidden', '');
+      extractedView?.removeAttribute('hidden');
+      if (stageHint) {
+        stageHint.textContent =
+          activeSheets.length > 1
+            ? `fogli estratti (${activeSheets.length} novità)`
+            : 'foglio estratto';
+      }
+    }
+
+    function openLetter() {
+      buildPeekingStack();
+      markAllSeen();
+      modal?.removeAttribute('hidden');
+      document.body.style.overflow = 'hidden';
+      showPeeking();
+    }
+
     function closeLetter() {
-      stage?.classList.remove('is-open');
+      peekingBox?.classList.remove('is-flap-open');
       modal?.setAttribute('hidden', '');
       document.body.style.overflow = '';
     }
 
     fab.addEventListener('click', openLetter);
 
+    if (pocketTrigger) {
+      pocketTrigger.addEventListener('click', () => showExtracted(0));
+    }
+
+    if (backToEnvBtn) {
+      backToEnvBtn.addEventListener('click', showPeeking);
+    }
+
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
         if (currentIndex > 0) {
           currentIndex -= 1;
-          renderSheet(currentIndex);
+          renderSheet(currentIndex, true);
         }
       });
     }
@@ -649,7 +1150,7 @@ const serializedItems = JSON.stringify(items);
       nextBtn.addEventListener('click', () => {
         if (currentIndex < activeSheets.length - 1) {
           currentIndex += 1;
-          renderSheet(currentIndex);
+          renderSheet(currentIndex, true);
         }
       });
     }
@@ -664,12 +1165,15 @@ const serializedItems = JSON.stringify(items);
       });
     }
 
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !modal.hasAttribute('hidden')) {
-        closeLetter();
-      }
-    };
-    document.addEventListener('keydown', onKeyDown, { signal: (window as any).__letterAbort?.signal });
+    document.addEventListener(
+      'keydown',
+      (e: KeyboardEvent) => {
+        if (e.key === 'Escape' && !modal.hasAttribute('hidden')) {
+          closeLetter();
+        }
+      },
+      { signal: abortCtrl.signal }
+    );
   }
 
   document.addEventListener('astro:page-load', initLetterPopup);
