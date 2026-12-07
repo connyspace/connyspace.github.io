@@ -2,7 +2,7 @@
 title: Recensione Whalefall - Nella Balena.
 date: 2026-12-07
 category: Film
-rating: 1
+rating: 4.5
 cover: /uploads/WHALEFALL-NELLA-BALENA-IMMAGINI-2.jpg
 excerpt: >-
   Pensavo di trovarmi davanti al solito thriller, invece ho incontrato il
