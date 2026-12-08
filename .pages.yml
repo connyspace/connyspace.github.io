@@ -30,7 +30,7 @@ content:
       - { name: instagramUrl, label: Link profilo Instagram, type: string }
       - { name: playlistTitle, label: Playlist del mese — Titolo (Chi sono), type: string }
       - { name: playlistNote, label: Playlist del mese — Breve nota (Chi sono), type: text }
-      - { name: playlistUrl, label: Playlist del mese — Link Spotify, YouTube o Apple Music, type: string }
+      - { name: playlistUrl, label: "Playlist del mese — Link Spotify, YouTube o Apple Music", type: string }
       - { name: goatcounterCode, label: Codice GoatCounter per visite reali (es. connyspace), type: string }
       - { name: mushuSecretMessage, label: Easter Egg Mushu — Messaggio segreto nel footer, type: text }
       - { name: starSecretMessage, label: Easter Egg Stellina — Bigliettino segreto (3 clic), type: text }
@@ -69,7 +69,7 @@ content:
         type: object
         list: true
         fields:
-          - { name: label, label: Voce (es. Regia, Anno), type: string }
+          - { name: label, label: "Voce (es. Regia, Anno)", type: string }
           - { name: value, label: Valore, type: string }
       - { name: body, label: Testo della recensione, type: rich-text }
 
@@ -108,9 +108,9 @@ content:
         default: colore
         options:
           values: ["colore", "ritaglio"]
-      - { name: hex, label: Codice colore (es. #5EC4C2), type: string, default: "#5EC4C2" }
+      - { name: hex, label: "Codice colore (es. #5EC4C2)", type: string, default: "#5EC4C2" }
       - { name: image, label: Foto ritaglio / stoffa / texture (facoltativa), type: image }
-      - { name: season, label: Periodo o etichetta (es. Pantone 2027, Stoffe), type: string }
+      - { name: season, label: "Periodo o etichetta (es. Pantone 2027, Stoffe)", type: string }
       - { name: note, label: Due righe di ispirazione, type: text, required: true }
       - { name: order, label: Ordine nella mazzetta, type: number, default: 10 }
 
@@ -150,7 +150,7 @@ content:
       - { name: cover, label: Immagine di copertina, type: image, required: true }
       - { name: summary, label: Riassunto del dossier, type: text, required: true }
       - { name: status, label: Stato (es. Completato), type: string }
-      - { name: body, label: Racconto, bozzetti e riflessioni, type: rich-text }
+      - { name: body, label: "Racconto, bozzetti e riflessioni", type: rich-text }
 
   - name: acquario
     label: Diario dell'Acquario
