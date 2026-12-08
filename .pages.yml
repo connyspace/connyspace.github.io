@@ -92,6 +92,26 @@ content:
       - { name: featured, label: Mostra in Home?, type: boolean, default: false }
       - { name: order, label: Ordine, type: number, default: 10 }
 
+  - name: moodboard
+    label: Colori & Ritagli (Mazzetta in Arte)
+    type: collection
+    path: src/content/moodboard
+    view:
+      fields: [title, kind, hex, season, order]
+    fields:
+      - { name: title, label: Nome del colore o ritaglio, type: string, required: true }
+      - name: kind
+        label: Tipo di campione
+        type: select
+        default: colore
+        options:
+          values: ["colore", "ritaglio"]
+      - { name: hex, label: Codice colore (es. #5EC4C2), type: string, default: "#5EC4C2" }
+      - { name: image, label: Foto ritaglio / stoffa / texture (facoltativa), type: image }
+      - { name: season, label: Periodo o etichetta (es. Pantone 2027, Stoffe), type: string }
+      - { name: note, label: Due righe di ispirazione, type: text, required: true }
+      - { name: order, label: Ordine nella mazzetta, type: number, default: 10 }
+
   - name: ricette
     label: Ricette Senza Glutine
     type: collection

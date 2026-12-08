@@ -87,6 +87,19 @@ const ricette = defineCollection({
   }),
 });
 
+const moodboard = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/moodboard' }),
+  schema: z.object({
+    title: z.string(),
+    kind: z.enum(['colore', 'ritaglio']).default('colore'),
+    hex: z.string().default('#5EC4C2'),
+    image: z.string().optional(),
+    season: z.string().optional(),
+    note: z.string(),
+    order: z.number().default(10),
+  }),
+});
+
 export const collections = {
   recensioni,
   arte,
@@ -94,4 +107,5 @@ export const collections = {
   acquario,
   pensieri,
   ricette,
+  moodboard,
 };

@@ -9,14 +9,25 @@ const allArte = (await getCollection('arte')).sort(
   (a, b) => a.data.order - b.data.order
 );
 
+const allSwatches = (await getCollection('moodboard')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+function sanitizeHex(raw?: string): string {
+  const candidate = (raw || '').trim();
+  return /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(candidate) ? candidate : '#5EC4C2';
+}
+
 const counts = {
   all: allArte.length,
   dipinto: allArte.filter((i) => i.data.kind === 'dipinto').length,
   sketch: allArte.filter((i) => i.data.kind === 'sketch').length,
   fotografia: allArte.filter((i) => i.data.kind === 'fotografia').length,
+  moodboard: allSwatches.length,
 };
 
 const tilts = ['-1.4deg', '1.1deg', '-0.7deg', '1.5deg', '-1.1deg', '0.8deg'];
+const swatchTilts = ['-1.2deg', '1deg', '-0.8deg', '1.3deg'];
 ---
 
 <FanzineLayout activeNav="arte" title="Arte & Sketch — Conny Space">
@@ -43,6 +54,9 @@ const tilts = ['-1.4deg', '1.1deg', '-0.7deg', '1.5deg', '-1.1deg', '0.8deg'];
           <button type="button" class="filter-tab" data-art-filter="fotografia">
             Fotografia ({counts.fotografia})
           </button>
+          <button type="button" class="filter-tab" data-art-filter="moodboard">
+            Colori &amp; Ritagli ({counts.moodboard})
+          </button>
         </div>
       </div>
     </div>
@@ -65,6 +79,65 @@ const tilts = ['-1.4deg', '1.1deg', '-0.7deg', '1.5deg', '-1.1deg', '0.8deg'];
           </div>
         ))
       }
+    </div>
+
+    <!-- Mazzetta Pantone & Ritagli Moodboard -->
+    <div class="moodboard-section" id="moodboard-section">
+      <div class="moodboard-head">
+        <div>
+          <span class="micro-label moodboard-kicker">MAZZETTA &amp; MOODBOARD • CONNY.SPACE</span>
+          <h2 class="font-serif moodboard-title">Colori &amp; Ritagli del periodo</h2>
+        </div>
+        <p class="moodboard-lead">
+          Campioni tipo Pantone e texture che mi ispirano in questo momento — clicca su un codice colore per copiarlo.
+        </p>
+      </div>
+
+      <div class="swatch-grid">
+        {
+          allSwatches.map((swatch, idx) => {
+            const safeHex = sanitizeHex(swatch.data.hex);
+            return (
+              <article
+                class="swatch-card"
+                style={`--swatch-tilt: ${swatchTilts[idx % swatchTilts.length]};`}
+              >
+                <div
+                  class="swatch-chip"
+                  style={swatch.data.image ? undefined : `background-color: ${safeHex};`}
+                >
+                  {swatch.data.image && (
+                    <img src={swatch.data.image} alt={swatch.data.title} loading="lazy" />
+                  )}
+                  {swatch.data.season && (
+                    <span class="swatch-season">{swatch.data.season}</span>
+                  )}
+                </div>
+
+                <div class="swatch-body">
+                  <div class="swatch-meta-row">
+                    <span class="micro-label swatch-kind">
+                      {swatch.data.kind === 'ritaglio' ? 'RITAGLIO' : 'COLORE'}
+                    </span>
+                    <button
+                      type="button"
+                      class="hex-copy-btn"
+                      data-copy-hex={safeHex.toUpperCase()}
+                      title={`Copia ${safeHex.toUpperCase()}`}
+                    >
+                      <span class="hex-dot" style={`background-color: ${safeHex};`}></span>
+                      <span class="hex-label">{safeHex.toUpperCase()}</span>
+                    </button>
+                  </div>
+
+                  <h3 class="font-serif swatch-name">{swatch.data.title}</h3>
+                  <p class="swatch-note">{swatch.data.note}</p>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
     </div>
 
     <div class="commission-blue-card">
@@ -148,8 +221,168 @@ const tilts = ['-1.4deg', '1.1deg', '-0.7deg', '1.5deg', '-1.1deg', '0.8deg'];
     gap: 2.3rem 1.7rem;
   }
 
-  .arte-cell.is-hidden {
+  .arte-grid.is-hidden,
+  .arte-cell.is-hidden,
+  .moodboard-section.is-hidden {
     display: none;
+  }
+
+  /* Pantone & Swatch Moodboard */
+  .moodboard-section {
+    margin-top: 3.8rem;
+    padding-top: 2.8rem;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .moodboard-section.is-solo {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .moodboard-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .moodboard-kicker {
+    color: var(--berry);
+  }
+
+  .moodboard-title {
+    margin: 0.3rem 0 0;
+    font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.08;
+    color: var(--ink);
+  }
+
+  .moodboard-lead {
+    margin: 0;
+    max-width: 440px;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+    gap: 2rem 1.65rem;
+  }
+
+  .swatch-card {
+    background: var(--polaroid-bg);
+    padding: 0.72rem 0.72rem 1.05rem;
+    box-shadow: var(--shadow-photo);
+    transform: rotate(var(--swatch-tilt, 0deg));
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .swatch-card:hover {
+    transform: rotate(0deg) translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .swatch-chip {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3.4;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(35, 31, 29, 0.08);
+  }
+
+  .swatch-chip img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .swatch-season {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    background: rgba(250, 247, 240, 0.9);
+    color: #231F1D;
+    font-family: var(--font-sans);
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.52rem;
+    box-shadow: 0 2px 6px rgba(35, 31, 29, 0.16);
+  }
+
+  .swatch-body {
+    padding-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    flex: 1;
+  }
+
+  .swatch-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .swatch-kind {
+    color: var(--ink-muted);
+  }
+
+  .hex-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    background: var(--surface-soft);
+    border: 1px solid var(--hairline);
+    padding: 0.18rem 0.48rem;
+    font-family: monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+  }
+
+  .hex-copy-btn:hover {
+    background: var(--paper-ivory);
+    border-color: var(--berry);
+  }
+
+  .hex-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1px solid rgba(35, 31, 29, 0.22);
+    flex-shrink: 0;
+  }
+
+  .swatch-name {
+    margin: 0.15rem 0 0;
+    font-size: 1.48rem;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .swatch-note {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
   }
 
   .commission-blue-card {
@@ -294,6 +527,8 @@ const tilts = ['-1.4deg', '1.1deg', '-0.7deg', '1.5deg', '-1.1deg', '0.8deg'];
 <script>
   function initArtePage() {
     const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-art-filter]');
+    const arteGrid = document.getElementById('arte-grid');
+    const moodboardSection = document.getElementById('moodboard-section');
     const cells = document.querySelectorAll<HTMLElement>('#arte-grid .arte-cell');
 
     filterButtons.forEach((btn) => {
@@ -304,10 +539,38 @@ const tilts = ['-1.4deg', '1.1deg', '-0.7deg', '1.5deg', '-1.1deg', '0.8deg'];
         filterButtons.forEach((b) => b.classList.remove('is-active'));
         btn.classList.add('is-active');
 
+        if (filter === 'moodboard') {
+          arteGrid?.classList.add('is-hidden');
+          moodboardSection?.classList.remove('is-hidden');
+          moodboardSection?.classList.add('is-solo');
+          return;
+        }
+
+        arteGrid?.classList.remove('is-hidden');
+        moodboardSection?.classList.remove('is-solo');
+        moodboardSection?.classList.toggle('is-hidden', filter !== 'all');
+
         cells.forEach((cell) => {
           const match = filter === 'all' || cell.dataset.kind === filter;
           cell.classList.toggle('is-hidden', !match);
         });
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('.hex-copy-btn').forEach((btn) => {
+      if (btn.dataset.copyBound === 'true') return;
+      btn.dataset.copyBound = 'true';
+      btn.addEventListener('click', () => {
+        const hex = btn.dataset.copyHex || '';
+        const label = btn.querySelector('.hex-label');
+        if (!hex || !label) return;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(hex).catch(() => {});
+        }
+        label.textContent = 'COPIATO ✓';
+        setTimeout(() => {
+          label.textContent = hex;
+        }, 1600);
       });
     });
 
