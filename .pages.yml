@@ -32,6 +32,7 @@ content:
       - { name: playlistNote, label: Playlist del mese — Breve nota (Chi sono), type: text }
       - { name: playlistUrl, label: Playlist del mese — Link Spotify, YouTube o Apple Music, type: string }
       - { name: goatcounterCode, label: Codice GoatCounter per visite reali (es. connyspace), type: string }
+      - { name: mushuSecretMessage, label: Easter Egg Mushu — Messaggio segreto nel footer, type: text }
 
   - name: recensioni
     label: Recensioni

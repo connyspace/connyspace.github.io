@@ -32,6 +32,9 @@ const rightNav = [
 const gcInput = String((site as Record<string, unknown>).goatcounterCode || '').trim().toLowerCase();
 const gcUrlMatch = gcInput.match(/([a-z0-9-]+)\.goatcounter\.com/);
 const goatcounterCode = (gcUrlMatch ? gcUrlMatch[1] : gcInput).replace(/[^a-z0-9-]/g, '');
+const mushuSecret =
+  String((site as Record<string, unknown>).mushuSecretMessage || '').trim() ||
+  'Complimenti, sei ufficialmente un lettore curioso di Conny.space ✦';
 ---
 
 <!doctype html>
@@ -166,7 +169,65 @@ const goatcounterCode = (gcUrlMatch ? gcUrlMatch[1] : gcInput).replace(/[^a-z0-9
       </div>
 
       <div class="container footer-bottom">
-        <span>© 2026 Conny.space — Napoli</span>
+        <div class="footer-origin-wrap" id="footer-origin-wrap">
+          <span>© 2026 Conny.space — Napoli</span>
+          <button
+            type="button"
+            class="mushu-egg-btn"
+            id="mushu-egg-btn"
+            aria-expanded="false"
+            aria-controls="mushu-secret-note"
+            aria-label="Un pesciolino nascosto"
+            title="Pss... clicca"
+          >
+            <svg
+              viewBox="0 0 28 18"
+              width="22"
+              height="14"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <!-- Delicate miniature Betta silhouette -->
+              <path
+                d="M 10 9 C 7 4, 2 3, 2 6 C 4 8, 4 10, 2 12 C 2 15, 7 14, 10 9 Z"
+                fill="currentColor"
+                opacity="0.65"
+              />
+              <path
+                d="M 13 5 C 15 1.5, 19 2, 18 5.5 Z"
+                fill="currentColor"
+                opacity="0.55"
+              />
+              <ellipse cx="16.5" cy="9" rx="6.5" ry="3.8" fill="currentColor" />
+              <circle cx="20.4" cy="8.2" r="0.9" fill="#5C652D" />
+            </svg>
+            <span class="egg-bubble b1" aria-hidden="true"></span>
+            <span class="egg-bubble b2" aria-hidden="true"></span>
+            <span class="egg-bubble b3" aria-hidden="true"></span>
+          </button>
+
+          <div
+            class="mushu-secret-note"
+            id="mushu-secret-note"
+            hidden
+            role="status"
+            aria-live="polite"
+          >
+            <div class="mushu-note-top">
+              <span class="mushu-note-kicker">SEGRETO TROVATO • MUSHU</span>
+              <button
+                type="button"
+                class="mushu-note-close"
+                id="mushu-note-close"
+                aria-label="Chiudi bigliettino segreto"
+              >
+                ✕
+              </button>
+            </div>
+            <p class="font-pencil mushu-note-msg">{mushuSecret}</p>
+          </div>
+        </div>
         <div class="footer-right-tools">
           <span class="visit-counter" title="Contatore visite della fanzine">
             VISITE № <strong id="visit-count" data-gc-code={goatcounterCode}>00001</strong>
@@ -293,10 +354,78 @@ const goatcounterCode = (gcUrlMatch ? gcUrlMatch[1] : gcInput).replace(/[^a-z0-9
         }
       }
 
+      function initMushuEgg() {
+        const wrap = document.getElementById('footer-origin-wrap');
+        const btn = document.getElementById('mushu-egg-btn');
+        const note = document.getElementById('mushu-secret-note');
+        const closeBtn = document.getElementById('mushu-note-close');
+
+        if (!wrap || !btn || !note || btn.dataset.bound === 'true') return;
+        btn.dataset.bound = 'true';
+
+        if ((window as any).__mushuEggAbort) {
+          (window as any).__mushuEggAbort.abort();
+        }
+        const abortCtrl = new AbortController();
+        (window as any).__mushuEggAbort = abortCtrl;
+
+        let dartTimer: ReturnType<typeof setTimeout> | undefined;
+
+        const hideNote = () => {
+          note.setAttribute('hidden', '');
+          btn.setAttribute('aria-expanded', 'false');
+        };
+
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          btn.classList.remove('is-darting');
+          void btn.offsetWidth;
+          btn.classList.add('is-darting');
+          if (dartTimer) clearTimeout(dartTimer);
+          dartTimer = setTimeout(() => {
+            btn.classList.remove('is-darting');
+          }, 950);
+
+          const isHidden = note.hasAttribute('hidden');
+          if (isHidden) {
+            note.removeAttribute('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          } else {
+            hideNote();
+          }
+        });
+
+        closeBtn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          hideNote();
+        });
+
+        document.addEventListener(
+          'click',
+          (e) => {
+            if (!note.hasAttribute('hidden') && !wrap.contains(e.target as Node)) {
+              hideNote();
+            }
+          },
+          { signal: abortCtrl.signal }
+        );
+
+        document.addEventListener(
+          'keydown',
+          (e) => {
+            if (e.key === 'Escape' && !note.hasAttribute('hidden')) {
+              hideNote();
+            }
+          },
+          { signal: abortCtrl.signal }
+        );
+      }
+
       document.addEventListener('astro:after-swap', applyStoredTheme);
       document.addEventListener('astro:page-load', () => {
         applyStoredTheme();
         syncLampButton();
+        initMushuEgg();
       });
     </script>
   </body>
@@ -563,5 +692,139 @@ const goatcounterCode = (gcUrlMatch ? gcUrlMatch[1] : gcInput).replace(/[^a-z0-9
   .admin-link:hover {
     background: var(--footer-ink);
     color: var(--olive-deep);
+  }
+
+  /* Discreet Mini Mushu Footer Easter Egg */
+  .footer-origin-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .mushu-egg-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.15rem 0.25rem;
+    background: none;
+    border: none;
+    color: var(--footer-ink);
+    opacity: 0.52;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.22s ease;
+  }
+
+  .mushu-egg-btn:hover {
+    opacity: 1;
+    transform: translateY(-1px) scale(1.08);
+  }
+
+  .mushu-egg-btn.is-darting svg {
+    animation: mushuDart 0.65s ease;
+  }
+
+  @keyframes mushuDart {
+    0% { transform: translateX(0) rotate(0deg); }
+    25% { transform: translateX(-3px) rotate(-9deg); }
+    60% { transform: translateX(4px) rotate(6deg); }
+    100% { transform: translateX(0) rotate(0deg); }
+  }
+
+  .egg-bubble {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    border: 1px solid var(--footer-ink);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .egg-bubble.b1 { left: 14px; top: 2px; }
+  .egg-bubble.b2 { left: 19px; top: 0; width: 5px; height: 5px; }
+  .egg-bubble.b3 { left: 11px; top: -1px; width: 3.5px; height: 3.5px; }
+
+  .mushu-egg-btn.is-darting .egg-bubble {
+    animation: eggBubblePop 0.9s ease-out forwards;
+  }
+
+  .mushu-egg-btn.is-darting .egg-bubble.b2 {
+    animation-delay: 0.12s;
+  }
+
+  .mushu-egg-btn.is-darting .egg-bubble.b3 {
+    animation-delay: 0.22s;
+  }
+
+  @keyframes eggBubblePop {
+    0% { opacity: 0; transform: translateY(0) scale(0.7); }
+    30% { opacity: 0.9; }
+    100% { opacity: 0; transform: translateY(-20px) scale(1.15); }
+  }
+
+  .mushu-secret-note {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 12px);
+    width: min(295px, calc(100vw - 3rem));
+    background: var(--sheet-cream);
+    color: var(--ink);
+    padding: 0.85rem 1rem 0.95rem;
+    box-shadow: var(--shadow-lift);
+    border-left: 3px solid var(--berry);
+    transform: rotate(-1.2deg);
+    z-index: 40;
+    text-transform: none;
+    letter-spacing: normal;
+    animation: secretPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mushu-secret-note[hidden] {
+    display: none;
+  }
+
+  @keyframes secretPop {
+    0% { opacity: 0; transform: translateY(8px) scale(0.95) rotate(-1.2deg); }
+    100% { opacity: 1; transform: translateY(0) scale(1) rotate(-1.2deg); }
+  }
+
+  .mushu-note-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.42rem;
+  }
+
+  .mushu-note-kicker {
+    font-family: var(--font-sans);
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--berry);
+  }
+
+  .mushu-note-close {
+    background: none;
+    border: none;
+    padding: 0.1rem 0.25rem;
+    font-size: 0.72rem;
+    line-height: 1;
+    color: var(--ink-muted);
+    cursor: pointer;
+  }
+
+  .mushu-note-close:hover {
+    color: var(--ink);
+  }
+
+  .mushu-note-msg {
+    margin: 0;
+    font-size: 1.42rem;
+    line-height: 1.15;
+    color: var(--ink);
   }
 </style>
