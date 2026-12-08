@@ -1,0 +1,791 @@
+---
+import type { UpdateItem } from '../utils/latestUpdates';
+
+interface Props {
+  items: UpdateItem[];
+}
+
+const { items } = Astro.props;
+const serializedDeck = JSON.stringify(items);
+---
+
+<section class="tarot-section" aria-labelledby="tarot-heading">
+  <div class="container tarot-stage-grid">
+    <!-- Left Column: Intro & Draw Controls -->
+    <div class="tarot-intro">
+      <span class="micro-label tarot-kicker">ORACOLO CREATIVO • {items.length} CARTE NEL MAZZO</span>
+      <h2 class="font-serif tarot-heading" id="tarot-heading">Pesca una carta di Conny</h2>
+      <p class="tarot-lead">
+        Non sai da quale stanza iniziare? Mescola il mazzo e lascia decidere al caso tra un dipinto, una ricetta senza glutine, un appunto su Mushu, un progetto o un pensiero sparso.
+      </p>
+
+      <div class="tarot-controls">
+        <button type="button" class="btn-editorial tarot-draw-btn" id="tarot-draw-btn">
+          ✦ PESCA UNA CARTA
+        </button>
+        <span class="font-pencil tarot-status" id="tarot-status">
+          tocca il mazzo o clicca il pulsante →
+        </span>
+      </div>
+    </div>
+
+    <!-- Right Column: 3-Card Fanned Interactive Tarot Deck -->
+    <div class="tarot-deck-col">
+      <div class="tarot-deck-stage" id="tarot-deck-stage">
+        <div class="deck-under deck-under-2" aria-hidden="true"></div>
+        <div class="deck-under deck-under-1" aria-hidden="true"></div>
+
+        <div class="tarot-card" id="tarot-card">
+          <div class="tarot-card-inner">
+            <!-- Face-Down Illustrated Back -->
+            <button
+              type="button"
+              class="tarot-face tarot-back"
+              id="tarot-back-trigger"
+              aria-label="Pesca una carta a sorpresa dal mazzo"
+            >
+              <span class="back-frame-outer" aria-hidden="true">
+                <span class="back-frame-inner">
+                  <span class="back-stars-row">
+                    <span>✦</span>
+                    <span>•</span>
+                    <span>✦</span>
+                  </span>
+
+                  <svg
+                    viewBox="0 0 120 120"
+                    class="back-emblem"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <circle cx="60" cy="60" r="46" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.65" />
+                    <circle cx="60" cy="60" r="34" stroke="currentColor" stroke-width="1.1" opacity="0.88" />
+                    <!-- Crescent Moon -->
+                    <path
+                      d="M 58 38 A 20 20 0 1 0 77 69 A 15.5 15.5 0 1 1 58 38 Z"
+                      fill="currentColor"
+                      opacity="0.9"
+                    />
+                    <!-- Sun / Sparkle Star -->
+                    <path
+                      d="M 71 42 L 73.2 48.8 L 80 51 L 73.2 53.2 L 71 60 L 68.8 53.2 L 62 51 L 68.8 48.8 Z"
+                      fill="#E395AD"
+                    />
+                    <!-- Botanical dots -->
+                    <circle cx="38" cy="40" r="1.6" fill="currentColor" opacity="0.7" />
+                    <circle cx="82" cy="82" r="1.6" fill="currentColor" opacity="0.7" />
+                    <circle cx="38" cy="82" r="1.3" fill="#E395AD" opacity="0.85" />
+                  </svg>
+
+                  <span class="back-title">TAROCCHI DI CONNY</span>
+                  <span class="back-sub font-pencil">tocca per pescare ✦</span>
+                </span>
+              </span>
+            </button>
+
+            <!-- Face-Up Revealed Card Front -->
+            <article class="tarot-face tarot-front arcana-arte" id="tarot-front" aria-live="polite">
+              <div class="front-frame-inner">
+                <header class="front-top">
+                  <span class="front-arcana" id="tarot-arcana">I · L'ATELIER</span>
+                  <img
+                    src="/graphics/charm-brush.svg"
+                    alt=""
+                    class="front-charm"
+                    id="tarot-charm"
+                  />
+                </header>
+
+                <div class="front-visual">
+                  <div class="front-photo-wrap" id="tarot-photo-wrap" hidden>
+                    <img id="tarot-photo" src="" alt="" />
+                  </div>
+
+                  <div class="front-crest-wrap" id="tarot-text-crest">
+                    <span class="crest-ornament">✦ ❖ ✦</span>
+                    <span class="micro-label" id="tarot-crest-section"></span>
+                    <span class="font-pencil crest-date" id="tarot-crest-date"></span>
+                  </div>
+                </div>
+
+                <div class="front-copy">
+                  <span class="front-meta" id="tarot-section"></span>
+                  <h3 class="font-serif front-title" id="tarot-title"></h3>
+                  <p class="front-excerpt" id="tarot-excerpt"></p>
+                </div>
+
+                <footer class="front-actions">
+                  <a href="/" class="tarot-open-link" id="tarot-link">APRI E LEGGI →</a>
+                </footer>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="tarot-deck-data" set:html={serializedDeck}></script>
+
+<style>
+  .tarot-section {
+    padding: 2.2rem 0 1.4rem;
+    overflow: hidden;
+  }
+
+  .tarot-stage-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.4rem;
+    align-items: center;
+    background: var(--sheet-cream);
+    padding: 2.2rem 1.6rem;
+    box-shadow: var(--shadow-paper);
+    position: relative;
+  }
+
+  @media (min-width: 780px) {
+    .tarot-stage-grid {
+      grid-template-columns: 1.05fr 300px;
+      gap: 2.5rem;
+      padding: 2.6rem 2.8rem;
+    }
+  }
+
+  .tarot-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
+  }
+
+  .tarot-kicker {
+    color: var(--berry);
+  }
+
+  .tarot-heading {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 2.9rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+
+  .tarot-lead {
+    margin: 0 0 0.45rem;
+    max-width: 520px;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--ink-muted);
+  }
+
+  .tarot-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.2rem;
+  }
+
+  .tarot-status {
+    font-size: 1.38rem;
+    line-height: 1;
+    color: var(--pencil);
+  }
+
+  /* Deck Column & 3-Card Fanned Stack */
+  .tarot-deck-col {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.65rem 0;
+  }
+
+  .tarot-deck-stage {
+    position: relative;
+    width: 264px;
+    height: 396px;
+    flex-shrink: 0;
+  }
+
+  .deck-under {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: #223246;
+    border: 1px solid rgba(250, 247, 240, 0.2);
+    box-shadow: var(--shadow-paper);
+    pointer-events: none;
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .deck-under-2 {
+    transform: rotate(-7.5deg) translate(-12px, 5px);
+    opacity: 0.78;
+    z-index: 1;
+  }
+
+  .deck-under-1 {
+    transform: rotate(5.5deg) translate(10px, 3px);
+    opacity: 0.9;
+    z-index: 2;
+  }
+
+  .tarot-deck-stage:hover .deck-under-2 {
+    transform: rotate(-10deg) translate(-16px, 4px);
+  }
+
+  .tarot-deck-stage:hover .deck-under-1 {
+    transform: rotate(7.5deg) translate(14px, 2px);
+  }
+
+  .tarot-deck-stage.is-shuffling .deck-under-2 {
+    transform: rotate(-13deg) translate(-20px, -2px);
+  }
+
+  .tarot-deck-stage.is-shuffling .deck-under-1 {
+    transform: rotate(10deg) translate(18px, -2px);
+  }
+
+  :global(html[data-theme="lamp"]) .deck-under {
+    background: #271C22;
+    border-color: rgba(242, 232, 216, 0.16);
+  }
+
+  /* 3D Tarot Card */
+  .tarot-card {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    height: 100%;
+    perspective: 1200px;
+  }
+
+  .tarot-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tarot-card.is-flipped .tarot-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .tarot-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: var(--shadow-lift);
+  }
+
+  /* Card Back */
+  .tarot-back {
+    transform: rotateY(0deg);
+    background: linear-gradient(155deg, #2B4058 0%, #203144 100%);
+    color: #F5EBD6;
+    border: none;
+    padding: 0.7rem;
+    cursor: pointer;
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+    pointer-events: auto;
+    transition: transform 0.24s ease;
+  }
+
+  .tarot-card:not(.is-flipped) .tarot-back:hover {
+    transform: translateY(-4px);
+  }
+
+  .tarot-card.is-flipped .tarot-back {
+    pointer-events: none;
+  }
+
+  :global(html[data-theme="lamp"]) .tarot-back {
+    background: linear-gradient(155deg, #35252D 0%, #24191E 100%);
+    color: #F2E6D0;
+  }
+
+  .back-frame-outer {
+    flex: 1;
+    border: 1.2px solid rgba(245, 235, 214, 0.45);
+    border-radius: 8px;
+    padding: 0.32rem;
+    display: flex;
+  }
+
+  .back-frame-inner {
+    flex: 1;
+    border: 1px dashed rgba(245, 235, 214, 0.28);
+    border-radius: 5px;
+    padding: 0.85rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+  }
+
+  .back-stars-row {
+    display: inline-flex;
+    gap: 0.55rem;
+    font-size: 0.72rem;
+    color: #E395AD;
+    letter-spacing: 0.1em;
+  }
+
+  .back-emblem {
+    width: 112px;
+    height: 112px;
+    color: #F5EBD6;
+  }
+
+  .back-title {
+    font-family: var(--font-sans);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: #F5EBD6;
+  }
+
+  .back-sub {
+    font-size: 1.24rem;
+    line-height: 1;
+    color: rgba(245, 235, 214, 0.85);
+  }
+
+  /* Card Front */
+  .tarot-front {
+    transform: rotateY(180deg);
+    background: var(--paper-ivory);
+    color: var(--ink);
+    padding: 0.65rem;
+    display: flex;
+    pointer-events: none;
+  }
+
+  .tarot-card.is-flipped .tarot-front {
+    pointer-events: auto;
+  }
+
+  .front-frame-inner {
+    flex: 1;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    padding: 0.78rem 0.82rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    overflow: hidden;
+  }
+
+  .front-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    padding-bottom: 0.42rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .front-arcana {
+    font-family: var(--font-sans);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--berry);
+    text-transform: uppercase;
+  }
+
+  .front-charm {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  /* Topic subtle card tints */
+  .tarot-front.arcana-arte {
+    background: var(--polaroid-bg);
+  }
+
+  .tarot-front.arcana-ricette {
+    background: #FBF3E4;
+  }
+
+  .tarot-front.arcana-recensioni {
+    background: #EDF3F9;
+  }
+
+  .tarot-front.arcana-acquario {
+    background: #ECF4ED;
+  }
+
+  .tarot-front.arcana-progetti {
+    background: #FAF7EE;
+  }
+
+  .tarot-front.arcana-pensieri {
+    background: #FAF0F2;
+  }
+
+  :global(html[data-theme="lamp"]) .tarot-front.arcana-arte {
+    background: #362D26;
+  }
+
+  :global(html[data-theme="lamp"]) .tarot-front.arcana-ricette {
+    background: #362C22;
+  }
+
+  :global(html[data-theme="lamp"]) .tarot-front.arcana-recensioni {
+    background: #263442;
+  }
+
+  :global(html[data-theme="lamp"]) .tarot-front.arcana-acquario {
+    background: #27352A;
+  }
+
+  :global(html[data-theme="lamp"]) .tarot-front.arcana-progetti {
+    background: #332B23;
+  }
+
+  :global(html[data-theme="lamp"]) .tarot-front.arcana-pensieri {
+    background: #38272E;
+  }
+
+  .front-visual {
+    flex-shrink: 0;
+  }
+
+  .front-photo-wrap {
+    background: var(--polaroid-bg);
+    padding: 0.28rem;
+    box-shadow: 0 4px 12px rgba(35, 31, 29, 0.14);
+  }
+
+  .front-photo-wrap[hidden],
+  .front-crest-wrap[hidden] {
+    display: none;
+  }
+
+  .front-photo-wrap img {
+    width: 100%;
+    height: 132px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .front-crest-wrap {
+    height: 112px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.25rem;
+    border: 1px dashed var(--hairline);
+    background: var(--surface-soft);
+    padding: 0.5rem;
+  }
+
+  .crest-ornament {
+    font-size: 0.85rem;
+    letter-spacing: 0.24em;
+    color: var(--berry);
+  }
+
+  .crest-date {
+    font-size: 1.24rem;
+    color: var(--pencil);
+  }
+
+  .front-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.26rem;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .front-meta {
+    font-family: var(--font-sans);
+    font-size: 0.56rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .front-title {
+    margin: 0;
+    font-size: 1.32rem;
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.12;
+    color: var(--ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .front-excerpt {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--ink-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .front-actions {
+    margin-top: auto;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--hairline);
+    display: flex;
+    justify-content: center;
+  }
+
+  .tarot-open-link {
+    font-family: var(--font-sans);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--berry);
+    padding: 0.2rem 0.35rem;
+    border-bottom: 1px solid currentColor;
+    transition: opacity 0.16s ease;
+  }
+
+  .tarot-open-link:hover {
+    opacity: 0.75;
+  }
+
+  @media (max-width: 600px) {
+    .tarot-stage-grid {
+      padding: 1.65rem 1.15rem;
+      gap: 1.85rem;
+    }
+    .tarot-deck-stage {
+      width: 248px;
+      height: 374px;
+    }
+    .front-photo-wrap img {
+      height: 120px;
+    }
+  }
+</style>
+
+<script>
+  type TopicKey = 'arte' | 'ricette' | 'recensioni' | 'progetti' | 'acquario' | 'pensieri';
+
+  interface DeckItem {
+    uid: string;
+    topic: TopicKey;
+    sectionLabel: string;
+    title: string;
+    excerpt: string;
+    image?: string;
+    href: string;
+    dateFormatted: string;
+  }
+
+  const ARCANA_META: Record<
+    TopicKey,
+    { label: string; charm: string; cta: string }
+  > = {
+    arte: {
+      label: "I · L'ATELIER",
+      charm: '/graphics/charm-brush.svg',
+      cta: 'APRI NELLA GALLERIA →',
+    },
+    recensioni: {
+      label: 'II · LE STORIE',
+      charm: '/graphics/charm-ticket.svg',
+      cta: 'LEGGI LA RECENSIONE →',
+    },
+    ricette: {
+      label: 'III · LA CUCINA',
+      charm: '/graphics/charm-teacup.svg',
+      cta: 'VAI ALLA RICETTA →',
+    },
+    acquario: {
+      label: "IV · L'ACQUA",
+      charm: '/graphics/charm-leaf.svg',
+      cta: 'APRI IL DIARIO →',
+    },
+    progetti: {
+      label: 'V · IL DOSSIER',
+      charm: '/graphics/charm-seal.svg',
+      cta: 'ESPLORA IL DOSSIER →',
+    },
+    pensieri: {
+      label: 'VI · LO ZIBALDONE',
+      charm: '/graphics/charm-envelope.svg',
+      cta: 'LEGGI IL PENSIERO →',
+    },
+  };
+
+  function initTarotOracle() {
+    const dataEl = document.getElementById('tarot-deck-data');
+    const drawBtn = document.getElementById('tarot-draw-btn') as HTMLButtonElement | null;
+    const backTrigger = document.getElementById('tarot-back-trigger') as HTMLButtonElement | null;
+    const deckStage = document.getElementById('tarot-deck-stage');
+    const cardEl = document.getElementById('tarot-card');
+    const frontEl = document.getElementById('tarot-front');
+    const statusEl = document.getElementById('tarot-status');
+
+    const arcanaEl = document.getElementById('tarot-arcana');
+    const charmEl = document.getElementById('tarot-charm') as HTMLImageElement | null;
+    const photoWrap = document.getElementById('tarot-photo-wrap');
+    const photoEl = document.getElementById('tarot-photo') as HTMLImageElement | null;
+    const crestWrap = document.getElementById('tarot-text-crest');
+    const crestSection = document.getElementById('tarot-crest-section');
+    const crestDate = document.getElementById('tarot-crest-date');
+    const sectionEl = document.getElementById('tarot-section');
+    const titleEl = document.getElementById('tarot-title');
+    const excerptEl = document.getElementById('tarot-excerpt');
+    const linkEl = document.getElementById('tarot-link') as HTMLAnchorElement | null;
+
+    if (
+      !dataEl ||
+      !drawBtn ||
+      !backTrigger ||
+      !deckStage ||
+      !cardEl ||
+      !frontEl ||
+      drawBtn.dataset.bound === 'true'
+    ) {
+      return;
+    }
+    drawBtn.dataset.bound = 'true';
+
+    let deck: DeckItem[] = [];
+    try {
+      deck = JSON.parse(dataEl.textContent || '[]');
+    } catch {
+      deck = [];
+    }
+    if (deck.length === 0) return;
+
+    let bag: number[] = [];
+    let lastUid = '';
+    let isAnimating = false;
+
+    function refillBag() {
+      bag = deck.map((_, i) => i);
+      for (let i = bag.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [bag[i], bag[j]] = [bag[j], bag[i]];
+      }
+      if (bag.length > 1 && deck[bag[bag.length - 1]].uid === lastUid) {
+        [bag[0], bag[bag.length - 1]] = [bag[bag.length - 1], bag[0]];
+      }
+    }
+
+    function nextCard(): DeckItem {
+      if (bag.length === 0) {
+        refillBag();
+      }
+      const idx = bag.pop()!;
+      const item = deck[idx];
+      lastUid = item.uid;
+      return item;
+    }
+
+    function populateCard(item: DeckItem) {
+      const topic: TopicKey = item.topic || 'pensieri';
+      const meta = ARCANA_META[topic] || ARCANA_META.pensieri;
+
+      frontEl.classList.remove(
+        'arcana-arte',
+        'arcana-ricette',
+        'arcana-recensioni',
+        'arcana-progetti',
+        'arcana-acquario',
+        'arcana-pensieri'
+      );
+      frontEl.classList.add(`arcana-${topic}`);
+
+      if (arcanaEl) arcanaEl.textContent = meta.label;
+      if (charmEl) charmEl.src = meta.charm;
+      if (sectionEl) sectionEl.textContent = item.sectionLabel;
+      if (titleEl) titleEl.textContent = item.title;
+      if (excerptEl) excerptEl.textContent = item.excerpt;
+      if (linkEl) {
+        linkEl.href = item.href;
+        linkEl.textContent = meta.cta;
+      }
+
+      if (item.image && photoEl && photoWrap && crestWrap) {
+        photoEl.src = item.image;
+        photoEl.alt = item.title;
+        photoWrap.removeAttribute('hidden');
+        crestWrap.setAttribute('hidden', '');
+      } else if (photoEl && photoWrap && crestWrap) {
+        photoEl.removeAttribute('src');
+        photoEl.alt = '';
+        photoWrap.setAttribute('hidden', '');
+        if (crestSection) crestSection.textContent = item.sectionLabel;
+        if (crestDate) crestDate.textContent = item.dateFormatted;
+        crestWrap.removeAttribute('hidden');
+      }
+
+      if (statusEl) {
+        statusEl.textContent = `è uscita: ${meta.label} ✦`;
+      }
+      drawBtn.textContent = "↻ PESCA UN'ALTRA CARTA";
+    }
+
+    function drawCard() {
+      if (isAnimating) return;
+      const item = nextCard();
+      const alreadyFlipped = cardEl.classList.contains('is-flipped');
+
+      if (!alreadyFlipped) {
+        populateCard(item);
+        requestAnimationFrame(() => {
+          cardEl.classList.add('is-flipped');
+        });
+        return;
+      }
+
+      isAnimating = true;
+      cardEl.classList.remove('is-flipped');
+      deckStage.classList.add('is-shuffling');
+
+      setTimeout(() => {
+        populateCard(item);
+        deckStage.classList.remove('is-shuffling');
+        requestAnimationFrame(() => {
+          cardEl.classList.add('is-flipped');
+        });
+        setTimeout(() => {
+          isAnimating = false;
+        }, 420);
+      }, 340);
+    }
+
+    drawBtn.addEventListener('click', drawCard);
+    backTrigger.addEventListener('click', () => {
+      if (!cardEl.classList.contains('is-flipped')) {
+        drawCard();
+      }
+    });
+  }
+
+  document.addEventListener('astro:page-load', initTarotOracle);
+</script>

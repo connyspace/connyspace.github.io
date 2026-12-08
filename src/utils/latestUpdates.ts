@@ -68,7 +68,7 @@ function formatItDate(ts: number): string {
   });
 }
 
-export async function getLatestUpdates(limit = 6): Promise<UpdateItem[]> {
+export async function getLatestUpdates(limit?: number): Promise<UpdateItem[]> {
   const [recensioni, ricette, acquario, progetti, pensieri, arte] =
     await Promise.all([
       getCollection('recensioni'),
@@ -177,5 +177,9 @@ export async function getLatestUpdates(limit = 6): Promise<UpdateItem[]> {
   }
 
   items.sort((a, b) => b.timestamp - a.timestamp || a.uid.localeCompare(b.uid));
-  return items.slice(0, limit);
+  return typeof limit === 'number' ? items.slice(0, limit) : items;
+}
+
+export async function getAllUpdates(): Promise<UpdateItem[]> {
+  return getLatestUpdates();
 }

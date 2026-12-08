@@ -2,11 +2,13 @@
 import { getCollection } from 'astro:content';
 import FanzineLayout from '../layouts/FanzineLayout.astro';
 import BinderHero from '../components/BinderHero.astro';
+import TarotOracle from '../components/TarotOracle.astro';
 import LetterPopup from '../components/LetterPopup.astro';
-import { getLatestUpdates } from '../utils/latestUpdates';
+import { getAllUpdates } from '../utils/latestUpdates';
 import site from '../data/site.json';
 
-const latestUpdates = await getLatestUpdates(6);
+const allUpdates = await getAllUpdates();
+const latestUpdates = allUpdates.slice(0, 6);
 
 const allReviews = (await getCollection('recensioni')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
@@ -114,6 +116,9 @@ const formatDate = (d: Date) =>
       </div>
     </div>
   </section>
+
+  <!-- Surprise 3D Tarot Card Oracle -->
+  <TarotOracle items={allUpdates} />
 
   <!-- Below Collage: Clean Paper Review Clippings -->
   <section class="container home-reviews">
