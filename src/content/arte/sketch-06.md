@@ -1,5 +1,5 @@
 ---
-title: Sketch mai eseguito
+title: 2.Sketch mai eseguito
 kind: sketch
 year: "2026"
 image: /uploads/sketches/sketch-06.jpeg
