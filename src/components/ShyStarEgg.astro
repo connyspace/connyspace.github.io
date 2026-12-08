@@ -1,0 +1,355 @@
+---
+interface Props {
+  message?: string;
+}
+
+const {
+  message = "Psst! Se sei arrivato fin qui dopo tre clic meriti un tè caldo e un po' di pace creativa — grazie di passare da Conny.space ✦",
+} = Astro.props;
+---
+
+<!-- Discreet Bottom-Left 3-Click Easter Egg ("Stellina birichina") -->
+<div class="star-egg-wrap" id="star-egg-wrap">
+  <div class="star-bubble font-pencil" id="star-bubble" hidden role="status" aria-live="polite"></div>
+
+  <div class="star-secret-card" id="star-secret-card" hidden role="dialog" aria-label="Bigliettino segreto di Conny">
+    <div class="star-card-top">
+      <span class="star-card-kicker">BIGLIETTINO SEGRETO DI CONNY ✦</span>
+      <button
+        type="button"
+        class="star-card-close"
+        id="star-card-close"
+        aria-label="Chiudi bigliettino segreto"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="star-card-body">
+      <svg
+        viewBox="0 0 48 48"
+        width="40"
+        height="40"
+        class="star-doodle"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <!-- Cute hand-drawn smiling star doodle -->
+        <path
+          d="M 24 4 L 28.8 16.4 L 42 18.2 L 31.8 27 L 34.8 40 L 24 32.8 L 13.2 40 L 16.2 27 L 6 18.2 L 19.2 16.4 Z"
+          fill="#FAF0C8"
+          stroke="#AA5873"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <circle cx="20.5" cy="22.5" r="1.4" fill="#231F1D" />
+        <circle cx="27.5" cy="22.5" r="1.4" fill="#231F1D" />
+        <path d="M 21 26.2 Q 24 29, 27 26.2" stroke="#231F1D" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+      <p class="font-pencil star-card-msg">{message}</p>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="star-egg-btn"
+    id="star-egg-btn"
+    aria-expanded="false"
+    aria-controls="star-secret-card"
+    aria-label="Una piccola stellina nascosta"
+    title="✦"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      class="star-svg"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M 12 2.5 L 14.3 9.7 L 21.5 12 L 14.3 14.3 L 12 21.5 L 9.7 14.3 L 2.5 12 L 9.7 9.7 Z"
+        fill="currentColor"
+      />
+    </svg>
+    <span class="star-sparkle s1" aria-hidden="true"></span>
+    <span class="star-sparkle s2" aria-hidden="true"></span>
+    <span class="star-sparkle s3" aria-hidden="true"></span>
+  </button>
+</div>
+
+<style>
+  .star-egg-wrap {
+    position: fixed;
+    left: 1.15rem;
+    bottom: 1.15rem;
+    z-index: 88;
+  }
+
+  .star-egg-btn {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--berry);
+    opacity: 0.44;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .star-egg-btn:hover {
+    opacity: 1;
+    transform: rotate(12deg) scale(1.12);
+  }
+
+  :global(html[data-theme="lamp"]) .star-egg-btn {
+    color: #F3C982;
+  }
+
+  .star-egg-btn.is-hopping .star-svg {
+    animation: starHop 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes starHop {
+    0% { transform: translateY(0) scale(1) rotate(0deg); }
+    40% { transform: translateY(-9px) scale(1.22) rotate(18deg); }
+    100% { transform: translateY(0) scale(1) rotate(0deg); }
+  }
+
+  .star-sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .star-sparkle.s1 { left: 2px; top: 3px; }
+  .star-sparkle.s2 { right: 2px; top: 1px; }
+  .star-sparkle.s3 { right: 0; bottom: 5px; }
+
+  .star-egg-btn.is-hopping .star-sparkle {
+    animation: sparklePop 0.65s ease-out forwards;
+  }
+
+  .star-egg-btn.is-hopping .star-sparkle.s2 { animation-delay: 0.08s; }
+  .star-egg-btn.is-hopping .star-sparkle.s3 { animation-delay: 0.14s; }
+
+  @keyframes sparklePop {
+    0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+    35% { opacity: 0.95; }
+    100% { opacity: 0; transform: translate(2px, -10px) scale(1.1); }
+  }
+
+  .star-bubble {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 8px);
+    white-space: nowrap;
+    background: var(--sheet-cream);
+    color: var(--ink);
+    padding: 0.32rem 0.72rem;
+    font-size: 1.24rem;
+    line-height: 1.05;
+    box-shadow: var(--shadow-paper);
+    border: 1px solid var(--hairline);
+    transform: rotate(-1.5deg);
+    animation: bubbleFadeIn 0.22s ease;
+    pointer-events: none;
+  }
+
+  .star-bubble[hidden],
+  .star-secret-card[hidden] {
+    display: none;
+  }
+
+  @keyframes bubbleFadeIn {
+    0% { opacity: 0; transform: translateY(6px) rotate(-1.5deg); }
+    100% { opacity: 1; transform: translateY(0) rotate(-1.5deg); }
+  }
+
+  .star-secret-card {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 12px);
+    width: min(296px, calc(100vw - 2.3rem));
+    background: var(--sheet-cream);
+    color: var(--ink);
+    padding: 0.85rem 1rem 1rem;
+    border-top: 8px solid var(--folder-pink);
+    box-shadow: var(--shadow-lift);
+    transform: rotate(1deg);
+    animation: cardReveal 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes cardReveal {
+    0% { opacity: 0; transform: translateY(10px) scale(0.95) rotate(1deg); }
+    100% { opacity: 1; transform: translateY(0) scale(1) rotate(1deg); }
+  }
+
+  .star-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .star-card-kicker {
+    font-family: var(--font-sans);
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    color: var(--berry);
+  }
+
+  .star-card-close {
+    background: none;
+    border: none;
+    padding: 0.1rem 0.25rem;
+    font-size: 0.72rem;
+    line-height: 1;
+    color: var(--ink-muted);
+    cursor: pointer;
+  }
+
+  .star-card-close:hover {
+    color: var(--ink);
+  }
+
+  .star-card-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+  }
+
+  .star-doodle {
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .star-card-msg {
+    margin: 0;
+    font-size: 1.38rem;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  @media (max-width: 600px) {
+    .star-egg-wrap {
+      left: 0.85rem;
+      bottom: 0.9rem;
+    }
+    .star-secret-card {
+      width: min(268px, calc(100vw - 2.3rem));
+      padding: 0.8rem 0.88rem 0.9rem;
+    }
+  }
+</style>
+
+<script>
+  function initShyStarEgg() {
+    const wrap = document.getElementById('star-egg-wrap');
+    const btn = document.getElementById('star-egg-btn');
+    const bubble = document.getElementById('star-bubble');
+    const card = document.getElementById('star-secret-card');
+    const closeBtn = document.getElementById('star-card-close');
+
+    if (!wrap || !btn || !bubble || !card || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+
+    if ((window as any).__starEggAbort) {
+      (window as any).__starEggAbort.abort();
+    }
+    const abortCtrl = new AbortController();
+    (window as any).__starEggAbort = abortCtrl;
+
+    let clicks = 0;
+    let hopTimer: ReturnType<typeof setTimeout> | undefined;
+    let bubbleTimer: ReturnType<typeof setTimeout> | undefined;
+
+    function triggerHop() {
+      btn.classList.remove('is-hopping');
+      void btn.offsetWidth;
+      btn.classList.add('is-hopping');
+      if (hopTimer) clearTimeout(hopTimer);
+      hopTimer = setTimeout(() => {
+        btn.classList.remove('is-hopping');
+      }, 680);
+    }
+
+    function showBubble(text: string) {
+      bubble.textContent = text;
+      bubble.removeAttribute('hidden');
+      if (bubbleTimer) clearTimeout(bubbleTimer);
+      bubbleTimer = setTimeout(() => {
+        bubble.setAttribute('hidden', '');
+      }, 3000);
+    }
+
+    function closeCard() {
+      card.setAttribute('hidden', '');
+      btn.setAttribute('aria-expanded', 'false');
+      clicks = 0;
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      triggerHop();
+
+      if (!card.hasAttribute('hidden')) {
+        closeCard();
+        return;
+      }
+
+      clicks += 1;
+
+      if (clicks === 1) {
+        showBubble('Ehi, mi hai trovata! ✦');
+      } else if (clicks === 2) {
+        showBubble('Ancora? 👀');
+      } else {
+        if (bubbleTimer) clearTimeout(bubbleTimer);
+        bubble.setAttribute('hidden', '');
+        card.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        clicks = 0;
+      }
+    });
+
+    closeBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeCard();
+    });
+
+    document.addEventListener(
+      'click',
+      (e) => {
+        if (!card.hasAttribute('hidden') && !wrap.contains(e.target as Node)) {
+          closeCard();
+        }
+      },
+      { signal: abortCtrl.signal }
+    );
+
+    document.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key === 'Escape' && !card.hasAttribute('hidden')) {
+          closeCard();
+        }
+      },
+      { signal: abortCtrl.signal }
+    );
+  }
+
+  document.addEventListener('astro:page-load', initShyStarEgg);
+</script>

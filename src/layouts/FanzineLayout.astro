@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
+import ShyStarEgg from '../components/ShyStarEgg.astro';
 import site from '../data/site.json';
 
 interface Props {
@@ -35,6 +36,9 @@ const goatcounterCode = (gcUrlMatch ? gcUrlMatch[1] : gcInput).replace(/[^a-z0-9
 const mushuSecret =
   String((site as Record<string, unknown>).mushuSecretMessage || '').trim() ||
   'Complimenti, sei ufficialmente un lettore curioso di Conny.space ✦';
+const starSecret =
+  String((site as Record<string, unknown>).starSecretMessage || '').trim() ||
+  "Psst! Se sei arrivato fin qui dopo tre clic meriti un tè caldo e un po' di pace creativa — grazie di passare da Conny.space ✦";
 ---
 
 <!doctype html>
@@ -243,6 +247,8 @@ const mushuSecret =
         </div>
       </div>
     </footer>
+
+    <ShyStarEgg message={starSecret} />
 
     <script>
       let lastTrackedRoute = '';
