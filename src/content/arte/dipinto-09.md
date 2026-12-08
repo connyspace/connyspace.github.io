@@ -1,5 +1,5 @@
 ---
-title: Mostra di beneficenza
+title: 2.Mostra di beneficenza
 kind: dipinto
 year: "2025"
 image: /uploads/paintings/dipinto-09.png
