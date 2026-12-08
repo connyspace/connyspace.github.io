@@ -1,5 +1,5 @@
 ---
-title: Sketch Confuso № 2
+title: 1.Sketch
 kind: sketch
 year: "2026"
 image: /uploads/sketches/sketch-02.jpeg
