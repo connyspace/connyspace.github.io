@@ -1,5 +1,5 @@
 ---
-title: "4.Sketchbook "
+title: 4.Sketch
 kind: sketch
 year: "2025"
 image: /uploads/sketches/sketch-10.jpg
