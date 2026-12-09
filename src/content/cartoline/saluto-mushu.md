@@ -1,6 +1,6 @@
 ---
 author: Mushu (dalla vasca)
-city: Acquario 30L
+city: Acquario 25L
 date: 2026-12-08
 color: azzurro
 stamp: pesciolino
