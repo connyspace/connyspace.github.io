@@ -33,7 +33,8 @@ content:
       - { name: playlistUrl, label: "Playlist del mese — Link Spotify, YouTube o Apple Music", type: string }
       - { name: goatcounterCode, label: Codice GoatCounter per visite reali (es. connyspace), type: string }
       - { name: mushuSecretMessage, label: Easter Egg Mushu — Messaggio segreto nel footer, type: text }
-      - { name: starSecretMessage, label: Easter Egg Stellina — Bigliettino segreto (3 clic), type: text }
+      - { name: starSecretMessage, label: "Easter Egg Stellina — Bigliettino segreto (3 clic)", type: text }
+      - { name: web3formsKey, label: "Cartoline — Chiave Web3Forms (gratis su web3forms.com)", type: string }
 
   - name: recensioni
     label: Recensioni
@@ -194,3 +195,28 @@ content:
           values: ["auto", "crema", "rosa", "azzurro", "salvia", "giallo", "lavanda", "pesca"]
       - { name: mood, label: Mood / Etichetta (facoltativa), type: string }
       - { name: body, label: Pensiero libero, type: rich-text }
+
+  - name: cartoline
+    label: "Cartoline dai visitatori (Guestbook)"
+    type: collection
+    path: src/content/cartoline
+    view:
+      fields: [author, city, date, color]
+    fields:
+      - { name: author, label: "Nome o firma del visitatore", type: string, required: true }
+      - { name: city, label: "Città o luogo (facoltativo)", type: string }
+      - { name: date, label: Data, type: date, required: true }
+      - name: color
+        label: Colore cartolina
+        type: select
+        default: crema
+        options:
+          values: ["crema", "rosa", "azzurro", "salvia", "giallo", "pesca"]
+      - name: stamp
+        label: Francobollo
+        type: select
+        default: stella
+        options:
+          values: ["stella", "tazzina", "cuore", "fiore", "pesciolino"]
+      - { name: message, label: "Testo della cartolina", type: text, required: true }
+      - { name: reply, label: "Risposta di Conny (facoltativa)", type: text }

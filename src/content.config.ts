@@ -100,6 +100,19 @@ const moodboard = defineCollection({
   }),
 });
 
+const cartoline = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/cartoline' }),
+  schema: z.object({
+    author: z.string(),
+    city: z.string().optional(),
+    date: z.coerce.date(),
+    color: z.enum(['crema', 'rosa', 'azzurro', 'salvia', 'giallo', 'pesca']).default('crema'),
+    stamp: z.enum(['stella', 'tazzina', 'cuore', 'fiore', 'pesciolino']).default('stella'),
+    message: z.string(),
+    reply: z.string().optional(),
+  }),
+});
+
 export const collections = {
   recensioni,
   arte,
@@ -108,4 +121,5 @@ export const collections = {
   pensieri,
   ricette,
   moodboard,
+  cartoline,
 };

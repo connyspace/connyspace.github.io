@@ -1,0 +1,1035 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  cards: CollectionEntry<'cartoline'>[];
+  web3formsKey?: string;
+  fallbackEmail?: string;
+}
+
+const { cards, web3formsKey = '', fallbackEmail = '' } = Astro.props;
+
+const formatDate = (d: Date) =>
+  d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
+
+const countLabel =
+  cards.length === 1 ? '1 cartolina appesa' : `${cards.length} cartoline appese`;
+
+const colorOptions = [
+  { id: 'crema', label: 'Crema', hex: '#F7F2E8' },
+  { id: 'rosa', label: 'Rosa antico', hex: '#F6DFE6' },
+  { id: 'azzurro', label: 'Azzurro polvere', hex: '#C4D9EC' },
+  { id: 'salvia', label: 'Salvia', hex: '#DCE6D8' },
+  { id: 'giallo', label: 'Giallo crema', hex: '#FAF0C8' },
+  { id: 'pesca', label: 'Pesca', hex: '#F9E4D4' },
+] as const;
+
+const stampOptions = [
+  { id: 'stella', label: 'Stella' },
+  { id: 'tazzina', label: 'Tazzina' },
+  { id: 'cuore', label: 'Cuore' },
+  { id: 'fiore', label: 'Fiore' },
+  { id: 'pesciolino', label: 'Pesciolino' },
+] as const;
+---
+
+<div class="guestbook-wrap" data-gb-root data-web3forms-key={web3formsKey} data-fallback-email={fallbackEmail}>
+  <div class="gb-header">
+    <div class="gb-header-copy">
+      <span class="micro-label">BACHECA POSTALE • GUESTBOOK</span>
+      <h2 class="font-serif gb-title">Cartoline dai visitatori</h2>
+      <p class="gb-lead">
+        Passato a dare un'occhiata all'atelier o all'acquario? Lasciami un breve saluto firmato: ogni cartolina arriva nella mia casella postale e poi la appendo qui in bacheca.
+      </p>
+    </div>
+    <span class="paper-badge gb-count-pill">{countLabel}</span>
+  </div>
+
+  {cards.length > 0 && (
+    <div class="gb-grid">
+      {cards.map((card, idx) => {
+        const stamp = card.data.stamp || 'stella';
+        const color = card.data.color || 'crema';
+        return (
+          <article class:list={['gb-card', `gb-color-${color}`, `gb-tilt-${idx % 4}`]}>
+            <div class="gb-card-top">
+              <div class="gb-card-meta">
+                <span class="micro-label">{formatDate(card.data.date)}</span>
+                {card.data.city && <span class="gb-city">· {card.data.city}</span>}
+              </div>
+
+              <div class="gb-stamp-cluster" aria-hidden="true">
+                <svg class="gb-wavy-lines" viewBox="0 0 36 24" fill="none">
+                  <path d="M2 5 Q10 2 18 5 T34 5" stroke="currentColor" stroke-width="1" />
+                  <path d="M2 12 Q10 9 18 12 T34 12" stroke="currentColor" stroke-width="1" />
+                  <path d="M2 19 Q10 16 18 19 T34 19" stroke="currentColor" stroke-width="1" />
+                </svg>
+                <div class="gb-mini-stamp" title={stamp}>
+                  {stamp === 'stella' && (
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M12 3L14.3 9.2L20.8 9.6L15.7 13.6L17.4 20L12 16.3L6.6 20L8.3 13.6L3.2 9.6L9.7 9.2L12 3Z"
+                        stroke="currentColor"
+                        stroke-width="1.4"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  )}
+                  {stamp === 'tazzina' && (
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M5 11H16V15.5C16 18 13.8 19.5 10.5 19.5C7.2 19.5 5 18 5 15.5V11Z" stroke="currentColor" stroke-width="1.4" />
+                      <path d="M16 12.2H17.8C19 12.2 19.6 13 19.6 14C19.6 15.1 18.9 15.8 17.7 15.8H16" stroke="currentColor" stroke-width="1.4" />
+                      <path d="M8.5 8C8.5 6.8 9.4 6.2 9.2 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                      <path d="M12.2 8C12.2 6.8 13.1 6.2 12.9 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                    </svg>
+                  )}
+                  {stamp === 'cuore' && (
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M12 19.5C12 19.5 4.5 14.8 4.5 9.6C4.5 7 6.5 5.2 8.9 5.2C10.4 5.2 11.4 6 12 7C12.6 6 13.6 5.2 15.1 5.2C17.5 5.2 19.5 7 19.5 9.6C19.5 14.8 12 19.5 12 19.5Z"
+                        stroke="currentColor"
+                        stroke-width="1.4"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  )}
+                  {stamp === 'fiore' && (
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <circle cx="12" cy="12" r="2.2" stroke="currentColor" stroke-width="1.3" />
+                      <circle cx="12" cy="6.8" r="2.3" stroke="currentColor" stroke-width="1.3" />
+                      <circle cx="17" cy="10.4" r="2.3" stroke="currentColor" stroke-width="1.3" />
+                      <circle cx="15.1" cy="16.2" r="2.3" stroke="currentColor" stroke-width="1.3" />
+                      <circle cx="8.9" cy="16.2" r="2.3" stroke="currentColor" stroke-width="1.3" />
+                      <circle cx="7" cy="10.4" r="2.3" stroke="currentColor" stroke-width="1.3" />
+                    </svg>
+                  )}
+                  {stamp === 'pesciolino' && (
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M17.5 12C14.8 8.3 9.2 8.3 6.2 12C9.2 15.7 14.8 15.7 17.5 12Z"
+                        stroke="currentColor"
+                        stroke-width="1.4"
+                        stroke-linejoin="round"
+                      />
+                      <path d="M6.3 12L3.5 9.5V14.5L6.3 12Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+                      <circle cx="14" cy="11.4" r="0.8" fill="currentColor" />
+                    </svg>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <p class="gb-message">{card.data.message}</p>
+
+            <div class="gb-signature font-hand">— {card.data.author}</div>
+
+            {card.data.reply && (
+              <div class="gb-reply">
+                <span class="gb-reply-tag">↳ Conny:</span> {card.data.reply}
+              </div>
+            )}
+          </article>
+        );
+      })}
+    </div>
+  )}
+
+  <div class="gb-composer gb-color-crema" data-gb-composer>
+    <form class="gb-form" data-gb-form novalidate>
+      <input
+        type="checkbox"
+        name="botcheck"
+        class="gb-honeypot"
+        tabindex="-1"
+        aria-hidden="true"
+        autocomplete="off"
+      />
+
+      <div class="gb-composer-grid">
+        <div class="gb-composer-left">
+          <div class="gb-composer-head">
+            <span class="micro-label">SCRIVI UNA CARTOLINA</span>
+            <h3 class="font-serif gb-composer-title">Imbuca il tuo saluto</h3>
+          </div>
+
+          <label class="gb-field-label" for="gb-message-input">
+            Messaggio *
+          </label>
+          <textarea
+            id="gb-message-input"
+            name="message"
+            class="gb-textarea"
+            rows="5"
+            maxlength="420"
+            required
+            placeholder="Raccontami cosa ti ha colpito del blog, un saluto a Mushu, un consiglio su una serie o semplicemente un ciao..."
+            data-gb-message
+          ></textarea>
+          <div class="gb-char-row">
+            <span class="gb-char-hint">Nessun account richiesto</span>
+            <span class="gb-char-count" data-gb-count>0/420</span>
+          </div>
+        </div>
+
+        <div class="gb-composer-right">
+          <div class="gb-preview-stamp-row">
+            <span class="micro-label">FRANCOBOLLO SCELTO</span>
+            <div class="gb-mini-stamp gb-preview-stamp" data-gb-preview-stamp>
+              <svg class="is-active" data-stamp-icon="stella" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 3L14.3 9.2L20.8 9.6L15.7 13.6L17.4 20L12 16.3L6.6 20L8.3 13.6L3.2 9.6L9.7 9.2L12 3Z"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <svg data-stamp-icon="tazzina" viewBox="0 0 24 24" fill="none" hidden>
+                <path d="M5 11H16V15.5C16 18 13.8 19.5 10.5 19.5C7.2 19.5 5 18 5 15.5V11Z" stroke="currentColor" stroke-width="1.4" />
+                <path d="M16 12.2H17.8C19 12.2 19.6 13 19.6 14C19.6 15.1 18.9 15.8 17.7 15.8H16" stroke="currentColor" stroke-width="1.4" />
+                <path d="M8.5 8C8.5 6.8 9.4 6.2 9.2 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                <path d="M12.2 8C12.2 6.8 13.1 6.2 12.9 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+              </svg>
+              <svg data-stamp-icon="cuore" viewBox="0 0 24 24" fill="none" hidden>
+                <path
+                  d="M12 19.5C12 19.5 4.5 14.8 4.5 9.6C4.5 7 6.5 5.2 8.9 5.2C10.4 5.2 11.4 6 12 7C12.6 6 13.6 5.2 15.1 5.2C17.5 5.2 19.5 7 19.5 9.6C19.5 14.8 12 19.5 12 19.5Z"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <svg data-stamp-icon="fiore" viewBox="0 0 24 24" fill="none" hidden>
+                <circle cx="12" cy="12" r="2.2" stroke="currentColor" stroke-width="1.3" />
+                <circle cx="12" cy="6.8" r="2.3" stroke="currentColor" stroke-width="1.3" />
+                <circle cx="17" cy="10.4" r="2.3" stroke="currentColor" stroke-width="1.3" />
+                <circle cx="15.1" cy="16.2" r="2.3" stroke="currentColor" stroke-width="1.3" />
+                <circle cx="8.9" cy="16.2" r="2.3" stroke="currentColor" stroke-width="1.3" />
+                <circle cx="7" cy="10.4" r="2.3" stroke="currentColor" stroke-width="1.3" />
+              </svg>
+              <svg data-stamp-icon="pesciolino" viewBox="0 0 24 24" fill="none" hidden>
+                <path
+                  d="M17.5 12C14.8 8.3 9.2 8.3 6.2 12C9.2 15.7 14.8 15.7 17.5 12Z"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linejoin="round"
+                />
+                <path d="M6.3 12L3.5 9.5V14.5L6.3 12Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+                <circle cx="14" cy="11.4" r="0.8" fill="currentColor" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="gb-two-inputs">
+            <div>
+              <label class="gb-field-label" for="gb-author-input">Nome o firma *</label>
+              <input
+                id="gb-author-input"
+                name="author"
+                type="text"
+                class="gb-input"
+                maxlength="48"
+                required
+                placeholder="Es. Giulia"
+                data-gb-author
+              />
+            </div>
+
+            <div>
+              <label class="gb-field-label" for="gb-city-input">Città (facoltativa)</label>
+              <input
+                id="gb-city-input"
+                name="city"
+                type="text"
+                class="gb-input"
+                maxlength="40"
+                placeholder="Es. Roma"
+                data-gb-city
+              />
+            </div>
+          </div>
+
+          <div class="gb-pickers">
+            <div class="gb-picker-block">
+              <span class="gb-field-label">Carta</span>
+              <div class="gb-swatch-row" role="radiogroup" aria-label="Scegli il colore della cartolina">
+                {colorOptions.map((c, idx) => (
+                  <button
+                    type="button"
+                    class:list={['gb-swatch-btn', `gb-swatch-${c.id}`, { 'is-selected': idx === 0 }]}
+                    data-gb-color-btn={c.id}
+                    aria-label={c.label}
+                    aria-checked={idx === 0 ? 'true' : 'false'}
+                    role="radio"
+                    title={c.label}
+                  ></button>
+                ))}
+              </div>
+              <input type="hidden" name="color" value="crema" data-gb-color-val />
+            </div>
+
+            <div class="gb-picker-block">
+              <span class="gb-field-label">Francobollo</span>
+              <div class="gb-stamp-row" role="radiogroup" aria-label="Scegli il francobollo">
+                {stampOptions.map((s, idx) => (
+                  <button
+                    type="button"
+                    class:list={['gb-stamp-choice', { 'is-selected': idx === 0 }]}
+                    data-gb-stamp-btn={s.id}
+                    aria-label={s.label}
+                    aria-checked={idx === 0 ? 'true' : 'false'}
+                    role="radio"
+                    title={s.label}
+                  >
+                    {s.label}
+                  </button>
+                ))}
+              </div>
+              <input type="hidden" name="stamp" value="stella" data-gb-stamp-val />
+            </div>
+          </div>
+
+          <p class="gb-status-msg" data-gb-error hidden role="alert"></p>
+
+          <div class="gb-submit-row">
+            <button type="submit" class="btn-editorial gb-submit-btn" data-gb-submit>
+              SPEDISCI CARTOLINA ✦
+            </button>
+            <p class="gb-moderation-note">
+              Nessuna registrazione. Conny legge e approva ogni cartolina prima di appenderla in bacheca.
+            </p>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="gb-success-box" data-gb-success hidden>
+      <span class="micro-label">POSTA IN PARTENZA</span>
+      <h3 class="font-serif gb-success-title">Cartolina imbucata! ✦</h3>
+      <p class="gb-success-copy" data-gb-success-copy>
+        Grazie! Conny la leggerà presto e la appenderà in bacheca.
+      </p>
+      <div class="gb-success-actions">
+        <a href="#" class="btn-editorial" data-gb-mailto-fallback hidden>
+          APRI LA TUA APP EMAIL ↗
+        </a>
+        <button type="button" class="btn-editorial" data-gb-reset>
+          SCRIVI UN'ALTRA CARTOLINA
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const COLOR_CLASSES = [
+      'gb-color-crema',
+      'gb-color-rosa',
+      'gb-color-azzurro',
+      'gb-color-salvia',
+      'gb-color-giallo',
+      'gb-color-pesca',
+    ];
+
+    function initGuestbook() {
+      const roots = document.querySelectorAll('[data-gb-root]');
+      roots.forEach((root) => {
+        if (root.getAttribute('data-gb-init') === '1') return;
+        root.setAttribute('data-gb-init', '1');
+
+        const loadedAt = Date.now();
+        const web3formsKey = (root.getAttribute('data-web3forms-key') || '').trim();
+        const fallbackEmail = (root.getAttribute('data-fallback-email') || '').trim();
+
+        const composer = root.querySelector('[data-gb-composer]');
+        const form = root.querySelector('[data-gb-form]');
+        const successBox = root.querySelector('[data-gb-success]');
+        const successCopy = root.querySelector('[data-gb-success-copy]');
+        const mailtoFallbackLink = root.querySelector('[data-gb-mailto-fallback]');
+        const resetBtn = root.querySelector('[data-gb-reset]');
+
+        const messageInput = root.querySelector('[data-gb-message]');
+        const authorInput = root.querySelector('[data-gb-author]');
+        const cityInput = root.querySelector('[data-gb-city]');
+        const charCount = root.querySelector('[data-gb-count]');
+        const errorBox = root.querySelector('[data-gb-error]');
+        const submitBtn = root.querySelector('[data-gb-submit]');
+
+        const colorValInput = root.querySelector('[data-gb-color-val]');
+        const stampValInput = root.querySelector('[data-gb-stamp-val]');
+        const colorBtns = root.querySelectorAll('[data-gb-color-btn]');
+        const stampBtns = root.querySelectorAll('[data-gb-stamp-btn]');
+        const previewIcons = root.querySelectorAll('[data-stamp-icon]');
+        const honeypot = root.querySelector('input[name="botcheck"]');
+
+        if (!form || !composer || !messageInput || !authorInput) return;
+
+        const updateCount = () => {
+          if (!charCount) return;
+          const len = messageInput.value.length;
+          charCount.textContent = `${len}/420`;
+        };
+        messageInput.addEventListener('input', updateCount);
+        updateCount();
+
+        colorBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const colorId = btn.getAttribute('data-gb-color-btn') || 'crema';
+            if (colorValInput) colorValInput.value = colorId;
+            COLOR_CLASSES.forEach((cls) => composer.classList.remove(cls));
+            composer.classList.add(`gb-color-${colorId}`);
+            colorBtns.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('is-selected', active);
+              b.setAttribute('aria-checked', active ? 'true' : 'false');
+            });
+          });
+        });
+
+        stampBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const stampId = btn.getAttribute('data-gb-stamp-btn') || 'stella';
+            if (stampValInput) stampValInput.value = stampId;
+            stampBtns.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('is-selected', active);
+              b.setAttribute('aria-checked', active ? 'true' : 'false');
+            });
+            previewIcons.forEach((svg) => {
+              const match = svg.getAttribute('data-stamp-icon') === stampId;
+              svg.classList.toggle('is-active', match);
+              if (match) {
+                svg.removeAttribute('hidden');
+              } else {
+                svg.setAttribute('hidden', '');
+              }
+            });
+          });
+        });
+
+        const showError = (msg) => {
+          if (!errorBox) return;
+          errorBox.textContent = msg;
+          errorBox.hidden = false;
+        };
+
+        const clearError = () => {
+          if (!errorBox) return;
+          errorBox.textContent = '';
+          errorBox.hidden = true;
+        };
+
+        const showSuccess = (authorName, mailtoHref) => {
+          form.hidden = true;
+          if (successCopy) {
+            successCopy.textContent = mailtoHref
+              ? `Grazie ${authorName}! Conny non ha ancora collegato l'invio automatico, quindi puoi inviare la tua cartolina già compilata con un clic qui sotto.`
+              : `Grazie ${authorName}! Conny la leggerà presto e la appenderà in bacheca.`;
+          }
+          if (mailtoFallbackLink) {
+            if (mailtoHref) {
+              mailtoFallbackLink.setAttribute('href', mailtoHref);
+              mailtoFallbackLink.hidden = false;
+            } else {
+              mailtoFallbackLink.hidden = true;
+            }
+          }
+          if (successBox) successBox.hidden = false;
+        };
+
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            form.reset();
+            if (colorValInput) colorValInput.value = 'crema';
+            if (stampValInput) stampValInput.value = 'stella';
+            COLOR_CLASSES.forEach((cls) => composer.classList.remove(cls));
+            composer.classList.add('gb-color-crema');
+            colorBtns.forEach((b, i) => {
+              b.classList.toggle('is-selected', i === 0);
+              b.setAttribute('aria-checked', i === 0 ? 'true' : 'false');
+            });
+            stampBtns.forEach((b, i) => {
+              b.classList.toggle('is-selected', i === 0);
+              b.setAttribute('aria-checked', i === 0 ? 'true' : 'false');
+            });
+            previewIcons.forEach((svg) => {
+              const match = svg.getAttribute('data-stamp-icon') === 'stella';
+              svg.classList.toggle('is-active', match);
+              if (match) {
+                svg.removeAttribute('hidden');
+              } else {
+                svg.setAttribute('hidden', '');
+              }
+            });
+            updateCount();
+            clearError();
+            if (successBox) successBox.hidden = true;
+            form.hidden = false;
+          });
+        }
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          clearError();
+
+          const author = authorInput.value.trim();
+          const city = (cityInput ? cityInput.value : '').trim();
+          const message = messageInput.value.trim();
+          const color = colorValInput ? colorValInput.value : 'crema';
+          const stamp = stampValInput ? stampValInput.value : 'stella';
+
+          if (!author) {
+            showError('Inserisci il tuo nome o una firma prima di spedire.');
+            authorInput.focus();
+            return;
+          }
+          if (!message) {
+            showError('Scrivi un breve saluto nella cartolina prima di spedire.');
+            messageInput.focus();
+            return;
+          }
+
+          // Anti-spam honeypot & fast bot check
+          if ((honeypot && honeypot.checked) || Date.now() - loadedAt < 1200) {
+            showSuccess(author, '');
+            return;
+          }
+
+          if (web3formsKey) {
+            const origLabel = submitBtn ? submitBtn.textContent : 'SPEDISCI CARTOLINA ✦';
+            if (submitBtn) {
+              submitBtn.disabled = true;
+              submitBtn.textContent = 'INVIO IN CORSO...';
+            }
+            try {
+              const res = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Accept: 'application/json',
+                },
+                body: JSON.stringify({
+                  access_key: web3formsKey,
+                  subject: `Nuova cartolina su Conny.space da ${author}`,
+                  from_name: 'Conny.space Guestbook',
+                  Nome: author,
+                  Citta: city || 'Non specificata',
+                  Colore: color,
+                  Francobollo: stamp,
+                  Messaggio: message,
+                  botcheck: '',
+                }),
+              });
+              const data = await res.json();
+              if (res.ok && data && data.success) {
+                showSuccess(author, '');
+              } else {
+                showError('Ops! Non sono riuscita a spedire la cartolina ora. Riprova tra un attimo o scrivi via email.');
+              }
+            } catch {
+              showError('Connessione assente o errore di invio. Riprova tra un attimo.');
+            } finally {
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = origLabel;
+              }
+            }
+            return;
+          }
+
+          // Fallback mailto when Web3Forms key is not yet configured
+          const bodyLines = [
+            `Ciao Conny! Ecco una cartolina per la bacheca di Conny.space:`,
+            ``,
+            `Nome / Firma: ${author}`,
+            `Città: ${city || '-'}`,
+            `Colore carta: ${color}`,
+            `Francobollo: ${stamp}`,
+            `Messaggio:`,
+            message,
+          ].join('\n');
+          const mailtoHref = `mailto:${encodeURIComponent(fallbackEmail)}?subject=${encodeURIComponent(
+            `Nuova cartolina su Conny.space da ${author}`
+          )}&body=${encodeURIComponent(bodyLines)}`;
+
+          showSuccess(author, mailtoHref);
+          try {
+            window.location.href = mailtoHref;
+          } catch {
+            // Link button remains visible inside success box
+          }
+        });
+      });
+    }
+
+    initGuestbook();
+    document.addEventListener('astro:page-load', initGuestbook);
+  })();
+</script>
+
+<style>
+  .guestbook-wrap {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .gb-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .gb-header-copy {
+    max-width: 640px;
+    min-width: 0;
+  }
+
+  .gb-title {
+    margin: 0.35rem 0 0.55rem;
+    font-size: clamp(2rem, 4vw, 2.7rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.06;
+  }
+
+  .gb-lead {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+  }
+
+  .gb-count-pill {
+    flex-shrink: 0;
+  }
+
+  /* Postcard Wall */
+  .gb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+    gap: 1.7rem;
+    margin-bottom: 2.5rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  @media (max-width: 639px) {
+    .gb-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .gb-card {
+    --gb-bg: #F7F2E8;
+    --gb-frame: rgba(35, 31, 29, 0.14);
+    background: var(--gb-bg);
+    color: var(--ink);
+    padding: 1.45rem 1.45rem 1.3rem;
+    box-shadow: var(--shadow-paper);
+    outline: 1px solid var(--gb-frame);
+    outline-offset: -8px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
+    transition: transform 0.24s ease, box-shadow 0.24s ease;
+  }
+
+  .gb-card:hover {
+    transform: rotate(0deg) translateY(-3px);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .gb-tilt-0 { transform: rotate(-1.3deg); }
+  .gb-tilt-1 { transform: rotate(1.1deg); }
+  .gb-tilt-2 { transform: rotate(-0.7deg); }
+  .gb-tilt-3 { transform: rotate(1.4deg); }
+
+  /* Color Tokens (Daylight) */
+  .gb-color-crema { --gb-bg: #F7F2E8; }
+  .gb-color-rosa { --gb-bg: #F6DFE6; }
+  .gb-color-azzurro { --gb-bg: #C4D9EC; }
+  .gb-color-salvia { --gb-bg: #DCE6D8; }
+  .gb-color-giallo { --gb-bg: #FAF0C8; }
+  .gb-color-pesca { --gb-bg: #F9E4D4; }
+
+  /* Color Tokens (Warm Sepia Lamp Mode) */
+  :global(html[data-theme="lamp"]) .gb-card,
+  :global(html[data-theme="lamp"]) .gb-composer {
+    --gb-frame: rgba(242, 232, 216, 0.16);
+  }
+
+  :global(html[data-theme="lamp"]) .gb-color-crema { --gb-bg: #2F2821; }
+  :global(html[data-theme="lamp"]) .gb-color-rosa { --gb-bg: #3D2831; }
+  :global(html[data-theme="lamp"]) .gb-color-azzurro { --gb-bg: #263442; }
+  :global(html[data-theme="lamp"]) .gb-color-salvia { --gb-bg: #2A362C; }
+  :global(html[data-theme="lamp"]) .gb-color-giallo { --gb-bg: #3B3422; }
+  :global(html[data-theme="lamp"]) .gb-color-pesca { --gb-bg: #3D2E25; }
+
+  .gb-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .gb-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .gb-city {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    font-style: italic;
+  }
+
+  .gb-stamp-cluster {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-shrink: 0;
+    color: var(--stamp-blue);
+  }
+
+  .gb-wavy-lines {
+    width: 30px;
+    height: 20px;
+    opacity: 0.38;
+  }
+
+  .gb-mini-stamp {
+    width: 36px;
+    height: 42px;
+    border: 1.5px dotted var(--stamp-blue);
+    background: var(--surface-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--stamp-blue);
+    padding: 6px;
+    transform: rotate(3deg);
+    flex-shrink: 0;
+  }
+
+  .gb-mini-stamp svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .gb-preview-stamp svg {
+    display: none;
+  }
+
+  .gb-preview-stamp svg.is-active {
+    display: block;
+  }
+
+  .gb-mini-stamp svg[hidden],
+  .guestbook-wrap [hidden] {
+    display: none;
+  }
+
+  .gb-message {
+    margin: 0 0 1rem;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    line-height: 1.55;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  .gb-signature {
+    margin-top: auto;
+    font-size: 1.45rem;
+    line-height: 1.1;
+    color: var(--berry);
+  }
+
+  .gb-reply {
+    margin-top: 0.85rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--hairline);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .gb-reply-tag {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Composer Postcard */
+  .gb-composer {
+    --gb-frame: rgba(35, 31, 29, 0.16);
+    background: var(--gb-bg, #F7F2E8);
+    color: var(--ink);
+    padding: 1.9rem;
+    box-shadow: var(--shadow-lift);
+    outline: 1px solid var(--gb-frame);
+    outline-offset: -9px;
+    min-width: 0;
+    max-width: 100%;
+    transition: background-color 0.25s ease;
+  }
+
+  .gb-honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .gb-composer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  @media (min-width: 820px) {
+    .gb-composer-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2.2rem;
+    }
+    .gb-composer-right {
+      border-left: 1px solid var(--hairline);
+      padding-left: 2rem;
+    }
+  }
+
+  .gb-composer-left,
+  .gb-composer-right {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .gb-composer-head {
+    margin-bottom: 1rem;
+  }
+
+  .gb-composer-title {
+    margin: 0.3rem 0 0;
+    font-size: 1.85rem;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.08;
+  }
+
+  .gb-field-label {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .gb-textarea,
+  .gb-input {
+    width: 100%;
+    max-width: 100%;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: var(--surface-soft);
+    border: 1px solid var(--hairline);
+    padding: 0.72rem 0.85rem;
+    border-radius: 2px;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .gb-textarea {
+    resize: vertical;
+    min-height: 150px;
+    line-height: 1.55;
+    flex: 1;
+  }
+
+  .gb-textarea::placeholder,
+  .gb-input::placeholder {
+    color: var(--ink-muted);
+    opacity: 0.75;
+  }
+
+  .gb-textarea:focus,
+  .gb-input:focus {
+    outline: none;
+    border-color: var(--berry);
+    background: var(--paper-ivory);
+  }
+
+  .gb-char-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.45rem;
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .gb-preview-stamp-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .gb-two-inputs {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  @media (min-width: 520px) {
+    .gb-two-inputs {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .gb-pickers {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .gb-swatch-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .gb-swatch-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--hairline);
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .gb-swatch-btn:hover {
+    transform: scale(1.08);
+  }
+
+  .gb-swatch-btn.is-selected {
+    box-shadow: 0 0 0 2px var(--gb-bg), 0 0 0 3.5px var(--berry);
+  }
+
+  .gb-swatch-crema { background: #F7F2E8; }
+  .gb-swatch-rosa { background: #F6DFE6; }
+  .gb-swatch-azzurro { background: #C4D9EC; }
+  .gb-swatch-salvia { background: #DCE6D8; }
+  .gb-swatch-giallo { background: #FAF0C8; }
+  .gb-swatch-pesca { background: #F9E4D4; }
+
+  .gb-stamp-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .gb-stamp-choice {
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 0.34rem 0.62rem;
+    color: var(--ink-muted);
+    background: var(--surface-soft);
+    border: 1px solid var(--hairline);
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .gb-stamp-choice:hover {
+    color: var(--ink);
+  }
+
+  .gb-stamp-choice.is-selected {
+    color: var(--ink);
+    border-color: var(--berry);
+    background: var(--paper-ivory);
+  }
+
+  .gb-status-msg {
+    margin: 0 0 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--berry);
+  }
+
+  .gb-submit-row {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    align-items: flex-start;
+  }
+
+  .gb-submit-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  .gb-moderation-note {
+    margin: 0;
+    font-size: 0.76rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+
+  .gb-success-box {
+    text-align: left;
+    padding: 0.6rem 0.2rem;
+  }
+
+  .gb-success-title {
+    margin: 0.35rem 0 0.5rem;
+    font-size: 2rem;
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  .gb-success-copy {
+    margin: 0 0 1.25rem;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+    max-width: 560px;
+  }
+
+  .gb-success-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 639px) {
+    .gb-composer {
+      padding: 1.35rem 1.15rem;
+    }
+  }
+</style>

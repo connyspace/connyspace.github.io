@@ -1,8 +1,14 @@
 ---
+import { getCollection } from 'astro:content';
 import FanzineLayout from '../layouts/FanzineLayout.astro';
 import PageCharms from '../components/PageCharms.astro';
 import PlaylistCassette from '../components/PlaylistCassette.astro';
+import GuestbookBoard from '../components/GuestbookBoard.astro';
 import site from '../data/site.json';
+
+const cartoline = (await getCollection('cartoline')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
 ---
 
 <FanzineLayout activeNav="chi-sono" title="Chi sono & Contatti — Conny Space">
@@ -88,11 +94,25 @@ import site from '../data/site.json';
       </div>
     </div>
   </section>
+
+  <section class="container guestbook-section" id="cartoline">
+    <GuestbookBoard
+      cards={cartoline}
+      web3formsKey={site.web3formsKey}
+      fallbackEmail={site.email}
+    />
+  </section>
 </FanzineLayout>
 
 <style>
   .about-wrap {
     padding-top: 2.6rem;
+  }
+
+  .guestbook-section {
+    margin-top: 3.4rem;
+    padding-top: 2.6rem;
+    border-top: 1px dashed var(--hairline);
   }
 
   .about-grid {
