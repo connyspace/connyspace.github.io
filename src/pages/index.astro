@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import FanzineLayout from '../layouts/FanzineLayout.astro';
 import BinderHero from '../components/BinderHero.astro';
 import TarotOracle from '../components/TarotOracle.astro';
+import GuestbookBoard from '../components/GuestbookBoard.astro';
 import LetterPopup from '../components/LetterPopup.astro';
 import { getAllUpdates } from '../utils/latestUpdates';
 import site from '../data/site.json';
@@ -11,6 +12,10 @@ const allUpdates = await getAllUpdates();
 const latestUpdates = allUpdates.slice(0, 6);
 
 const allReviews = (await getCollection('recensioni')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const cartoline = (await getCollection('cartoline')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
 
@@ -99,6 +104,8 @@ const formatDate = (d: Date) =>
                 <li><a href="/ricette">RICETTE SENZA GLUTINE</a></li>
                 <li><a href="/progetti">PROGETTI ACCADEMICI</a></li>
                 <li><a href="/pensieri">PENSIERI &amp; ZIBALDONE</a></li>
+                <li><a href="/chi-sono#gatti">ZELDA, MIPHA &amp; PHI</a></li>
+                <li><a href="#cartoline">CARTOLINE DAI VISITATORI</a></li>
                 <li><a href="/chi-sono">INFO &amp; COMMISSIONI</a></li>
               </ul>
             </div>
@@ -148,6 +155,15 @@ const formatDate = (d: Date) =>
         ))
       }
     </div>
+  </section>
+
+  <!-- Visitor Postcard Guestbook -->
+  <section class="container home-guestbook" id="cartoline">
+    <GuestbookBoard
+      cards={cartoline}
+      web3formsKey={site.web3formsKey}
+      fallbackEmail={site.email}
+    />
   </section>
 
   <LetterPopup items={latestUpdates} greeting={site.letterGreeting} />
@@ -521,5 +537,12 @@ const formatDate = (d: Date) =>
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--berry);
+  }
+
+  .home-guestbook {
+    margin-top: 3.8rem;
+    padding-top: 2.8rem;
+    padding-bottom: 1.5rem;
+    border-top: 1px dashed var(--hairline);
   }
 </style>
