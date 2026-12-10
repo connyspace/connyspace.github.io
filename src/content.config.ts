@@ -107,9 +107,24 @@ const cartoline = defineCollection({
     city: z.string().optional(),
     date: z.coerce.date(),
     color: z.enum(['crema', 'rosa', 'azzurro', 'salvia', 'giallo', 'pesca']).default('crema'),
-    stamp: z.enum(['stella', 'tazzina', 'cuore', 'fiore', 'pesciolino']).default('stella'),
+    stamp: z
+      .enum(['stella', 'tazzina', 'cuore', 'fiore', 'pesciolino', 'gattino'])
+      .default('stella'),
     message: z.string(),
     reply: z.string().optional(),
+  }),
+});
+
+const gatti = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/gatti' }),
+  schema: z.object({
+    name: z.string(),
+    age: z.string(),
+    photo: z.string().optional(),
+    role: z.string().optional(),
+    note: z.string(),
+    accent: z.enum(['crema', 'giallo', 'azzurro', 'rosa', 'salvia']).default('crema'),
+    order: z.number().default(10),
   }),
 });
 
@@ -122,4 +137,5 @@ export const collections = {
   ricette,
   moodboard,
   cartoline,
+  gatti,
 };

@@ -3,8 +3,13 @@ import { getCollection } from 'astro:content';
 import FanzineLayout from '../layouts/FanzineLayout.astro';
 import PageCharms from '../components/PageCharms.astro';
 import PlaylistCassette from '../components/PlaylistCassette.astro';
+import CatsGallery from '../components/CatsGallery.astro';
 import GuestbookBoard from '../components/GuestbookBoard.astro';
 import site from '../data/site.json';
+
+const gatti = (await getCollection('gatti')).sort(
+  (a, b) => a.data.order - b.data.order
+);
 
 const cartoline = (await getCollection('cartoline')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
@@ -95,6 +100,10 @@ const cartoline = (await getCollection('cartoline')).sort(
     </div>
   </section>
 
+  <section class="container cats-section" id="gatti">
+    <CatsGallery cats={gatti} />
+  </section>
+
   <section class="container guestbook-section" id="cartoline">
     <GuestbookBoard
       cards={cartoline}
@@ -109,6 +118,7 @@ const cartoline = (await getCollection('cartoline')).sort(
     padding-top: 2.6rem;
   }
 
+  .cats-section,
   .guestbook-section {
     margin-top: 3.4rem;
     padding-top: 2.6rem;

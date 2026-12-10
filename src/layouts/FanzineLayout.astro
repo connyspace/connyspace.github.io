@@ -39,6 +39,9 @@ const mushuSecret =
 const starSecret =
   String((site as Record<string, unknown>).starSecretMessage || '').trim() ||
   "Psst! Se sei arrivato fin qui dopo tre clic meriti un tè caldo e un po' di pace creativa — grazie di passare da Conny.space ✦";
+const catsSecret =
+  String((site as Record<string, unknown>).catsSecretMessage || '').trim() ||
+  'Miao! Zelda, Mipha e Phi approvano la tua visita — fusa da tutta Hyrule 🐾✦';
 ---
 
 <!doctype html>
@@ -211,6 +214,35 @@ const starSecret =
             <span class="egg-bubble b3" aria-hidden="true"></span>
           </button>
 
+          <button
+            type="button"
+            class="cats-egg-btn"
+            id="cats-egg-btn"
+            aria-expanded="false"
+            aria-controls="cats-secret-note"
+            aria-label="Tre zampette nascoste"
+            title="Miao? Clicca"
+          >
+            <svg
+              viewBox="0 0 24 22"
+              width="17"
+              height="15"
+              fill="currentColor"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <!-- Delicate miniature cat paw silhouette -->
+              <ellipse cx="6.2" cy="8.2" rx="1.9" ry="2.5" transform="rotate(-18 6.2 8.2)" />
+              <ellipse cx="10.2" cy="5.4" rx="1.85" ry="2.5" transform="rotate(-6 10.2 5.4)" />
+              <ellipse cx="14.5" cy="5.6" rx="1.85" ry="2.5" transform="rotate(8 14.5 5.6)" />
+              <ellipse cx="18.2" cy="8.6" rx="1.85" ry="2.4" transform="rotate(20 18.2 8.6)" />
+              <path d="M12 10.2C8.8 10.2 6.8 12.8 7.3 15.6C7.7 17.8 9.6 18.8 12 18.2C14.4 18.8 16.3 17.8 16.7 15.6C17.2 12.8 15.2 10.2 12 10.2Z" />
+            </svg>
+            <span class="cat-spark s1" aria-hidden="true">✦</span>
+            <span class="cat-spark s2" aria-hidden="true">✦</span>
+            <span class="cat-spark s3" aria-hidden="true">♥</span>
+          </button>
+
           <div
             class="mushu-secret-note"
             id="mushu-secret-note"
@@ -230,6 +262,27 @@ const starSecret =
               </button>
             </div>
             <p class="font-pencil mushu-note-msg">{mushuSecret}</p>
+          </div>
+
+          <div
+            class="mushu-secret-note cats-secret-note"
+            id="cats-secret-note"
+            hidden
+            role="status"
+            aria-live="polite"
+          >
+            <div class="mushu-note-top">
+              <span class="mushu-note-kicker">SEGRETO TROVATO • ZELDA, MIPHA &amp; PHI 🐾</span>
+              <button
+                type="button"
+                class="mushu-note-close"
+                id="cats-note-close"
+                aria-label="Chiudi bigliettino segreto delle gatte"
+              >
+                ✕
+              </button>
+            </div>
+            <p class="font-pencil mushu-note-msg">{catsSecret}</p>
           </div>
         </div>
         <div class="footer-right-tools">
@@ -360,57 +413,74 @@ const starSecret =
         }
       }
 
-      function initMushuEgg() {
+      function initFooterEggs() {
         const wrap = document.getElementById('footer-origin-wrap');
-        const btn = document.getElementById('mushu-egg-btn');
-        const note = document.getElementById('mushu-secret-note');
-        const closeBtn = document.getElementById('mushu-note-close');
+        if (!wrap || wrap.dataset.eggsBound === 'true') return;
+        wrap.dataset.eggsBound = 'true';
 
-        if (!wrap || !btn || !note || btn.dataset.bound === 'true') return;
-        btn.dataset.bound = 'true';
-
-        if ((window as any).__mushuEggAbort) {
-          (window as any).__mushuEggAbort.abort();
+        if ((window as any).__footerEggsAbort) {
+          (window as any).__footerEggsAbort.abort();
         }
         const abortCtrl = new AbortController();
-        (window as any).__mushuEggAbort = abortCtrl;
+        (window as any).__footerEggsAbort = abortCtrl;
 
-        let dartTimer: ReturnType<typeof setTimeout> | undefined;
+        const entries = [
+          {
+            btn: document.getElementById('mushu-egg-btn'),
+            note: document.getElementById('mushu-secret-note'),
+            closeBtn: document.getElementById('mushu-note-close'),
+            animClass: 'is-darting',
+          },
+          {
+            btn: document.getElementById('cats-egg-btn'),
+            note: document.getElementById('cats-secret-note'),
+            closeBtn: document.getElementById('cats-note-close'),
+            animClass: 'is-purring',
+          },
+        ].filter((item): item is { btn: HTMLElement; note: HTMLElement; closeBtn: HTMLElement | null; animClass: string } =>
+          Boolean(item.btn && item.note)
+        );
 
-        const hideNote = () => {
-          note.setAttribute('hidden', '');
-          btn.setAttribute('aria-expanded', 'false');
+        const hideAll = () => {
+          entries.forEach(({ btn, note }) => {
+            note.setAttribute('hidden', '');
+            btn.setAttribute('aria-expanded', 'false');
+          });
         };
 
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          btn.classList.remove('is-darting');
-          void btn.offsetWidth;
-          btn.classList.add('is-darting');
-          if (dartTimer) clearTimeout(dartTimer);
-          dartTimer = setTimeout(() => {
-            btn.classList.remove('is-darting');
-          }, 950);
+        entries.forEach(({ btn, note, closeBtn, animClass }) => {
+          let animTimer: ReturnType<typeof setTimeout> | undefined;
 
-          const isHidden = note.hasAttribute('hidden');
-          if (isHidden) {
-            note.removeAttribute('hidden');
-            btn.setAttribute('aria-expanded', 'true');
-          } else {
-            hideNote();
-          }
-        });
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            btn.classList.remove(animClass);
+            void btn.offsetWidth;
+            btn.classList.add(animClass);
+            if (animTimer) clearTimeout(animTimer);
+            animTimer = setTimeout(() => {
+              btn.classList.remove(animClass);
+            }, 950);
 
-        closeBtn?.addEventListener('click', (e) => {
-          e.stopPropagation();
-          hideNote();
+            const wasHidden = note.hasAttribute('hidden');
+            hideAll();
+            if (wasHidden) {
+              note.removeAttribute('hidden');
+              btn.setAttribute('aria-expanded', 'true');
+            }
+          });
+
+          closeBtn?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            note.setAttribute('hidden', '');
+            btn.setAttribute('aria-expanded', 'false');
+          });
         });
 
         document.addEventListener(
           'click',
           (e) => {
-            if (!note.hasAttribute('hidden') && !wrap.contains(e.target as Node)) {
-              hideNote();
+            if (!wrap.contains(e.target as Node)) {
+              hideAll();
             }
           },
           { signal: abortCtrl.signal }
@@ -419,8 +489,8 @@ const starSecret =
         document.addEventListener(
           'keydown',
           (e) => {
-            if (e.key === 'Escape' && !note.hasAttribute('hidden')) {
-              hideNote();
+            if (e.key === 'Escape') {
+              hideAll();
             }
           },
           { signal: abortCtrl.signal }
@@ -431,7 +501,7 @@ const starSecret =
       document.addEventListener('astro:page-load', () => {
         applyStoredTheme();
         syncLampButton();
-        initMushuEgg();
+        initFooterEggs();
       });
     </script>
   </body>
@@ -708,7 +778,8 @@ const starSecret =
     gap: 0.45rem;
   }
 
-  .mushu-egg-btn {
+  .mushu-egg-btn,
+  .cats-egg-btn {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -722,9 +793,50 @@ const starSecret =
     transition: opacity 0.2s ease, transform 0.22s ease;
   }
 
-  .mushu-egg-btn:hover {
+  .mushu-egg-btn:hover,
+  .cats-egg-btn:hover {
     opacity: 1;
     transform: translateY(-1px) scale(1.08);
+  }
+
+  .cats-egg-btn.is-purring svg {
+    animation: pawTap 0.6s ease;
+  }
+
+  @keyframes pawTap {
+    0% { transform: scale(1) rotate(0deg); }
+    30% { transform: scale(1.16) rotate(-12deg); }
+    65% { transform: scale(1.1) rotate(10deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+  .cat-spark {
+    position: absolute;
+    font-size: 0.56rem;
+    line-height: 1;
+    color: var(--footer-ink);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cat-spark.s1 { left: 2px; top: -4px; }
+  .cat-spark.s2 { right: 1px; top: -6px; }
+  .cat-spark.s3 { left: 9px; top: -9px; font-size: 0.5rem; }
+
+  .cats-egg-btn.is-purring .cat-spark {
+    animation: eggBubblePop 0.9s ease-out forwards;
+  }
+
+  .cats-egg-btn.is-purring .cat-spark.s2 {
+    animation-delay: 0.12s;
+  }
+
+  .cats-egg-btn.is-purring .cat-spark.s3 {
+    animation-delay: 0.22s;
+  }
+
+  .cats-secret-note {
+    transform: rotate(0.9deg);
   }
 
   .mushu-egg-btn.is-darting svg {

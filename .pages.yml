@@ -34,6 +34,7 @@ content:
       - { name: goatcounterCode, label: Codice GoatCounter per visite reali (es. connyspace), type: string }
       - { name: mushuSecretMessage, label: Easter Egg Mushu — Messaggio segreto nel footer, type: text }
       - { name: starSecretMessage, label: "Easter Egg Stellina — Bigliettino segreto (3 clic)", type: text }
+      - { name: catsSecretMessage, label: "Easter Egg Gatti — Messaggio segreto (Zelda, Mipha e Phi)", type: text }
       - { name: web3formsKey, label: "Cartoline — Chiave Web3Forms (gratis su web3forms.com)", type: string }
 
   - name: recensioni
@@ -217,6 +218,26 @@ content:
         type: select
         default: stella
         options:
-          values: ["stella", "tazzina", "cuore", "fiore", "pesciolino"]
+          values: ["stella", "tazzina", "cuore", "fiore", "pesciolino", "gattino"]
       - { name: message, label: "Testo della cartolina", type: text, required: true }
       - { name: reply, label: "Risposta di Conny (facoltativa)", type: text }
+
+  - name: gatti
+    label: "I miei gatti (Zelda, Mipha & Phi)"
+    type: collection
+    path: src/content/gatti
+    view:
+      fields: [name, age, role, order]
+    fields:
+      - { name: name, label: Nome, type: string, required: true }
+      - { name: age, label: "Età (es. 6 anni, 3 mesi)", type: string, required: true }
+      - { name: photo, label: "Foto Polaroid (facoltativa)", type: image }
+      - { name: role, label: "Soprannome o ruolo (facoltativo)", type: string }
+      - { name: note, label: Breve nota sul carattere, type: text, required: true }
+      - name: accent
+        label: Tinta Polaroid
+        type: select
+        default: crema
+        options:
+          values: ["crema", "giallo", "azzurro", "rosa", "salvia"]
+      - { name: order, label: Ordine, type: number, default: 10 }
