@@ -1,20 +1,21 @@
 ---
-title: "Recensione Cairn"
+title: Cairn
 date: 2026-08-08
-category: "Videogames"
+category: Videogames
 rating: 5
-cover: "/uploads/reviews/cairn.jpg"
-excerpt: "Pietra dopo pietra, molto più di un gioco di scalata: il Monte Kami come condizione mentale, ossessione e scelta dolorosa."
-accent: "blue"
+cover: /uploads/reviews/cairn.jpg
+excerpt: >-
+  Pietra dopo pietra, molto più di un gioco di scalata: il Monte Kami come
+  condizione mentale, ossessione e scelta dolorosa.
+accent: blue
 meta:
-  - label: "Protagonista"
-    value: "Aava (& Climbot)"
-  - label: "Ambientazione"
-    value: "Monte Kami"
-  - label: "Temi"
-    value: "Sopravvivenza, solitudine, ascesa"
+  - label: Protagonista
+    value: Aava (& Climbot)
+  - label: Ambientazione
+    value: Monte Kami
+  - label: Temi
+    value: Sopravvivenza, solitudine, ascesa
 ---
-
 Forse sarà stata la recente influenza subita dall’alpinista e arrampicatore Alex Honnold, ma Cairn è un gioco che mi ha sorpresa positivamente in tutti i suoi aspetti, un’esperienza sorprendentemente profonda, capace di andare ben oltre l’idea iniziale di “gioco basato su una scalata”. Le aspettative iniziali erano basse, anche per la consapevolezza di non essere una grande giocatrice, ma riesce a conquistarti progressivamente, pietra dopo pietra, costruendo un percorso narrativo ed emotivo che cresce insieme all’ascesa.
 
 Ridurre la storia alla sola protagonista, Aava, sarebbe offensivo. Il vero fulcro narrativo è il Monte Kami, la montagna, intesa non solo come luogo fisico ma come entità simbolica e narrativa: un elemento che intreccia le vite di numerosi personaggi e che rappresenta le conseguenze di una scelta collettiva, spesso fatale, ovvero la disperata ossessione di raggiungere per primi la vetta.
