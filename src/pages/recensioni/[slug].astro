@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import FanzineLayout from '../../layouts/FanzineLayout.astro';
+import ReadStamp from '../../components/ReadStamp.astro';
 
 export async function getStaticPaths() {
   const reviews = await getCollection('recensioni');
@@ -61,6 +62,10 @@ const formatDate = (d: Date) =>
 
       <div class="editorial-prose spread-body">
         <Content />
+      </div>
+
+      <div class="read-stamp-wrap">
+        <ReadStamp stampId={`recensione-${entry.id}`} />
       </div>
 
       <footer class="spread-footer">
@@ -176,8 +181,14 @@ const formatDate = (d: Date) =>
     font-weight: 500;
   }
 
+  .read-stamp-wrap {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: flex-start;
+  }
+
   .spread-footer {
-    margin-top: 2.6rem;
+    margin-top: 1.4rem;
     padding-top: 1.4rem;
     border-top: 1px solid rgba(35, 31, 29, 0.16);
     display: flex;

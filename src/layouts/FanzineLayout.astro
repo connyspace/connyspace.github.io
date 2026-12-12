@@ -301,6 +301,7 @@ const catsSecret =
       </div>
     </footer>
 
+    <div class="lamp-glow-cone" id="lamp-glow-cone" aria-hidden="true"></div>
     <ShyStarEgg message={starSecret} />
 
     <script>
@@ -497,11 +498,106 @@ const catsSecret =
         );
       }
 
+      function initPolaroidDevelop() {
+        const targets = Array.from(document.querySelectorAll<HTMLElement>('[data-polaroid-develop]'));
+        if (targets.length === 0) return;
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion || typeof IntersectionObserver === 'undefined') {
+          targets.forEach((el) => {
+            el.classList.remove('polaroid-pending');
+            el.classList.add('polaroid-developed');
+          });
+          return;
+        }
+
+        if ((window as any).__polaroidObs) {
+          (window as any).__polaroidObs.disconnect();
+        }
+
+        const pendingTargets = targets.filter((el) => !el.classList.contains('polaroid-developed'));
+        pendingTargets.forEach((el) => el.classList.add('polaroid-pending'));
+
+        const obs = new IntersectionObserver(
+          (entries, observer) => {
+            let batchIndex = 0;
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target as HTMLElement;
+              observer.unobserve(el);
+              const delay = Math.min(batchIndex * 75, 300);
+              batchIndex += 1;
+              setTimeout(() => {
+                el.classList.remove('polaroid-pending');
+                el.classList.add('polaroid-developed');
+              }, delay);
+            });
+          },
+          { threshold: 0.08, rootMargin: '20px 0px -15px 0px' }
+        );
+
+        (window as any).__polaroidObs = obs;
+        pendingTargets.forEach((el) => obs.observe(el));
+      }
+
+      function initLampGlowCone() {
+        const cone = document.getElementById('lamp-glow-cone');
+        if (!cone) return;
+
+        if ((window as any).__lampGlowAbort) {
+          (window as any).__lampGlowAbort.abort();
+        }
+        if ((window as any).__lampGlowRaf) {
+          cancelAnimationFrame((window as any).__lampGlowRaf);
+          (window as any).__lampGlowRaf = 0;
+        }
+
+        const finePointer = window.matchMedia('(pointer: fine)').matches;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!finePointer || reduceMotion) return;
+
+        const abortCtrl = new AbortController();
+        (window as any).__lampGlowAbort = abortCtrl;
+
+        let targetX = window.innerWidth * 0.5;
+        let targetY = window.innerHeight * 0.26;
+        let currentX = targetX;
+        let currentY = targetY;
+
+        const tick = () => {
+          currentX += (targetX - currentX) * 0.12;
+          currentY += (targetY - currentY) * 0.12;
+          cone.style.setProperty('--lamp-x', `${currentX.toFixed(1)}px`);
+          cone.style.setProperty('--lamp-y', `${currentY.toFixed(1)}px`);
+
+          if (Math.abs(targetX - currentX) > 0.5 || Math.abs(targetY - currentY) > 0.5) {
+            (window as any).__lampGlowRaf = requestAnimationFrame(tick);
+          } else {
+            (window as any).__lampGlowRaf = 0;
+          }
+        };
+
+        document.addEventListener(
+          'pointermove',
+          (e) => {
+            if (document.documentElement.getAttribute('data-theme') !== 'lamp') return;
+            targetX = e.clientX;
+            targetY = e.clientY;
+            if (!(window as any).__lampGlowRaf) {
+              (window as any).__lampGlowRaf = requestAnimationFrame(tick);
+            }
+          },
+          { passive: true, signal: abortCtrl.signal }
+        );
+      }
+
       document.addEventListener('astro:after-swap', applyStoredTheme);
       document.addEventListener('astro:page-load', () => {
         applyStoredTheme();
         syncLampButton();
         initFooterEggs();
+        initPolaroidDevelop();
+        initLampGlowCone();
       });
     </script>
   </body>

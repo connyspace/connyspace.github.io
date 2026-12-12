@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import FanzineLayout from '../../layouts/FanzineLayout.astro';
+import ReadStamp from '../../components/ReadStamp.astro';
 
 export async function getStaticPaths() {
   const ricette = await getCollection('ricette');
@@ -69,6 +70,10 @@ const { Content } = await render(entry);
 
         <div class="editorial-prose recipe-prose">
           <Content />
+        </div>
+
+        <div class="read-stamp-wrap">
+          <ReadStamp stampId={`ricetta-${entry.id}`} />
         </div>
 
         <footer class="recipe-foot">
@@ -253,8 +258,14 @@ const { Content } = await render(entry);
     transform: rotate(45deg);
   }
 
+  .read-stamp-wrap {
+    margin-top: 1.9rem;
+    display: flex;
+    justify-content: flex-start;
+  }
+
   .recipe-foot {
-    margin-top: 2.5rem;
+    margin-top: 1.35rem;
     padding-top: 1.35rem;
     border-top: 1px solid rgba(35, 31, 29, 0.14);
     display: flex;

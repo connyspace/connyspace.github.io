@@ -6,6 +6,15 @@ interface Props {
 }
 
 const { cats } = Astro.props;
+
+function getCatPersona(name: string, idx: number): 'zelda' | 'mipha' | 'phi' {
+  const lower = name.trim().toLowerCase();
+  if (lower.includes('zelda')) return 'zelda';
+  if (lower.includes('mipha')) return 'mipha';
+  if (lower.includes('phi')) return 'phi';
+  const order: Array<'zelda' | 'mipha' | 'phi'> = ['zelda', 'mipha', 'phi'];
+  return order[idx % 3];
+}
 ---
 
 <div class="cats-wrap">
@@ -14,7 +23,7 @@ const { cats } = Astro.props;
       <span class="micro-label">COMPAGNE DI STUDIO • HYRULE IN CASA</span>
       <h2 class="font-serif cats-title">Zelda, Mipha &amp; Phi</h2>
       <p class="cats-lead">
-        Le mie tre gatte — tutte con nomi da <em>The Legend of Zelda</em> — sempre pronte a sorvegliare i pennelli e rubare il posto migliore sul divano.
+        Le mie tre gatte — tutte con nomi da <em>The Legend of Zelda</em> — sempre pronte a sorvegliare i pennelli e rubare il posto migliore sul divano. (Passa o clicca sulle foto!)
       </p>
     </div>
     <span class="paper-badge cats-count-pill">{cats.length} gatte in famiglia</span>
@@ -24,9 +33,62 @@ const { cats } = Astro.props;
     {cats.map((cat, idx) => {
       const accent = cat.data.accent || 'crema';
       const variant = idx % 3;
+      const persona = getCatPersona(cat.data.name, idx);
+      const reactionLabel =
+        persona === 'zelda'
+          ? 'Sua Maestà approva ✦'
+          : persona === 'mipha'
+            ? 'fusa... ♡'
+            : 'zampette in azione! ✦';
+
       return (
-        <figure class:list={['cat-polaroid', `cat-tilt-${variant}`, `cat-accent-${accent}`]}>
+        <figure
+          class:list={[
+            'cat-polaroid',
+            `cat-tilt-${variant}`,
+            `cat-accent-${accent}`,
+            `cat-persona-${persona}`,
+          ]}
+          data-cat-card
+          data-cat-persona={persona}
+          tabindex="0"
+        >
           <div class="cat-tape" aria-hidden="true"></div>
+
+          {/* Personalized Floating Reaction Layer */}
+          <div class="cat-reaction-layer" aria-hidden="true">
+            <span class="cat-react-pill">{reactionLabel}</span>
+
+            {persona === 'zelda' && (
+              <div class="cat-charms">
+                <svg class="cat-charm charm-1 charm-triforce" viewBox="0 0 24 22" fill="none">
+                  <path d="M12 2L16.5 10H7.5L12 2Z" fill="currentColor" opacity="0.9" />
+                  <path d="M7.2 11L11.7 19H2.7L7.2 11Z" fill="currentColor" opacity="0.9" />
+                  <path d="M16.8 11L21.3 19H12.3L16.8 11Z" fill="currentColor" opacity="0.9" />
+                </svg>
+                <span class="cat-charm charm-2">✦</span>
+                <span class="cat-charm charm-3">✦</span>
+              </div>
+            )}
+
+            {persona === 'mipha' && (
+              <div class="cat-charms">
+                <span class="cat-charm charm-1">♥</span>
+                <span class="cat-charm charm-2">♡</span>
+                <span class="cat-charm charm-3">♥</span>
+              </div>
+            )}
+
+            {persona === 'phi' && (
+              <div class="cat-charms">
+                <svg class="cat-charm charm-1 charm-star" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L14.4 9.2L22 12L14.4 14.8L12 22L9.6 14.8L2 12L9.6 9.2L12 2Z" />
+                </svg>
+                <span class="cat-charm charm-2">🐾</span>
+                <span class="cat-charm charm-3">✦</span>
+              </div>
+            )}
+          </div>
 
           <div class="cat-frame">
             {cat.data.photo ? (
@@ -35,12 +97,12 @@ const { cats } = Astro.props;
                 alt={`${cat.data.name} (${cat.data.age})`}
                 class="cat-photo"
                 loading="lazy"
+                data-polaroid-develop
               />
             ) : (
-              <div class="cat-illustration-frame" aria-hidden="true">
+              <div class="cat-illustration-frame" aria-hidden="true" data-polaroid-develop>
                 {variant === 0 && (
                   <svg class="cat-doodle" viewBox="0 0 120 100" fill="none">
-                    {/* Elegant sitting Zelda cat with tiny Triforce star */}
                     <path
                       d="M42 74 C40 60, 44 48, 46 42 L42 26 L53 33 C57 31, 63 31, 67 33 L78 26 L74 42 C76 48, 80 60, 78 74 Z"
                       stroke="currentColor"
@@ -52,13 +114,11 @@ const { cats } = Astro.props;
                     <circle cx="66" cy="44" r="1.8" fill="currentColor" />
                     <path d="M58 49 L60 51 L62 49" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                     <path d="M35 46 H45 M35 50 L45 48.5 M75 48.5 L85 50 M75 46 H85" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
-                    {/* Tiny 3-triangle crown sparkle */}
                     <path d="M60 15 L63.5 21 H56.5 Z M56 22 L59.5 28 H52.5 Z M64 22 L67.5 28 H60.5 Z" stroke="var(--berry)" stroke-width="1.2" stroke-linejoin="round" />
                   </svg>
                 )}
                 {variant === 1 && (
                   <svg class="cat-doodle" viewBox="0 0 120 100" fill="none">
-                    {/* Cozy curled/resting Mipha cat with little heart */}
                     <path
                       d="M28 68 C28 52, 42 46, 56 48 C61 36, 70 34, 76 36 L82 26 L86 38 C91 42, 94 50, 92 64 C90 73, 74 75, 52 75 C36 75, 28 73, 28 68 Z"
                       stroke="currentColor"
@@ -73,7 +133,6 @@ const { cats } = Astro.props;
                 )}
                 {variant === 2 && (
                   <svg class="cat-doodle" viewBox="0 0 120 100" fill="none">
-                    {/* Playful little Phi kitten chasing a floating sparkle */}
                     <path
                       d="M42 73 C42 61, 46 52, 49 47 L46 33 L56 39 C59 38, 63 38, 66 39 L76 33 L73 47 C76 52, 80 61, 80 73 Z"
                       stroke="currentColor"
@@ -85,7 +144,6 @@ const { cats } = Astro.props;
                     <circle cx="66.5" cy="48" r="2" fill="currentColor" />
                     <path d="M59.5 52.5 L61 54 L62.5 52.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                     <path d="M38 50 H46 M38 54 L46 52.5 M76 52.5 L84 54 M76 50 H84" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
-                    {/* Playful sparkle */}
                     <path d="M88 26 L90 31 L95 33 L90 35 L88 40 L86 35 L81 33 L86 31 Z" stroke="var(--berry)" stroke-width="1.3" stroke-linejoin="round" />
                   </svg>
                 )}
@@ -101,12 +159,56 @@ const { cats } = Astro.props;
             </div>
             {cat.data.role && <p class="cat-role">{cat.data.role}</p>}
             <p class="cat-note">{cat.data.note}</p>
+            <div class="cat-pet-row">
+              <button
+                type="button"
+                class="cat-pet-btn"
+                data-cat-pet-btn
+                aria-label={`Fai una carezza a ${cat.data.name}`}
+              >
+                accarezza 🐾
+              </button>
+            </div>
           </figcaption>
         </figure>
       );
     })}
   </div>
 </div>
+
+<script is:inline>
+  (() => {
+    function initCatReactions() {
+      document.querySelectorAll('[data-cat-card]').forEach((card) => {
+        if (card.getAttribute('data-cat-react-bound') === '1') return;
+        card.setAttribute('data-cat-react-bound', '1');
+
+        let timer;
+        const trigger = () => {
+          card.classList.remove('is-reacting');
+          void card.offsetWidth;
+          card.classList.add('is-reacting');
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(() => {
+            card.classList.remove('is-reacting');
+          }, 1750);
+        };
+
+        card.addEventListener('click', (e) => {
+          const petBtn = e.target.closest('[data-cat-pet-btn]');
+          if (petBtn) e.stopPropagation();
+          trigger();
+        });
+      });
+    }
+
+    if (!window.__catReactionsInit) {
+      window.__catReactionsInit = true;
+      document.addEventListener('astro:page-load', initCatReactions);
+    }
+    initCatReactions();
+  })();
+</script>
 
 <style>
   .cats-wrap {
@@ -151,7 +253,7 @@ const { cats } = Astro.props;
   .cats-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 2.1rem;
+    gap: 2.4rem 2.1rem;
     min-width: 0;
     max-width: 100%;
     align-items: start;
@@ -167,19 +269,25 @@ const { cats } = Astro.props;
   .cat-polaroid {
     --cat-tint: #F7F2E8;
     --cat-tape: rgba(227, 155, 176, 0.55);
+    --cat-charm-color: var(--berry);
     position: relative;
     margin: 0;
     background: var(--polaroid-bg);
-    padding: 0.85rem 0.85rem 1.25rem;
+    padding: 0.85rem 0.85rem 1.05rem;
     box-shadow: var(--shadow-photo);
     min-width: 0;
     max-width: 100%;
+    cursor: pointer;
+    overflow: visible;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
 
-  .cat-polaroid:hover {
+  .cat-polaroid:hover,
+  .cat-polaroid:focus-within,
+  .cat-polaroid.is-reacting {
     transform: rotate(0deg) translateY(-4px);
     box-shadow: var(--shadow-lift);
+    z-index: 12;
   }
 
   .cat-tilt-0 { transform: rotate(-1.7deg); }
@@ -192,6 +300,10 @@ const { cats } = Astro.props;
   .cat-accent-rosa { --cat-tint: #F7E1E8; }
   .cat-accent-salvia { --cat-tint: #E0E9DD; }
 
+  .cat-persona-zelda { --cat-charm-color: #C7962E; }
+  .cat-persona-mipha { --cat-charm-color: var(--berry); }
+  .cat-persona-phi { --cat-charm-color: #547A9D; }
+
   :global(html[data-theme="lamp"]) .cat-polaroid {
     --cat-tape: rgba(170, 88, 115, 0.48);
   }
@@ -200,6 +312,8 @@ const { cats } = Astro.props;
   :global(html[data-theme="lamp"]) .cat-accent-azzurro { --cat-tint: #253340; }
   :global(html[data-theme="lamp"]) .cat-accent-rosa { --cat-tint: #3D2831; }
   :global(html[data-theme="lamp"]) .cat-accent-salvia { --cat-tint: #29362B; }
+  :global(html[data-theme="lamp"]) .cat-persona-zelda { --cat-charm-color: #E7BC5C; }
+  :global(html[data-theme="lamp"]) .cat-persona-phi { --cat-charm-color: #9AB7E4; }
 
   .cat-tape {
     position: absolute;
@@ -211,6 +325,107 @@ const { cats } = Astro.props;
     background: var(--cat-tape);
     box-shadow: 0 1px 3px rgba(36, 28, 22, 0.12);
     pointer-events: none;
+  }
+
+  /* Personalized Reaction Bubble & Charms */
+  .cat-reaction-layer {
+    position: absolute;
+    left: 50%;
+    top: -22px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: max-content;
+    max-width: calc(100% - 1rem);
+  }
+
+  .cat-react-pill {
+    background: var(--sheet-cream);
+    color: var(--ink);
+    border: 1px solid var(--cat-charm-color);
+    box-shadow: var(--shadow-paper);
+    padding: 0.24rem 0.65rem;
+    font-family: var(--font-pencil);
+    font-size: 1.24rem;
+    line-height: 1.05;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+    transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cat-polaroid:hover .cat-react-pill,
+  .cat-polaroid:focus-within .cat-react-pill,
+  .cat-polaroid.is-reacting .cat-react-pill {
+    opacity: 1;
+    transform: translateY(-4px) scale(1);
+  }
+
+  .cat-charms {
+    position: absolute;
+    inset: -14px -20px 0;
+    pointer-events: none;
+  }
+
+  .cat-charm {
+    position: absolute;
+    color: var(--cat-charm-color);
+    font-size: 0.92rem;
+    line-height: 1;
+    opacity: 0;
+  }
+
+  .charm-triforce {
+    width: 17px;
+    height: 16px;
+  }
+
+  .charm-star {
+    width: 16px;
+    height: 16px;
+  }
+
+  .cat-charm.charm-1 { left: 10%; top: -4px; }
+  .cat-charm.charm-2 { right: 12%; top: -6px; font-size: 0.85rem; }
+  .cat-charm.charm-3 { left: 48%; top: -12px; font-size: 0.78rem; }
+
+  .cat-polaroid:hover .cat-charm.charm-1,
+  .cat-polaroid:focus-within .cat-charm.charm-1,
+  .cat-polaroid.is-reacting .cat-charm.charm-1 {
+    animation: catCharmFloatLeft 1.35s ease-out forwards;
+  }
+
+  .cat-polaroid:hover .cat-charm.charm-2,
+  .cat-polaroid:focus-within .cat-charm.charm-2,
+  .cat-polaroid.is-reacting .cat-charm.charm-2 {
+    animation: catCharmFloatRight 1.45s 0.1s ease-out forwards;
+  }
+
+  .cat-polaroid:hover .cat-charm.charm-3,
+  .cat-polaroid:focus-within .cat-charm.charm-3,
+  .cat-polaroid.is-reacting .cat-charm.charm-3 {
+    animation: catCharmFloatCenter 1.4s 0.18s ease-out forwards;
+  }
+
+  @keyframes catCharmFloatLeft {
+    0% { opacity: 0; transform: translate(0, 10px) scale(0.6) rotate(-8deg); }
+    25% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-12px, -24px) scale(1.12) rotate(12deg); }
+  }
+
+  @keyframes catCharmFloatRight {
+    0% { opacity: 0; transform: translate(0, 10px) scale(0.6) rotate(8deg); }
+    25% { opacity: 1; }
+    100% { opacity: 0; transform: translate(12px, -26px) scale(1.15) rotate(-10deg); }
+  }
+
+  @keyframes catCharmFloatCenter {
+    0% { opacity: 0; transform: translate(-50%, 10px) scale(0.6); }
+    25% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -30px) scale(1.1); }
   }
 
   .cat-frame {
@@ -228,6 +443,14 @@ const { cats } = Astro.props;
     height: 100%;
     object-fit: cover;
     display: block;
+    transition:
+      transform 0.38s ease,
+      filter 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cat-polaroid:hover .cat-photo {
+    transform: scale(1.03);
   }
 
   .cat-illustration-frame {
@@ -242,6 +465,9 @@ const { cats } = Astro.props;
     color: var(--ink-muted);
     background-image: radial-gradient(circle, rgba(35, 31, 29, 0.05) 1px, transparent 1px);
     background-size: 14px 14px;
+    transition:
+      filter 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   :global(html[data-theme="lamp"]) .cat-illustration-frame {
@@ -308,5 +534,41 @@ const { cats } = Astro.props;
     line-height: 1.52;
     color: var(--ink-muted);
     overflow-wrap: anywhere;
+  }
+
+  .cat-pet-row {
+    margin-top: 0.65rem;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .cat-pet-btn {
+    background: none;
+    border: 1px dashed var(--hairline);
+    padding: 0.2rem 0.55rem;
+    font-family: var(--font-sans);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: border-color 0.18s ease, color 0.18s ease;
+  }
+
+  .cat-pet-btn:hover {
+    border-color: var(--cat-charm-color);
+    color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cat-charm {
+      animation: none !important;
+      opacity: 0 !important;
+    }
+    .cat-react-pill {
+      transition: opacity 0.15s ease;
+      transform: none;
+    }
   }
 </style>

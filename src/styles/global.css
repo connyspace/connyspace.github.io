@@ -362,3 +362,48 @@ a {
     left: 8px;
   }
 }
+
+/* Polaroid Scroll-Development Effect */
+[data-polaroid-develop].polaroid-pending {
+  filter: sepia(0.55) contrast(0.76) brightness(1.15) saturate(0.4) blur(3px);
+  opacity: 0.45;
+}
+
+html[data-theme="lamp"] [data-polaroid-develop].polaroid-pending {
+  filter: sepia(0.6) contrast(0.8) brightness(0.72) saturate(0.42) blur(3px);
+  opacity: 0.42;
+}
+
+[data-polaroid-develop].polaroid-developed {
+  filter: none;
+  opacity: 1;
+}
+
+/* Warm Desk-Lamp Glow Cone following cursor in Lamp Mode */
+.lamp-glow-cone {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0;
+  background: radial-gradient(
+    540px circle at var(--lamp-x, 50vw) var(--lamp-y, 26vh),
+    rgba(255, 210, 140, 0.12) 0%,
+    rgba(255, 186, 102, 0.05) 35%,
+    transparent 70%
+  );
+  transition: opacity 0.4s ease;
+}
+
+html[data-theme="lamp"] .lamp-glow-cone {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-polaroid-develop].polaroid-pending,
+  [data-polaroid-develop].polaroid-developed {
+    filter: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}

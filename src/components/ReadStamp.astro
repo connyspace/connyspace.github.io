@@ -1,0 +1,316 @@
+---
+interface Props {
+  stampId: string;
+  compact?: boolean;
+}
+
+const { stampId, compact = false } = Astro.props;
+---
+
+<div class:list={['read-stamp-holder', { 'is-compact': compact }]}>
+  <button
+    type="button"
+    class:list={['read-stamp-btn', { 'is-compact': compact }]}
+    data-read-stamp={stampId}
+    aria-pressed="false"
+    aria-label="Timbra come letto e apprezzato"
+  >
+    <span class="stamp-idle">
+      <svg class="stamp-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M9 5.5C9 4.1 10.2 3 12 3C13.8 3 15 4.1 15 5.5C15 7.2 13.4 8.2 13.4 10.5V12.5H17.5C18.3 12.5 19 13.2 19 14V16.5H5V14C5 13.2 5.7 12.5 6.5 12.5H10.6V10.5C10.6 8.2 9 7.2 9 5.5Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+        <path d="M4.5 19.5H19.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+      <span>{compact ? 'Timbra ✦' : "Timbra «L'ho letto» ✦"}</span>
+    </span>
+
+    <span class="stamp-inked">
+      <span class="stamp-inked-inner">
+        {compact ? 'LETTO ✦' : 'LETTO & AMATO ✦'}
+      </span>
+    </span>
+
+    <span class="stamp-spark s1" aria-hidden="true">✦</span>
+    <span class="stamp-spark s2" aria-hidden="true">✦</span>
+    <span class="stamp-spark s3" aria-hidden="true">✿</span>
+  </button>
+</div>
+
+<script is:inline>
+  (() => {
+    const STORAGE_KEY = 'conny_read_stamps';
+
+    function loadStamps() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveStamps(map) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+      } catch {
+        // Ignore storage errors
+      }
+    }
+
+    function applyStampState(btn, stamped) {
+      btn.classList.toggle('is-stamped', stamped);
+      btn.setAttribute('aria-pressed', stamped ? 'true' : 'false');
+      btn.setAttribute(
+        'aria-label',
+        stamped ? 'Timbro apposto: letto e amato (clicca per togliere)' : 'Timbra come letto e apprezzato'
+      );
+    }
+
+    function hydrateAndBindReadStamps() {
+      const saved = loadStamps();
+      document.querySelectorAll('[data-read-stamp]').forEach((btn) => {
+        const id = btn.getAttribute('data-read-stamp') || '';
+        applyStampState(btn, Boolean(id && saved[id]));
+
+        if (btn.getAttribute('data-stamp-bound') === '1') return;
+        btn.setAttribute('data-stamp-bound', '1');
+
+        let animTimer;
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+
+          const currentMap = loadStamps();
+          const nextStamped = !(id && currentMap[id]);
+          if (id) {
+            if (nextStamped) {
+              currentMap[id] = true;
+            } else {
+              delete currentMap[id];
+            }
+            saveStamps(currentMap);
+          }
+
+          btn.classList.remove('is-thumping', 'is-bursting');
+          applyStampState(btn, nextStamped);
+
+          if (nextStamped) {
+            void btn.offsetWidth;
+            btn.classList.add('is-thumping', 'is-bursting');
+            if (animTimer) clearTimeout(animTimer);
+            animTimer = setTimeout(() => {
+              btn.classList.remove('is-thumping', 'is-bursting');
+            }, 820);
+          }
+        });
+      });
+    }
+
+    if (!window.__readStampInit) {
+      window.__readStampInit = true;
+      document.addEventListener('astro:page-load', hydrateAndBindReadStamps);
+    }
+    hydrateAndBindReadStamps();
+  })();
+</script>
+
+<style>
+  .read-stamp-holder {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+  }
+
+  .read-stamp-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    color: var(--ink-muted);
+    user-select: none;
+  }
+
+  .stamp-idle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px dashed var(--hairline);
+    background: var(--surface-soft);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .read-stamp-btn.is-compact .stamp-idle {
+    padding: 0.3rem 0.62rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.11em;
+  }
+
+  .read-stamp-btn:hover .stamp-idle {
+    border-color: var(--berry);
+    color: var(--ink);
+    transform: translateY(-1px);
+  }
+
+  .stamp-icon {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    color: var(--berry);
+  }
+
+  .read-stamp-btn.is-compact .stamp-icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .stamp-inked {
+    display: inline-block;
+    padding: 3px;
+    border: 2px solid var(--berry);
+    border-radius: 3px;
+    color: var(--berry);
+    background: rgba(170, 88, 115, 0.06);
+    transform: rotate(-5deg);
+    box-shadow: 0 2px 8px rgba(170, 88, 115, 0.14);
+    transform-origin: center center;
+  }
+
+  :global(html[data-theme="lamp"]) .stamp-inked {
+    background: rgba(227, 149, 173, 0.08);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  .stamp-inked-inner {
+    display: block;
+    padding: 0.28rem 0.72rem;
+    border: 1px solid var(--berry);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+
+  .read-stamp-btn.is-compact .stamp-inked {
+    padding: 2px;
+    transform: rotate(-4deg);
+  }
+
+  .read-stamp-btn.is-compact .stamp-inked-inner {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.14em;
+  }
+
+  .read-stamp-btn.is-stamped .stamp-idle {
+    display: none;
+  }
+
+  .read-stamp-btn:not(.is-stamped) .stamp-inked {
+    display: none;
+  }
+
+  .read-stamp-btn.is-thumping .stamp-inked {
+    animation: stampThump 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes stampThump {
+    0% {
+      opacity: 0.2;
+      transform: scale(1.42) translateY(-10px) rotate(-13deg);
+    }
+    55% {
+      opacity: 1;
+      transform: scale(0.93) translateY(1px) rotate(-4deg);
+    }
+    78% {
+      transform: scale(1.04) translateY(0) rotate(-5.5deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0) rotate(-5deg);
+    }
+  }
+
+  .stamp-spark {
+    position: absolute;
+    font-size: 0.72rem;
+    line-height: 1;
+    color: var(--berry);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .stamp-spark.s1 {
+    left: -6px;
+    top: -6px;
+  }
+
+  .stamp-spark.s2 {
+    right: -8px;
+    top: -7px;
+  }
+
+  .stamp-spark.s3 {
+    left: 50%;
+    top: -10px;
+    font-size: 0.68rem;
+  }
+
+  .read-stamp-btn.is-bursting .stamp-spark.s1 {
+    animation: stampBurstLeft 0.72s ease-out forwards;
+  }
+
+  .read-stamp-btn.is-bursting .stamp-spark.s2 {
+    animation: stampBurstRight 0.75s ease-out forwards;
+  }
+
+  .read-stamp-btn.is-bursting .stamp-spark.s3 {
+    animation: stampBurstUp 0.78s ease-out forwards;
+  }
+
+  @keyframes stampBurstLeft {
+    0% { opacity: 0; transform: translate(8px, 6px) scale(0.5); }
+    25% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-14px, -14px) scale(1.1) rotate(-25deg); }
+  }
+
+  @keyframes stampBurstRight {
+    0% { opacity: 0; transform: translate(-8px, 6px) scale(0.5); }
+    25% { opacity: 1; }
+    100% { opacity: 0; transform: translate(16px, -13px) scale(1.15) rotate(22deg); }
+  }
+
+  @keyframes stampBurstUp {
+    0% { opacity: 0; transform: translate(-50%, 6px) scale(0.5); }
+    25% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -22px) scale(1.1) rotate(18deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .read-stamp-btn.is-thumping .stamp-inked,
+    .read-stamp-btn.is-bursting .stamp-spark {
+      animation: none !important;
+      opacity: 1;
+    }
+    .read-stamp-btn.is-bursting .stamp-spark {
+      opacity: 0;
+    }
+  }
+</style>

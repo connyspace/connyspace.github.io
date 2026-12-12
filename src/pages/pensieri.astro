@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import FanzineLayout from '../layouts/FanzineLayout.astro';
 import PageCharms from '../components/PageCharms.astro';
+import ReadStamp from '../components/ReadStamp.astro';
 
 const pensieri = (await getCollection('pensieri')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
@@ -70,6 +71,10 @@ const formatDate = (d: Date) =>
 
             <div class="editorial-prose note-body">
               <Content />
+            </div>
+
+            <div class="note-foot">
+              <ReadStamp stampId={`pensiero-${entry.id}`} compact />
             </div>
           </article>
         ))
@@ -234,6 +239,12 @@ const formatDate = (d: Date) =>
   .note-body :global(p:last-child),
   .note-body :global(ul:last-child) {
     margin-bottom: 0;
+  }
+
+  .note-foot {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: flex-end;
   }
 
   :global(html[data-theme="lamp"]) .note-quadretti {
