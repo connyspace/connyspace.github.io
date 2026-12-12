@@ -1,5 +1,5 @@
 ---
-title: Recensione Whalefall - Nella Balena.
+title: Whalefall - Nella Balena.
 date: 2026-12-07
 category: Film
 rating: 5
