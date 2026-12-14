@@ -241,3 +241,32 @@ content:
         options:
           values: ["crema", "giallo", "azzurro", "rosa", "salvia"]
       - { name: order, label: Ordine, type: number, default: 10 }
+
+  - name: posti
+    label: "Posti del cuore (Mappa & Diario)"
+    type: collection
+    path: src/content/posti
+    view:
+      fields: [title, neighborhood, category, order]
+    fields:
+      - { name: title, label: Nome del posto, type: string, required: true }
+      - { name: neighborhood, label: "Quartiere o zona (es. Centro Storico)", type: string, required: true }
+      - { name: city, label: Città, type: string, default: Napoli }
+      - name: category
+        label: Categoria
+        type: select
+        default: Vicoli & Passeggiate
+        options:
+          values:
+            - "Senza Glutine"
+            - "Belle Arti & Carta"
+            - "Caffè & Dolci"
+            - "Vicoli & Passeggiate"
+            - "Mostre & Librerie"
+            - "Altro"
+      - { name: photo, label: "Foto del posto (facoltativa)", type: image }
+      - { name: note, label: "Perché è un posto del cuore (due righe)", type: text, required: true }
+      - { name: tip, label: "Consiglio segreto (facoltativo)", type: string }
+      - { name: mapsUrl, label: "Link Google Maps (facoltativo)", type: string }
+      - { name: coordinates, label: "Coordinate da Google Maps (facoltative, es. 40.8526, 14.2516)", type: string }
+      - { name: order, label: Ordine, type: number, default: 10 }

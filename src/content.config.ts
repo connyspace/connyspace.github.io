@@ -128,6 +128,31 @@ const gatti = defineCollection({
   }),
 });
 
+const posti = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/posti' }),
+  schema: z.object({
+    title: z.string(),
+    neighborhood: z.string(),
+    city: z.string().default('Napoli'),
+    category: z
+      .enum([
+        'Senza Glutine',
+        'Belle Arti & Carta',
+        'Caffè & Dolci',
+        'Vicoli & Passeggiate',
+        'Mostre & Librerie',
+        'Altro',
+      ])
+      .default('Vicoli & Passeggiate'),
+    photo: z.string().optional(),
+    note: z.string(),
+    tip: z.string().optional(),
+    mapsUrl: z.string().optional(),
+    coordinates: z.string().optional(),
+    order: z.number().default(10),
+  }),
+});
+
 export const collections = {
   recensioni,
   arte,
@@ -138,4 +163,5 @@ export const collections = {
   moodboard,
   cartoline,
   gatti,
+  posti,
 };

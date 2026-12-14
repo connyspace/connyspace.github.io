@@ -19,6 +19,8 @@ const cartoline = (await getCollection('cartoline')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
 
+const postiCount = (await getCollection('posti')).length;
+
 const contactThumbs = [
   { num: '01', label: 'Dipinto Capra', img: '/uploads/paintings/dipinto-01-capra.jpg', href: '/arte' },
   { num: '02', label: 'Rosso & Verde', img: '/uploads/paintings/dipinto-02-rosso-verde.jpeg', href: '/arte' },
@@ -104,6 +106,7 @@ const formatDate = (d: Date) =>
                 <li><a href="/ricette">RICETTE SENZA GLUTINE</a></li>
                 <li><a href="/progetti">PROGETTI ACCADEMICI</a></li>
                 <li><a href="/pensieri">PENSIERI &amp; ZIBALDONE</a></li>
+                <li><a href="/posti">POSTI DEL CUORE</a></li>
                 <li><a href="/chi-sono#gatti">ZELDA, MIPHA &amp; PHI</a></li>
                 <li><a href="#cartoline">CARTOLINE DAI VISITATORI</a></li>
                 <li><a href="/chi-sono">INFO &amp; COMMISSIONI</a></li>
@@ -155,6 +158,36 @@ const formatDate = (d: Date) =>
         ))
       }
     </div>
+  </section>
+
+  <!-- Posti del Cuore Interactive Atlas Invitation -->
+  <section class="container home-posti-wrap">
+    <a href="/posti" class="home-posti-card">
+      <div class="home-posti-pin" aria-hidden="true">
+        <svg viewBox="0 0 28 32" width="28" height="32" fill="none">
+          <path
+            d="M14 2C7.9 2 3 6.9 3 13C3 20.6 14 30 14 30C14 30 25 20.6 25 13C25 6.9 20.1 2 14 2Z"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          />
+          <circle cx="14" cy="13" r="4" stroke="currentColor" stroke-width="1.8" />
+        </svg>
+      </div>
+
+      <div class="home-posti-copy">
+        <span class="micro-label">ATLANTE PERSONALE • NAPOLI &amp; DINTORNI</span>
+        <h2 class="font-serif home-posti-title">Posti del cuore</h2>
+        <p class="home-posti-desc">
+          Vicoli, negozi di belle arti, caffè e angoli senza glutine sulla mia mappa interattiva
+        </p>
+      </div>
+
+      <div class="home-posti-cta">
+        <span class="paper-badge">{postiCount} posti sulla mappa</span>
+        <span class="btn-editorial home-posti-btn">APRI LA MAPPA →</span>
+      </div>
+    </a>
   </section>
 
   <!-- Visitor Postcard Guestbook -->
@@ -539,8 +572,84 @@ const formatDate = (d: Date) =>
     color: var(--berry);
   }
 
+  .home-posti-wrap {
+    margin-top: 3.2rem;
+  }
+
+  .home-posti-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.2rem 1.75rem;
+    background: var(--card-blue);
+    padding: 1.5rem 1.85rem;
+    box-shadow: var(--shadow-paper);
+    outline: 1px solid var(--hairline);
+    outline-offset: -8px;
+    text-decoration: none;
+    color: var(--ink);
+    min-width: 0;
+    max-width: 100%;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .home-posti-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .home-posti-pin {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--sheet-cream);
+    color: var(--berry);
+    display: grid;
+    place-items: center;
+    box-shadow: var(--shadow-paper);
+    flex-shrink: 0;
+  }
+
+  .home-posti-copy {
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .home-posti-title {
+    margin: 0.28rem 0 0.3rem;
+    font-size: clamp(1.7rem, 3.2vw, 2.2rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.05;
+  }
+
+  .home-posti-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+
+  .home-posti-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 639px) {
+    .home-posti-card {
+      padding: 1.25rem 1.15rem;
+    }
+    .home-posti-copy {
+      min-width: 0;
+      width: 100%;
+    }
+  }
+
   .home-guestbook {
-    margin-top: 3.8rem;
+    margin-top: 3.2rem;
     padding-top: 2.8rem;
     padding-bottom: 1.5rem;
     border-top: 1px dashed var(--hairline);

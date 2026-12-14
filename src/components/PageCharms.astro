@@ -1,6 +1,6 @@
 ---
 interface Props {
-  theme: 'arte' | 'recensioni' | 'acquario' | 'progetti' | 'pensieri' | 'chi-sono' | 'ricette';
+  theme: 'arte' | 'recensioni' | 'acquario' | 'progetti' | 'pensieri' | 'chi-sono' | 'ricette' | 'posti';
 }
 
 const { theme } = Astro.props;
@@ -39,6 +39,11 @@ const charmMap = {
     { src: '/graphics/charm-teacup.svg', cls: 'pc-top-right pc-w-lg', tilt: '8deg', label: 'Tazzina illustrata trascinabile' },
     { src: '/graphics/sticker-flower.svg', cls: 'pc-top-left pc-w-md', tilt: '-10deg', label: 'Fiore pressato trascinabile' },
     { src: '/graphics/sticker-star.svg', cls: 'pc-bottom-right pc-w-sm', tilt: '16deg', label: 'Stella d\'argento trascinabile' },
+  ],
+  posti: [
+    { src: '/graphics/charm-envelope.svg', cls: 'pc-top-right pc-w-lg', tilt: '7deg', label: 'Cartolina di viaggio trascinabile' },
+    { src: '/graphics/sticker-flower.svg', cls: 'pc-top-left pc-w-md', tilt: '-11deg', label: 'Fiore pressato trascinabile' },
+    { src: '/graphics/sticker-star.svg', cls: 'pc-bottom-right pc-w-sm', tilt: '15deg', label: 'Stella d\'argento trascinabile' },
   ],
 } as const;
 

@@ -1,0 +1,875 @@
+---
+import { getCollection } from 'astro:content';
+import 'leaflet/dist/leaflet.css';
+import FanzineLayout from '../layouts/FanzineLayout.astro';
+import PageCharms from '../components/PageCharms.astro';
+
+const rawPlaces = (await getCollection('posti')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const categoryColors: Record<string, string> = {
+  'Senza Glutine': '#6D7A32',
+  'Belle Arti & Carta': '#AA5873',
+  'Caffè & Dolci': '#B97848',
+  'Vicoli & Passeggiate': '#2F55A4',
+  'Mostre & Librerie': '#74568A',
+  Altro: '#5A534D',
+};
+
+function parseCoords(raw?: string): { lat: number; lng: number } | null {
+  if (!raw) return null;
+  const parts = raw
+    .split(',')
+    .map((p) => Number.parseFloat(p.trim()))
+    .filter((n) => Number.isFinite(n));
+  if (parts.length !== 2) return null;
+  const [lat, lng] = parts;
+  if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+  return { lat, lng };
+}
+
+const places = rawPlaces.map((entry, idx) => {
+  const coords = parseCoords(entry.data.coordinates);
+  return {
+    id: entry.id,
+    title: entry.data.title,
+    neighborhood: entry.data.neighborhood,
+    city: entry.data.city || 'Napoli',
+    category: entry.data.category,
+    photo: entry.data.photo || '',
+    note: entry.data.note,
+    tip: entry.data.tip || '',
+    mapsUrl: entry.data.mapsUrl || '',
+    lat: coords ? coords.lat : null,
+    lng: coords ? coords.lng : null,
+    hasCoords: Boolean(coords),
+    colorHex: categoryColors[entry.data.category] || '#AA5873',
+    tiltIdx: idx % 4,
+  };
+});
+
+const pinnedPlaces = places.filter((p) => p.hasCoords);
+const categories = ['Tutti', ...Array.from(new Set(places.map((p) => p.category)))];
+const pinCountLabel =
+  pinnedPlaces.length === 1
+    ? '1 spillo sulla mappa'
+    : `${pinnedPlaces.length} spilli sulla mappa`;
+---
+
+<FanzineLayout
+  activeNav="posti"
+  title="Posti del cuore — Mappa & Cartoline | Conny Space"
+  description="La mappa personale di Conny tra vicoli, negozi di belle arti, caffè letterari e angoli senza glutine tra Napoli e dintorni."
+>
+  <section class="container posti-header" style="position: relative;">
+    <PageCharms theme="posti" />
+    <div class="posti-hero-folder">
+      <div class="posti-hero-sheet binder-holes">
+        <span class="micro-label">ATLANTE PERSONALE • NAPOLI &amp; DINTORNI</span>
+        <h1 class="font-serif posti-title">Posti del cuore</h1>
+        <p class="posti-lead">
+          Piccole cartoline e coordinate dei posti che mi ispirano davvero: vicoli dove camminare senza meta, negozi di belle arti, caffè per disegnare e angoli buoni senza glutine.
+        </p>
+
+        <div class="filter-tabs" role="group" aria-label="Filtra posti per categoria">
+          {categories.map((cat, idx) => {
+            const count =
+              cat === 'Tutti'
+                ? places.length
+                : places.filter((p) => p.category === cat).length;
+            return (
+              <button
+                type="button"
+                class:list={['filter-tab', { 'is-active': idx === 0 }]}
+                data-posto-filter={cat}
+              >
+                {cat} ({count})
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Scrapbook Atlas Map -->
+  <section class="container posti-map-section">
+    <div class="posti-map-frame" id="posti-map-wrap">
+      <div class="posti-map-bar">
+        <div class="posti-map-meta">
+          <span class="micro-label">NAPOLI • MAPPA INTERATTIVA</span>
+          <span class="paper-badge" id="posti-map-count">{pinCountLabel}</span>
+        </div>
+        <button type="button" class="btn-editorial posti-recenter-btn" id="posti-recenter">
+          RICENTRA MAPPA ⌖
+        </button>
+      </div>
+
+      <div
+        id="posti-map"
+        class="posti-map"
+        data-places={JSON.stringify(pinnedPlaces)}
+        role="region"
+        aria-label="Mappa interattiva dei posti del cuore"
+      ></div>
+    </div>
+  </section>
+
+  <!-- Postcards Grid -->
+  <section class="container posti-wall">
+    <div class="posti-grid" id="posti-grid">
+      {places.map((posto) => (
+        <article
+          class:list={['posto-card', `posto-tilt-${posto.tiltIdx}`]}
+          data-posto-card
+          data-posto-id={posto.id}
+          data-category={posto.category}
+        >
+          <div class="posto-media">
+            {posto.photo ? (
+              <img
+                src={posto.photo}
+                alt={`${posto.title} — ${posto.neighborhood}`}
+                loading="lazy"
+                data-polaroid-develop
+              />
+            ) : (
+              <div
+                class="posto-vignette"
+                style={`--cat-color: ${posto.colorHex};`}
+                aria-hidden="true"
+                data-polaroid-develop
+              >
+                <svg class="vignette-svg" viewBox="0 0 120 80" fill="none">
+                  <path
+                    d="M60 14C49 14 40 23 40 34C40 48 60 66 60 66C60 66 80 48 80 34C80 23 71 14 60 14Z"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="60" cy="34" r="6.5" stroke="currentColor" stroke-width="1.8" />
+                  <path
+                    d="M22 66Q41 59 60 66T98 66"
+                    stroke="currentColor"
+                    stroke-width="1.3"
+                    stroke-dasharray="3 3"
+                    opacity="0.55"
+                  />
+                </svg>
+                <span class="vignette-hint">Foto in arrivo ✦</span>
+              </div>
+            )}
+            <span class="posto-cat-tag" style={`--cat-color: ${posto.colorHex};`}>
+              {posto.category}
+            </span>
+          </div>
+
+          <div class="posto-body">
+            <p class="micro-label posto-location">
+              {posto.neighborhood} · {posto.city}
+            </p>
+            <h2 class="font-serif posto-card-title">{posto.title}</h2>
+            <p class="posto-note">{posto.note}</p>
+
+            {posto.tip && (
+              <p class="font-pencil posto-tip">✦ {posto.tip}</p>
+            )}
+
+            <div class="posto-actions">
+              {posto.hasCoords && (
+                <button
+                  type="button"
+                  class="posto-action-btn"
+                  data-focus-pin={posto.id}
+                >
+                  Mostra sulla mappa ⌖
+                </button>
+              )}
+              {posto.mapsUrl && (
+                <a
+                  href={posto.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="posto-action-btn posto-maps-link"
+                >
+                  Apri su Maps ↗
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</FanzineLayout>
+
+<script>
+  import L from 'leaflet';
+
+  interface PinPlace {
+    id: string;
+    title: string;
+    neighborhood: string;
+    city: string;
+    category: string;
+    photo: string;
+    note: string;
+    tip: string;
+    mapsUrl: string;
+    lat: number;
+    lng: number;
+    colorHex: string;
+  }
+
+  function escHtml(input: string): string {
+    return String(input || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function createPinIcon(colorHex: string): L.DivIcon {
+    return L.divIcon({
+      className: 'posto-pin-wrapper',
+      iconSize: [30, 38],
+      iconAnchor: [15, 36],
+      popupAnchor: [0, -34],
+      html: `
+        <span class="posto-pin-marker" style="--pin-bg: ${escHtml(colorHex)};">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true">
+            <path d="M12 3l2.2 5.4 5.8.4-4.4 3.8 1.4 5.7L12 15.2l-5 3.1 1.4-5.7L4 8.8l5.8-.4L12 3Z" fill="#FAF7F0"/>
+          </svg>
+        </span>
+      `,
+    });
+  }
+
+  function destroyExistingMap() {
+    const prev = (window as any).__postiMapInstance as L.Map | undefined;
+    if (prev) {
+      prev.remove();
+      (window as any).__postiMapInstance = undefined;
+    }
+  }
+
+  function initPostiPage() {
+    const mapEl = document.getElementById('posti-map');
+    if (!mapEl) {
+      destroyExistingMap();
+      return;
+    }
+
+    if (mapEl.dataset.mapBound === '1') return;
+    mapEl.dataset.mapBound = '1';
+
+    destroyExistingMap();
+
+    let places: PinPlace[] = [];
+    try {
+      places = JSON.parse(mapEl.getAttribute('data-places') || '[]');
+    } catch {
+      places = [];
+    }
+
+    const defaultCenter: [number, number] = [40.8518, 14.2518];
+    const map = L.map(mapEl, {
+      center: defaultCenter,
+      zoom: 14,
+      zoomControl: false,
+      scrollWheelZoom: false,
+    });
+    L.control.zoom({ position: 'bottomleft' }).addTo(map);
+    (window as any).__postiMapInstance = map;
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19,
+    }).addTo(map);
+
+    const markersGroup = L.layerGroup().addTo(map);
+    const markerById = new Map<string, L.Marker>();
+
+    const buildPopupHtml = (p: PinPlace) => {
+      const thumb = p.photo
+        ? `<img src="${escHtml(p.photo)}" alt="${escHtml(p.title)}" class="map-popup-img" />`
+        : '';
+      const mapsBtn = p.mapsUrl
+        ? `<a href="${escHtml(p.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="map-popup-link">Google Maps ↗</a>`
+        : '';
+      return `
+        <div class="map-popup-card">
+          ${thumb}
+          <span class="map-popup-cat" style="--cat-color: ${escHtml(p.colorHex)};">${escHtml(p.category)}</span>
+          <h3 class="map-popup-title font-serif">${escHtml(p.title)}</h3>
+          <p class="map-popup-loc">${escHtml(p.neighborhood)} · ${escHtml(p.city)}</p>
+          <p class="map-popup-note">${escHtml(p.note)}</p>
+          <div class="map-popup-actions">
+            <button type="button" class="map-popup-link" data-jump-card="${escHtml(p.id)}">Vai alla cartolina ↓</button>
+            ${mapsBtn}
+          </div>
+        </div>
+      `;
+    };
+
+    places.forEach((p) => {
+      const marker = L.marker([p.lat, p.lng], {
+        icon: createPinIcon(p.colorHex),
+        title: p.title,
+      });
+      const getPopupOptions = (): L.PopupOptions => {
+        const w = mapEl.clientWidth || 320;
+        const maxW = Math.min(265, Math.max(185, w - 56));
+        return {
+          maxWidth: maxW,
+          minWidth: Math.min(185, maxW),
+          autoPanPaddingTopLeft: L.point(16, 42),
+          autoPanPaddingBottomRight: L.point(16, 16),
+        };
+      };
+      marker.bindPopup(buildPopupHtml(p), getPopupOptions());
+      markerById.set(p.id, marker);
+    });
+
+    const countEl = document.getElementById('posti-map-count');
+    let activeCategory = 'Tutti';
+
+    const fitActiveBounds = (activePlaces: PinPlace[]) => {
+      if (activePlaces.length === 0) {
+        map.setView(defaultCenter, 13, { animate: true });
+        return;
+      }
+      if (activePlaces.length === 1) {
+        map.setView([activePlaces[0].lat, activePlaces[0].lng], 15, { animate: true });
+        return;
+      }
+      const bounds = L.latLngBounds(activePlaces.map((p) => [p.lat, p.lng] as [number, number]));
+      map.fitBounds(bounds, { padding: [46, 46], maxZoom: 16 });
+    };
+
+    const renderMarkersForCategory = (cat: string) => {
+      activeCategory = cat;
+      markersGroup.clearLayers();
+      const matching = cat === 'Tutti' ? places : places.filter((p) => p.category === cat);
+      matching.forEach((p) => {
+        const m = markerById.get(p.id);
+        if (m) m.addTo(markersGroup);
+      });
+      if (countEl) {
+        countEl.textContent =
+          matching.length === 1 ? '1 spillo sulla mappa' : `${matching.length} spilli sulla mappa`;
+      }
+      fitActiveBounds(matching);
+    };
+
+    renderMarkersForCategory('Tutti');
+
+    const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-posto-filter]');
+    const cards = document.querySelectorAll<HTMLElement>('[data-posto-card]');
+
+    const applyFilter = (cat: string) => {
+      filterBtns.forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.postoFilter === cat);
+      });
+      cards.forEach((card) => {
+        const match = cat === 'Tutti' || card.dataset.category === cat;
+        card.style.display = match ? '' : 'none';
+      });
+      renderMarkersForCategory(cat);
+    };
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.dataset.postoFilter || 'Tutti');
+      });
+    });
+
+    document.getElementById('posti-recenter')?.addEventListener('click', () => {
+      const matching =
+        activeCategory === 'Tutti'
+          ? places
+          : places.filter((p) => p.category === activeCategory);
+      fitActiveBounds(matching);
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-focus-pin]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.focusPin || '';
+        const marker = markerById.get(id);
+        const place = places.find((p) => p.id === id);
+        if (!marker || !place) return;
+        if (!markersGroup.hasLayer(marker)) {
+          applyFilter('Tutti');
+        }
+        document.getElementById('posti-map-wrap')?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+        });
+        map.setView([place.lat, place.lng], Math.max(map.getZoom(), 16), { animate: false });
+        marker.openPopup();
+      });
+    });
+
+    map.on('popupopen', (evt) => {
+      const popupEl = evt.popup.getElement();
+      if (!popupEl) return;
+      const jumpBtn = popupEl.querySelector<HTMLButtonElement>('[data-jump-card]');
+      if (!jumpBtn) return;
+      jumpBtn.addEventListener('click', () => {
+        const id = jumpBtn.dataset.jumpCard || '';
+        const card = document.querySelector<HTMLElement>(`[data-posto-id="${CSS.escape(id)}"]`);
+        if (!card) return;
+        if (card.style.display === 'none') {
+          applyFilter('Tutti');
+        }
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.remove('is-highlighted');
+        void card.offsetWidth;
+        card.classList.add('is-highlighted');
+        setTimeout(() => card.classList.remove('is-highlighted'), 1800);
+      });
+    });
+  }
+
+  document.addEventListener('astro:before-swap', destroyExistingMap);
+  document.addEventListener('astro:page-load', initPostiPage);
+</script>
+
+<style>
+  .posti-header {
+    padding-top: 2.2rem;
+  }
+
+  .posti-hero-folder {
+    background: var(--sage-card);
+    padding: 1.25rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-paper);
+  }
+
+  .posti-hero-sheet {
+    background: var(--sheet-cream);
+    padding: 2rem 2.2rem 1.8rem 3.2rem;
+    box-shadow: var(--shadow-paper);
+    --hole-bg: var(--sage-card);
+  }
+
+  .posti-title {
+    margin: 0.35rem 0 0.55rem;
+    font-size: clamp(2.3rem, 5vw, 3.45rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1;
+  }
+
+  .posti-lead {
+    margin: 0 0 1.45rem;
+    max-width: 660px;
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+    line-height: 1.62;
+  }
+
+  .posti-map-section {
+    padding-top: 2.2rem;
+  }
+
+  .posti-map-frame {
+    background: var(--polaroid-bg);
+    padding: 0.75rem 0.75rem 0.85rem;
+    box-shadow: var(--shadow-lift);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .posti-map-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    padding: 0 0.25rem;
+  }
+
+  .posti-map-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .posti-recenter-btn {
+    padding: 0.45rem 0.95rem;
+    font-size: 0.6rem;
+  }
+
+  .posti-map {
+    width: 100%;
+    height: 410px;
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+    background: var(--paper-cream);
+    border: 1px solid var(--hairline);
+  }
+
+  @media (max-width: 639px) {
+    .posti-hero-sheet {
+      padding: 1.4rem 1.2rem 1.35rem 2.3rem;
+    }
+    .posti-map {
+      height: 360px;
+    }
+    .posti-map :global(.leaflet-popup-content) {
+      margin: 0.6rem 0.7rem;
+    }
+    .posti-map :global(.map-popup-title) {
+      font-size: 1.08rem;
+    }
+  }
+
+  /* Vintage Parchment Tile Styling */
+  .posti-map :global(.leaflet-tile-pane) {
+    filter: sepia(0.32) saturate(0.75) brightness(1.02) contrast(0.94);
+    transition: filter 0.3s ease;
+  }
+
+  :global(html[data-theme="lamp"]) .posti-map :global(.leaflet-tile-pane) {
+    filter: invert(0.92) hue-rotate(192deg) sepia(0.38) brightness(0.84) contrast(0.92);
+  }
+
+  /* Custom Category Pins */
+  .posti-map :global(.posto-pin-wrapper) {
+    background: none;
+    border: none;
+  }
+
+  .posti-map :global(.posto-pin-marker) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50% 50% 50% 0;
+    background: var(--pin-bg, #AA5873);
+    border: 2px solid #FAF7F0;
+    box-shadow: 0 4px 10px rgba(35, 31, 29, 0.32);
+    transform: rotate(-45deg);
+    transition: transform 0.18s ease;
+  }
+
+  .posti-map :global(.posto-pin-marker svg) {
+    transform: rotate(45deg);
+  }
+
+  .posti-map :global(.posto-pin-wrapper:hover .posto-pin-marker) {
+    transform: rotate(-45deg) scale(1.12);
+  }
+
+  /* Custom Leaflet Popups & Controls */
+  .posti-map :global(.leaflet-popup-content-wrapper),
+  .posti-map :global(.leaflet-popup-tip) {
+    background: var(--sheet-cream);
+    color: var(--ink);
+    border-radius: 2px;
+    box-shadow: var(--shadow-lift);
+  }
+
+  .posti-map :global(.leaflet-popup-content) {
+    margin: 0.75rem 0.85rem;
+    font-family: var(--font-sans);
+  }
+
+  .posti-map :global(.leaflet-popup-close-button) {
+    color: var(--ink-muted);
+  }
+
+  .posti-map :global(.map-popup-card) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+  }
+
+  .posti-map :global(.map-popup-img) {
+    width: 100%;
+    height: 105px;
+    object-fit: cover;
+    margin-bottom: 0.25rem;
+    border: 1px solid var(--hairline);
+  }
+
+  .posti-map :global(.map-popup-cat) {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.14rem 0.45rem;
+    background: var(--cat-color, var(--berry));
+    color: #FAF7F0;
+  }
+
+  .posti-map :global(.map-popup-title) {
+    margin: 0.1rem 0 0;
+    font-size: 1.22rem;
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.12;
+    color: var(--ink);
+  }
+
+  .posti-map :global(.map-popup-loc) {
+    margin: 0;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+
+  .posti-map :global(.map-popup-note) {
+    margin: 0.15rem 0 0.25rem;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .posti-map :global(.map-popup-actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.85rem;
+    padding-top: 0.3rem;
+    border-top: 1px dashed var(--hairline);
+  }
+
+  .posti-map :global(.map-popup-link) {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: var(--font-sans);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--berry);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .posti-map :global(.map-popup-link:hover) {
+    text-decoration: underline;
+  }
+
+  .posti-map :global(.leaflet-bar a) {
+    background-color: var(--sheet-cream);
+    color: var(--ink);
+    border-bottom-color: var(--hairline);
+  }
+
+  .posti-map :global(.leaflet-bar a:hover) {
+    background-color: var(--paper-ivory);
+  }
+
+  .posti-map :global(.leaflet-control-attribution) {
+    background: var(--surface-soft);
+    color: var(--ink-muted);
+    font-size: 0.6rem;
+  }
+
+  .posti-map :global(.leaflet-control-attribution a) {
+    color: var(--ink-muted);
+  }
+
+  /* Postcard Wall */
+  .posti-wall {
+    padding-top: 2.6rem;
+  }
+
+  .posti-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1.9rem;
+    min-width: 0;
+    max-width: 100%;
+    align-items: start;
+  }
+
+  @media (max-width: 639px) {
+    .posti-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .posto-card {
+    background: var(--sheet-cream);
+    padding: 0.85rem 0.85rem 1.25rem;
+    box-shadow: var(--shadow-paper);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
+    transition: transform 0.24s ease, box-shadow 0.24s ease, outline-color 0.24s ease;
+  }
+
+  .posto-card:hover {
+    transform: rotate(0deg) translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .posto-card.is-highlighted {
+    outline: 2px solid var(--berry);
+    outline-offset: 3px;
+    transform: rotate(0deg) translateY(-4px);
+  }
+
+  .posto-tilt-0 { transform: rotate(-1.1deg); }
+  .posto-tilt-1 { transform: rotate(0.9deg); }
+  .posto-tilt-2 { transform: rotate(-0.6deg); }
+  .posto-tilt-3 { transform: rotate(1.1deg); }
+
+  .posto-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: var(--paper-cream);
+    overflow: hidden;
+    margin-bottom: 0.95rem;
+  }
+
+  .posto-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition:
+      transform 0.35s ease,
+      filter 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .posto-card:hover .posto-media img {
+    transform: scale(1.03);
+  }
+
+  .posto-vignette {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    background: color-mix(in srgb, var(--cat-color, #AA5873) 14%, var(--paper-ivory));
+    color: var(--cat-color, var(--berry));
+    background-image: radial-gradient(circle, rgba(35, 31, 29, 0.05) 1px, transparent 1px);
+    background-size: 16px 16px;
+    transition:
+      filter 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :global(html[data-theme="lamp"]) .posto-vignette {
+    background: color-mix(in srgb, var(--cat-color, #AA5873) 20%, #2B241E);
+    color: var(--ink);
+  }
+
+  .vignette-svg {
+    width: 84px;
+    height: 56px;
+  }
+
+  .vignette-hint {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    opacity: 0.78;
+  }
+
+  .posto-cat-tag {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    padding: 0.22rem 0.58rem;
+    background: var(--cat-color, var(--berry));
+    color: #FAF7F0;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    box-shadow: 0 3px 8px rgba(35, 31, 29, 0.2);
+  }
+
+  .posto-body {
+    padding: 0 0.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .posto-location {
+    margin: 0 0 0.3rem;
+    overflow-wrap: anywhere;
+  }
+
+  .posto-card-title {
+    margin: 0 0 0.55rem;
+    font-size: 1.55rem;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.12;
+  }
+
+  .posto-note {
+    margin: 0 0 0.75rem;
+    font-size: 0.86rem;
+    line-height: 1.56;
+    color: var(--ink-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .posto-tip {
+    margin: 0 0 0.9rem;
+    font-size: 1.3rem;
+    line-height: 1.15;
+    color: var(--pencil);
+  }
+
+  .posto-actions {
+    margin-top: auto;
+    padding-top: 0.65rem;
+    border-top: 1px dashed var(--hairline);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+
+  .posto-action-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: var(--font-sans);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--berry);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .posto-action-btn:hover {
+    text-decoration: underline;
+  }
+
+  .posto-maps-link {
+    color: var(--ink-muted);
+  }
+
+  .posto-maps-link:hover {
+    color: var(--ink);
+  }
+</style>
