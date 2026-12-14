@@ -252,18 +252,7 @@ content:
       - { name: title, label: Nome del posto, type: string, required: true }
       - { name: neighborhood, label: "Quartiere o zona (es. Centro Storico)", type: string, required: true }
       - { name: city, label: Città, type: string, default: Napoli }
-      - name: category
-        label: Categoria
-        type: select
-        default: Vicoli & Passeggiate
-        options:
-          values:
-            - "Senza Glutine"
-            - "Belle Arti & Carta"
-            - "Caffè & Dolci"
-            - "Vicoli & Passeggiate"
-            - "Mostre & Librerie"
-            - "Altro"
+      - { name: category, label: "Categoria (scrivi quella che vuoi, es. Senza Glutine, Belle Arti, Caffè)", type: string, default: "Vicoli & Passeggiate", required: true }
       - { name: photo, label: "Foto del posto (facoltativa)", type: image }
       - { name: note, label: "Perché è un posto del cuore (due righe)", type: text, required: true }
       - { name: tip, label: "Consiglio segreto (facoltativo)", type: string }

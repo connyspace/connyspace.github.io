@@ -8,14 +8,34 @@ const rawPlaces = (await getCollection('posti')).sort(
   (a, b) => a.data.order - b.data.order
 );
 
-const categoryColors: Record<string, string> = {
-  'Senza Glutine': '#6D7A32',
-  'Belle Arti & Carta': '#AA5873',
-  'Caffè & Dolci': '#B97848',
-  'Vicoli & Passeggiate': '#2F55A4',
-  'Mostre & Librerie': '#74568A',
-  Altro: '#5A534D',
+const presetCategoryColors: Record<string, string> = {
+  'senza glutine': '#6D7A32',
+  'belle arti & carta': '#AA5873',
+  'caffè & dolci': '#B97848',
+  'vicoli & passeggiate': '#2F55A4',
+  'mostre & librerie': '#74568A',
+  altro: '#5A534D',
 };
+
+const fallbackPalette = [
+  '#AA5873',
+  '#6D7A32',
+  '#B97848',
+  '#2F55A4',
+  '#74568A',
+  '#4B827B',
+  '#B56357',
+];
+
+function getCategoryColor(category: string): string {
+  const key = category.trim().toLowerCase();
+  if (presetCategoryColors[key]) return presetCategoryColors[key];
+  let hash = 0;
+  for (let i = 0; i < key.length; i += 1) {
+    hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+  }
+  return fallbackPalette[hash % fallbackPalette.length];
+}
 
 function parseCoords(raw?: string): { lat: number; lng: number } | null {
   if (!raw) return null;
@@ -31,12 +51,13 @@ function parseCoords(raw?: string): { lat: number; lng: number } | null {
 
 const places = rawPlaces.map((entry, idx) => {
   const coords = parseCoords(entry.data.coordinates);
+  const category = (entry.data.category || '').trim() || 'Altro';
   return {
     id: entry.id,
     title: entry.data.title,
     neighborhood: entry.data.neighborhood,
     city: entry.data.city || 'Napoli',
-    category: entry.data.category,
+    category,
     photo: entry.data.photo || '',
     note: entry.data.note,
     tip: entry.data.tip || '',
@@ -44,7 +65,7 @@ const places = rawPlaces.map((entry, idx) => {
     lat: coords ? coords.lat : null,
     lng: coords ? coords.lng : null,
     hasCoords: Boolean(coords),
-    colorHex: categoryColors[entry.data.category] || '#AA5873',
+    colorHex: getCategoryColor(category),
     tiltIdx: idx % 4,
   };
 });
