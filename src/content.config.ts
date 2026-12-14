@@ -135,6 +135,9 @@ const posti = defineCollection({
     neighborhood: z.string(),
     city: z.string().default('Napoli'),
     category: z.string().trim().min(1).default('Posti del cuore'),
+    icon: z
+      .enum(['auto', 'tazzina', 'dolce', 'cartolina', 'pennello', 'libro', 'cuore'])
+      .default('auto'),
     photo: z.string().optional(),
     note: z.string(),
     tip: z.string().optional(),

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 82" fill="none">
+  <defs>
+    <linearGradient id="postcardPaper" x1="8" y1="8" x2="110" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF7F0"/>
+      <stop offset="65%" stop-color="#F2EBDC"/>
+      <stop offset="100%" stop-color="#E5DAC5"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft postcard card body -->
+  <rect x="6" y="7" width="106" height="68" rx="3" fill="url(#postcardPaper)" stroke="#C8BCAA" stroke-width="1"/>
+  <rect x="10" y="11" width="98" height="60" rx="1.5" stroke="#D7CCB8" stroke-width="0.7" opacity="0.75"/>
+  <!-- Center divider -->
+  <line x1="59" y1="16" x2="59" y2="66" stroke="#C5BCAE" stroke-width="0.9" stroke-dasharray="2 2"/>
+  <!-- Left miniature watercolor scenic block -->
+  <rect x="16" y="18" width="36" height="28" rx="1.5" fill="#C4D9EC" opacity="0.72"/>
+  <path d="M16 40C24 33 32 34 40 38C45 40 48 37 52 36V46H16V40Z" fill="#78833D" opacity="0.52"/>
+  <circle cx="42" cy="25" r="4" fill="#F2D28B" opacity="0.85"/>
+  <!-- Address rule lines on right -->
+  <line x1="67" y1="45" x2="100" y2="45" stroke="#B9AF9F" stroke-width="1"/>
+  <line x1="67" y1="53" x2="96" y2="53" stroke="#B9AF9F" stroke-width="1"/>
+  <line x1="67" y1="61" x2="90" y2="61" stroke="#B9AF9F" stroke-width="1"/>
+  <!-- Perforated postage stamp in top-right -->
+  <rect x="81" y="15" width="20" height="22" rx="1.2" fill="#FAF7F0" stroke="#AA5873" stroke-width="1.1" stroke-dasharray="2 1.5"/>
+  <path d="M91 21C91 19 94 18.2 95 20.3C96 18.2 99 19 99 21C99 23.6 95 26.2 95 26.2C95 26.2 91 23.6 91 21Z" transform="translate(-4, 2)" fill="#AA5873" opacity="0.68"/>
+  <!-- Wavy cancellation postmark -->
+  <path d="M64 21Q71 18 78 21T88 21" stroke="#2F55A4" stroke-width="0.95" opacity="0.45"/>
+  <path d="M64 26Q71 23 78 26T88 26" stroke="#2F55A4" stroke-width="0.95" opacity="0.45"/>
+</svg>
