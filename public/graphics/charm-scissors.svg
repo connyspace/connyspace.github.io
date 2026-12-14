@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 90" fill="none">
+  <defs>
+    <linearGradient id="brassLoop" x1="12" y1="16" x2="54" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5BE67"/>
+      <stop offset="100%" stop-color="#B98A32"/>
+    </linearGradient>
+    <linearGradient id="steelBlade" x1="48" y1="30" x2="104" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEF0F4"/>
+      <stop offset="100%" stop-color="#ABB2BD"/>
+    </linearGradient>
+  </defs>
+  <!-- Crossed blades -->
+  <path d="M46 42L102 28C97 38 78 46 48 48Z" fill="url(#steelBlade)" stroke="#8F96A0" stroke-width="0.8"/>
+  <path d="M46 48L102 62C97 52 78 44 48 42Z" fill="url(#steelBlade)" stroke="#8F96A0" stroke-width="0.8"/>
+  <!-- Brass handles -->
+  <path d="M48 42L36 33" stroke="url(#brassLoop)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M48 48L36 57" stroke="url(#brassLoop)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="26" cy="28" r="11" stroke="url(#brassLoop)" stroke-width="4.5"/>
+  <circle cx="26" cy="62" r="11" stroke="url(#brassLoop)" stroke-width="4.5"/>
+  <!-- Center brass screw -->
+  <circle cx="52" cy="45" r="2.8" fill="#C9983B"/>
+</svg>

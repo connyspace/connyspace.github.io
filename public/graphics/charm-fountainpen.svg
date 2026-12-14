@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 42" fill="none">
+  <defs>
+    <linearGradient id="penBody" x1="14" y1="14" x2="108" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#AA5873"/>
+      <stop offset="70%" stop-color="#8F435C"/>
+      <stop offset="100%" stop-color="#6F3046"/>
+    </linearGradient>
+    <linearGradient id="goldNib" x1="108" y1="15" x2="136" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2D28B"/>
+      <stop offset="100%" stop-color="#C8933B"/>
+    </linearGradient>
+  </defs>
+  <!-- Cream cap band -->
+  <rect x="14" y="15" width="76" height="12" rx="6" fill="url(#penBody)"/>
+  <rect x="82" y="14.5" width="8" height="13" rx="1" fill="#F2D28B"/>
+  <!-- Grip section -->
+  <path d="M90 15.5H108V26.5H90V15.5Z" fill="#3E3934"/>
+  <!-- Golden fountain nib -->
+  <path d="M108 17C119 15 129 18 135 21C129 24 119 27 108 25V17Z" fill="url(#goldNib)"/>
+  <line x1="119" y1="21" x2="135" y2="21" stroke="#6E4E1B" stroke-width="0.9"/>
+  <circle cx="118.5" cy="21" r="1.4" fill="#6E4E1B"/>
+  <!-- Gold pocket clip -->
+  <path d="M24 15C24 11.5 52 11.5 56 14.5" stroke="#E2B963" stroke-width="2" stroke-linecap="round"/>
+</svg>

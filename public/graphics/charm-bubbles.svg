@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 96" fill="none">
+  <!-- Tiny aquatic leaf base -->
+  <path d="M36 86C38 72 44 62 54 55" stroke="#78833D" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M41 74C29 73 22 65 26 57C34 57 42 63 41 74Z" fill="#A1B19B" opacity="0.85"/>
+  <path d="M46 66C57 63 65 55 61 47C53 47 45 55 46 66Z" fill="#78833D" opacity="0.72"/>
+  <!-- Iridescent aquarium bubbles -->
+  <circle cx="29" cy="41" r="9.5" fill="#C4D9EC" fill-opacity="0.45" stroke="#5EC4C2" stroke-width="1.2"/>
+  <path d="M25 36C27 34 30 34 32 36" stroke="#FAF7F0" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="52" cy="28" r="12" fill="#C4D9EC" fill-opacity="0.4" stroke="#5EC4C2" stroke-width="1.2"/>
+  <path d="M47 22C50 20 53 20 56 22" stroke="#FAF7F0" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="38" cy="14" r="5.5" fill="#C4D9EC" fill-opacity="0.5" stroke="#5EC4C2" stroke-width="1.1"/>
+</svg>

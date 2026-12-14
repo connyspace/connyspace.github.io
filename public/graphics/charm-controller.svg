@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 88" fill="none">
+  <defs>
+    <linearGradient id="ctrlShell" x1="18" y1="16" x2="106" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF7F0"/>
+      <stop offset="65%" stop-color="#EAE2D0"/>
+      <stop offset="100%" stop-color="#D4C7B2"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft cord whisper at top -->
+  <path d="M62 20C62 11 58 6 54 3" stroke="#A69B8E" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+  <!-- PS-style ergonomic body -->
+  <path
+    d="M32 22H92C101 22 108 31 112 52C115 66 109 76 100 76C93 76 89 67 84 58H40C35 67 31 76 24 76C15 76 9 66 12 52C16 31 23 22 32 22Z"
+    fill="url(#ctrlShell)"
+    stroke="#C5BCAE"
+    stroke-width="1"
+  />
+  <!-- D-pad left -->
+  <path d="M31 32H37V37H42V43H37V48H31V43H26V37H31V32Z" fill="#5A534D" opacity="0.82"/>
+  <!-- Center touch/select/start accents -->
+  <rect x="52" y="34" width="20" height="10" rx="2" fill="#DDD2BE"/>
+  <rect x="55" y="47" width="4" height="2" rx="1" fill="#8C7D6F"/>
+  <rect x="65" y="47" width="4" height="2" rx="1" fill="#8C7D6F"/>
+  <!-- PlayStation Face Buttons (pastel cohesive) -->
+  <circle cx="88" cy="31" r="3.8" fill="#FAF7F0" stroke="#78833D" stroke-width="1"/>
+  <path d="M88 28.8L90 32.3H86L88 28.8Z" stroke="#78833D" stroke-width="1" stroke-linejoin="round"/>
+  <circle cx="96.5" cy="39.5" r="3.8" fill="#FAF7F0" stroke="#AA5873" stroke-width="1"/>
+  <circle cx="96.5" cy="39.5" r="1.7" stroke="#AA5873" stroke-width="1"/>
+  <circle cx="88" cy="48" r="3.8" fill="#FAF7F0" stroke="#2F55A4" stroke-width="1"/>
+  <path d="M86.5 46.5L89.5 49.5M89.5 46.5L86.5 49.5" stroke="#2F55A4" stroke-width="1" stroke-linecap="round"/>
+  <circle cx="79.5" cy="39.5" r="3.8" fill="#FAF7F0" stroke="#E39BB0" stroke-width="1"/>
+  <rect x="78" y="38" width="3" height="3" stroke="#E39BB0" stroke-width="1"/>
+  <!-- Analog thumbsticks -->
+  <circle cx="46" cy="54" r="6.8" fill="#6F665D"/>
+  <circle cx="46" cy="54" r="4.2" fill="#8A7F75"/>
+  <circle cx="78" cy="54" r="6.8" fill="#6F665D"/>
+  <circle cx="78" cy="54" r="4.2" fill="#8A7F75"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 86" fill="none">
+  <defs>
+    <linearGradient id="bettaTail" x1="12" y1="16" x2="66" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2F55A4"/>
+      <stop offset="55%" stop-color="#5EC4C2"/>
+      <stop offset="100%" stop-color="#AA5873"/>
+    </linearGradient>
+    <linearGradient id="bettaBody" x1="52" y1="32" x2="104" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2F55A4"/>
+      <stop offset="100%" stop-color="#5EC4C2"/>
+    </linearGradient>
+  </defs>
+  <!-- Flowing watercolor Mushu fins -->
+  <path d="M58 37C42 15 16 14 14 29C22 36 28 39 13 46C12 58 30 68 58 49Z" fill="url(#bettaTail)" opacity="0.82"/>
+  <path d="M62 34C60 19 76 14 84 26C78 32 72 35 66 36Z" fill="#AA5873" opacity="0.72"/>
+  <path d="M66 52C64 66 74 74 82 65C78 58 72 54 66 52Z" fill="#5EC4C2" opacity="0.72"/>
+  <!-- Fin vein texture -->
+  <path d="M46 39C35 28 24 25 18 28M46 43C33 43 22 45 17 47M49 47C38 55 28 59 22 58" stroke="#FAF7F0" stroke-width="0.9" opacity="0.48" stroke-linecap="round"/>
+  <!-- Slender Betta body -->
+  <path d="M54 43C66 33 88 33 102 43C88 53 66 53 54 43Z" fill="url(#bettaBody)"/>
+  <circle cx="91" cy="41.5" r="2.1" fill="#FAF7F0"/>
+  <circle cx="91.5" cy="41.5" r="1" fill="#231F1D"/>
+</svg>

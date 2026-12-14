@@ -8,37 +8,38 @@ const { theme } = Astro.props;
 const charmMap = {
   arte: [
     { src: '/graphics/charm-brush.svg', cls: 'pc-top-left pc-w-lg', tilt: '-14deg', label: 'Pennello trascinabile' },
-    { src: '/graphics/sticker-star.svg', cls: 'pc-top-right pc-w-sm', tilt: '16deg', label: 'Stella d\'argento trascinabile' },
-    { src: '/graphics/sticker-flower.svg', cls: 'pc-bottom-right pc-w-md', tilt: '-8deg', label: 'Fiore pressato trascinabile' },
+    { src: '/graphics/charm-palette.svg', cls: 'pc-top-right pc-w-lg', tilt: '9deg', label: 'Tavolozza colori trascinabile' },
+    { src: '/graphics/charm-camera.svg', cls: 'pc-bottom-right pc-w-md', tilt: '-6deg', label: 'Fotocamera istantanea trascinabile' },
   ],
   recensioni: [
+    { src: '/graphics/charm-controller.svg', cls: 'pc-top-left pc-w-lg', tilt: '-10deg', label: 'Controller PS trascinabile' },
     { src: '/graphics/charm-ticket.svg', cls: 'pc-top-right pc-w-lg', tilt: '10deg', label: 'Biglietto cinema trascinabile' },
-    { src: '/graphics/sticker-star.svg', cls: 'pc-top-left pc-w-sm', tilt: '-12deg', label: 'Stella d\'argento trascinabile' },
-    { src: '/graphics/charm-seal.svg', cls: 'pc-bottom-right pc-w-sm', tilt: '-6deg', label: 'Sigillo trascinabile' },
+    { src: '/graphics/charm-popcorn.svg', cls: 'pc-bottom-right pc-w-md', tilt: '-7deg', label: 'Popcorn da cinema trascinabili' },
   ],
   acquario: [
     { src: '/graphics/charm-leaf.svg', cls: 'pc-top-left pc-w-md', tilt: '-10deg', label: 'Foglia acquatica trascinabile' },
-    { src: '/graphics/sticker-star.svg', cls: 'pc-bottom-right pc-w-sm', tilt: '15deg', label: 'Stella d\'argento trascinabile' },
+    { src: '/graphics/charm-betta.svg', cls: 'pc-top-right pc-w-lg', tilt: '8deg', label: 'Mushu il Betta trascinabile' },
+    { src: '/graphics/charm-bubbles.svg', cls: 'pc-bottom-right pc-w-md', tilt: '10deg', label: 'Bollicine d\'acquario trascinabili' },
   ],
   progetti: [
+    { src: '/graphics/charm-scissors.svg', cls: 'pc-top-left pc-w-md', tilt: '-14deg', label: 'Forbici da atelier trascinabili' },
     { src: '/graphics/charm-seal.svg', cls: 'pc-top-right pc-w-md', tilt: '8deg', label: 'Sigillo d\'archivio trascinabile' },
-    { src: '/graphics/sticker-star.svg', cls: 'pc-top-left pc-w-sm', tilt: '-16deg', label: 'Stella d\'argento trascinabile' },
-    { src: '/graphics/sticker-flower.svg', cls: 'pc-bottom-right pc-w-md', tilt: '12deg', label: 'Fiore perlato trascinabile' },
+    { src: '/graphics/charm-swatch.svg', cls: 'pc-bottom-right pc-w-md', tilt: '10deg', label: 'Ritaglio di stoffa con bottone trascinabile' },
   ],
   pensieri: [
+    { src: '/graphics/charm-fountainpen.svg', cls: 'pc-top-left pc-w-lg', tilt: '-14deg', label: 'Penna stilografica trascinabile' },
     { src: '/graphics/charm-envelope.svg', cls: 'pc-top-right pc-w-lg', tilt: '9deg', label: 'Letterina trascinabile' },
-    { src: '/graphics/sticker-flower.svg', cls: 'pc-top-left pc-w-md', tilt: '-12deg', label: 'Fiore pressato trascinabile' },
-    { src: '/graphics/sticker-star.svg', cls: 'pc-bottom-right pc-w-sm', tilt: '18deg', label: 'Stella d\'argento trascinabile' },
+    { src: '/graphics/charm-notebook.svg', cls: 'pc-bottom-right pc-w-md', tilt: '-8deg', label: 'Taccuino aperto trascinabile' },
   ],
   'chi-sono': [
-    { src: '/graphics/sticker-flower.svg', cls: 'pc-top-left pc-w-md', tilt: '-10deg', label: 'Fiore pressato trascinabile' },
-    { src: '/graphics/sticker-star.svg', cls: 'pc-top-right pc-w-sm', tilt: '14deg', label: 'Stella d\'argento trascinabile' },
+    { src: '/graphics/charm-catpaw.svg', cls: 'pc-top-left pc-w-md', tilt: '-10deg', label: 'Zampetta di Zelda, Mipha e Phi trascinabile' },
+    { src: '/graphics/charm-cassette.svg', cls: 'pc-top-right pc-w-lg', tilt: '11deg', label: 'Musicassetta illustrata trascinabile' },
     { src: '/graphics/charm-envelope.svg', cls: 'pc-bottom-right pc-w-md', tilt: '-6deg', label: 'Letterina trascinabile' },
   ],
   ricette: [
+    { src: '/graphics/charm-whisk.svg', cls: 'pc-top-left pc-w-md', tilt: '-12deg', label: 'Frusta da cucina trascinabile' },
     { src: '/graphics/charm-teacup.svg', cls: 'pc-top-right pc-w-lg', tilt: '8deg', label: 'Tazzina illustrata trascinabile' },
-    { src: '/graphics/sticker-flower.svg', cls: 'pc-top-left pc-w-md', tilt: '-10deg', label: 'Fiore pressato trascinabile' },
-    { src: '/graphics/sticker-star.svg', cls: 'pc-bottom-right pc-w-sm', tilt: '16deg', label: 'Stella d\'argento trascinabile' },
+    { src: '/graphics/charm-pastry.svg', cls: 'pc-bottom-right pc-w-md', tilt: '-7deg', label: 'Dolcetto illustrato trascinabile' },
   ],
   posti: [
     { src: '/graphics/charm-teacup.svg', cls: 'pc-top-left pc-w-lg', tilt: '-9deg', label: 'Tazzina di caffè trascinabile' },
@@ -131,8 +132,8 @@ const charms = charmMap[theme];
     .pc-w-sm { width: 32px; }
     .pc-w-md { width: 48px; }
     .pc-w-lg { width: 68px; }
-    .pc-top-left { top: -10px; left: 4px; }
-    .pc-top-right { top: -14px; right: 4px; }
+    .pc-top-left { top: 8px; left: 4px; }
+    .pc-top-right { top: 6px; right: 4px; }
     .pc-bottom-right { bottom: -14px; right: 10px; }
   }
 </style>
