@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import SmartPicture from './SmartPicture.astro';
 
 interface Props {
   cats: CollectionEntry<'gatti'>[];
@@ -92,11 +93,12 @@ function getCatPersona(name: string, idx: number): 'zelda' | 'mipha' | 'phi' {
 
           <div class="cat-frame">
             {cat.data.photo ? (
-              <img
+              <SmartPicture
                 src={cat.data.photo}
                 alt={`${cat.data.name} (${cat.data.age})`}
                 class="cat-photo"
                 loading="lazy"
+                sizes="(max-width: 640px) 92vw, 340px"
                 data-polaroid-develop
               />
             ) : (

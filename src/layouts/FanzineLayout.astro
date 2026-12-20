@@ -50,14 +50,27 @@ const catsSecret =
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/graphics/sticker-star.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Reenie+Beanie&display=swap"
+    />
     <script is:inline>
       (function () {
         try {
-          if (localStorage.getItem('conny_theme') === 'lamp') {
+          var isLamp = localStorage.getItem('conny_theme') === 'lamp';
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (isLamp) {
             document.documentElement.setAttribute('data-theme', 'lamp');
+            if (meta) meta.setAttribute('content', 'dark');
+          } else {
+            document.documentElement.removeAttribute('data-theme');
+            if (meta) meta.setAttribute('content', 'light');
           }
         } catch {}
       })();
@@ -76,6 +89,7 @@ const catsSecret =
     }
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Salta al contenuto principale</a>
     <!-- Symmetrical Delicate Editorial Header -->
     <header class="site-header">
       <div class="container header-grid">
@@ -127,7 +141,7 @@ const catsSecret =
       </div>
     </header>
 
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
       <slot />
     </main>
 
@@ -346,12 +360,9 @@ const catsSecret =
         if (gcCode) {
           triggerGoatCounter(gcCode);
           try {
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 4000);
             const res = await fetch(`https://${gcCode}.goatcounter.com/counter/TOTAL.json`, {
-              signal: controller.signal,
+              signal: AbortSignal.timeout(4000),
             });
-            clearTimeout(timer);
 
             if (res.ok) {
               const data = await res.json();
@@ -379,13 +390,20 @@ const catsSecret =
 
       document.addEventListener('astro:page-load', updateVisitCounter);
 
+      function setTheme(isLamp: boolean) {
+        const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+        if (isLamp) {
+          document.documentElement.setAttribute('data-theme', 'lamp');
+          meta?.setAttribute('content', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          meta?.setAttribute('content', 'light');
+        }
+      }
+
       function applyStoredTheme() {
         try {
-          if (localStorage.getItem('conny_theme') === 'lamp') {
-            document.documentElement.setAttribute('data-theme', 'lamp');
-          } else {
-            document.documentElement.removeAttribute('data-theme');
-          }
+          setTheme(localStorage.getItem('conny_theme') === 'lamp');
         } catch {
           // Ignore storage errors
         }
@@ -406,11 +424,7 @@ const catsSecret =
           btn.dataset.bound = 'true';
           btn.addEventListener('click', () => {
             const nextLamp = document.documentElement.getAttribute('data-theme') !== 'lamp';
-            if (nextLamp) {
-              document.documentElement.setAttribute('data-theme', 'lamp');
-            } else {
-              document.documentElement.removeAttribute('data-theme');
-            }
+            setTheme(nextLamp);
             try {
               localStorage.setItem('conny_theme', nextLamp ? 'lamp' : 'day');
             } catch {
@@ -419,6 +433,16 @@ const catsSecret =
             syncLampButton();
           });
         }
+      }
+
+      if (!(window as any).__connyThemeStorageBound) {
+        (window as any).__connyThemeStorageBound = true;
+        window.addEventListener('storage', (e) => {
+          if (e.key === 'conny_theme') {
+            setTheme(e.newValue === 'lamp');
+            syncLampButton();
+          }
+        });
       }
 
       function initFooterEggs() {

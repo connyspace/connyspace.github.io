@@ -1,5 +1,6 @@
 ---
 import DraggableStickers from './DraggableStickers.astro';
+import SmartPicture from './SmartPicture.astro';
 import site from '../data/site.json';
 ---
 
@@ -16,9 +17,12 @@ import site from '../data/site.json';
         <!-- Peeking Left: Tilted Painting Photo + Pensieri Note -->
         <div class="left-cluster">
           <a href="/arte" class="tilted-photo" title="Esplora i Dipinti Confusi">
-            <img
+            <SmartPicture
               src="/uploads/paintings/dipinto-01-capra.jpg"
               alt="Abstract Goat Art — dipinto di Conny"
+              loading="eager"
+              fetchpriority="high"
+              sizes="240px"
             />
           </a>
 
@@ -51,10 +55,10 @@ import site from '../data/site.json';
 
         <!-- Center: Punched Loose-Leaf Sheet with Hairline Printed Table & Pencil Handwriting -->
         <div class="loose-leaf binder-holes">
-          <p class="sheet-heading">
+          <h1 class="sheet-heading">
             WELCOME<br />
             TO THE WORLD OF
-          </p>
+          </h1>
 
           <div class="hairline-form" aria-label={`Scheda personale di ${site.name}`}>
             <div class="form-cell form-full">
@@ -94,6 +98,8 @@ import site from '../data/site.json';
                   src="/graphics/stamp-napoli.svg"
                   alt="Timbro Conny.space Napoli ABANA"
                   class="ink-stamp"
+                  width="186"
+                  height="156"
                 />
               </div>
             </div>
@@ -103,18 +109,26 @@ import site from '../data/site.json';
         <!-- Top-Right Overlapping Paperclipped Polaroid + Peeking Olive/Berry Accents -->
         <div class="right-cluster">
           <div class="polaroid-clip-wrap">
-            <img src="/graphics/paperclip.svg" alt="" class="wire-clip" />
+            <img src="/graphics/paperclip.svg" alt="" class="wire-clip" width="42" height="104" />
             <a href="/chi-sono" class="portrait-polaroid" title={`Chi sono — ${site.name}`}>
-              <img
+              <SmartPicture
                 src={site.portrait}
                 alt={`Ritratto di ${site.name}`}
+                loading="eager"
+                fetchpriority="high"
+                sizes="210px"
               />
             </a>
           </div>
 
           <a href="/acquario" class="peeking-berry-strip" title="Vai al Diario dell'Acquario">
             <span class="strip-label">ACQUARIO</span>
-            <img src={site.aquariumHeroImage} alt="Acquario con Betta" />
+            <SmartPicture
+              src={site.aquariumHeroImage}
+              alt="Acquario con Betta"
+              loading="eager"
+              sizes="200px"
+            />
           </a>
 
           <a href="/progetti" class="peeking-olive-card" title="Progetti Accademici ABANA">
@@ -122,7 +136,7 @@ import site from '../data/site.json';
           </a>
 
           <a href="/ricette" class="peeking-ricette-card" title="Vai alle Ricette Senza Glutine">
-            <img src="/graphics/charm-teacup.svg" alt="" class="ricette-mini-cup" />
+            <img src="/graphics/charm-teacup.svg" alt="" class="ricette-mini-cup" width="110" height="92" />
             <div class="ricette-mini-copy">
               <span class="ricette-mini-label">RICETTE GF</span>
               <span class="ricette-mini-hand font-pencil">senza glutine →</span>

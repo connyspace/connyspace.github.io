@@ -31,16 +31,12 @@ const serializedItems = JSON.stringify(items);
 </div>
 
 <!-- 3-Stage Interactive Envelope Modal (Stage 0 Closed -> Stage 1 Open Peeking -> Stage 2 Extracted) -->
-<div
+<dialog
   class="letter-modal"
   id="letter-modal"
-  hidden
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="letter-sheet-title"
+  closedby="any"
+  aria-label="Posta da Conny"
 >
-  <div class="letter-backdrop" data-letter-close></div>
-
   <div class="letter-stage" id="letter-stage">
     <div class="stage-top-actions">
       <span class="stage-kicker font-pencil" id="stage-hint">
@@ -139,7 +135,7 @@ const serializedItems = JSON.stringify(items);
       </div>
     </div>
   </div>
-</div>
+</dialog>
 
 <script type="application/json" id="letter-items-data" set:html={serializedItems}></script>
 
@@ -263,30 +259,34 @@ const serializedItems = JSON.stringify(items);
   }
 
   /* Modal & Stage */
-  .letter-modal {
+  dialog.letter-modal {
     position: fixed;
     inset: 0;
-    z-index: 1000;
-    display: grid;
-    place-items: center;
+    border: none;
+    margin: 0;
+    background: transparent;
+    width: 100%;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
     padding: 1.15rem;
     overflow-y: auto;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
   }
 
-  .letter-modal[hidden] {
+  dialog.letter-modal:not([open]) {
     display: none;
   }
 
-  .letter-backdrop {
-    position: fixed;
-    inset: 0;
+  dialog.letter-modal::backdrop {
     background: rgba(35, 31, 29, 0.52);
     backdrop-filter: blur(4px);
   }
 
   .letter-stage {
     position: relative;
-    z-index: 2;
     width: 100%;
     max-width: 630px;
     margin: auto;
@@ -1124,11 +1124,6 @@ const serializedItems = JSON.stringify(items);
     fab.dataset.bound = 'true';
 
     document.body.style.overflow = '';
-    if ((window as any).__letterAbort) {
-      (window as any).__letterAbort.abort();
-    }
-    const abortCtrl = new AbortController();
-    (window as any).__letterAbort = abortCtrl;
 
     let allItems: ClientUpdateItem[] = [];
     try {
@@ -1292,6 +1287,8 @@ const serializedItems = JSON.stringify(items);
       activeSheets.forEach((item, idx) => {
         const tabBtn = document.createElement('button');
         tabBtn.type = 'button';
+        tabBtn.setAttribute('role', 'tab');
+        tabBtn.setAttribute('aria-selected', idx === currentIndex ? 'true' : 'false');
         tabBtn.className = `sheet-tab-btn${idx === currentIndex ? ' is-active' : ''}`;
         const shortSection =
           item.topic === 'arte'
@@ -1355,7 +1352,9 @@ const serializedItems = JSON.stringify(items);
 
       if (tabsContainer) {
         tabsContainer.querySelectorAll('.sheet-tab-btn').forEach((el, tIdx) => {
-          el.classList.toggle('is-active', tIdx === idx);
+          const active = tIdx === idx;
+          el.classList.toggle('is-active', active);
+          el.setAttribute('aria-selected', active ? 'true' : 'false');
         });
       }
 
@@ -1445,17 +1444,34 @@ const serializedItems = JSON.stringify(items);
     function openLetter() {
       buildPeekingStack();
       markAllSeen();
-      modal?.removeAttribute('hidden');
+      const dialog = modal as HTMLDialogElement;
+      if (!dialog.open) {
+        dialog.showModal();
+      }
       document.body.style.overflow = 'hidden';
       showClosed();
     }
 
     function closeLetter() {
+      const dialog = modal as HTMLDialogElement;
+      if (dialog.open) {
+        dialog.close();
+      }
+    }
+
+    (modal as HTMLDialogElement).addEventListener('close', () => {
       phase = 'closed';
       peekingBox?.classList.remove('is-flap-open');
       peekingBox?.classList.add('is-closed');
-      modal?.setAttribute('hidden', '');
       document.body.style.overflow = '';
+    });
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          closeLetter();
+        }
+      });
     }
 
     fab.addEventListener('click', openLetter);
@@ -1505,19 +1521,9 @@ const serializedItems = JSON.stringify(items);
 
     if (linkEl) {
       linkEl.addEventListener('click', () => {
-        document.body.style.overflow = '';
+        closeLetter();
       });
     }
-
-    document.addEventListener(
-      'keydown',
-      (e: KeyboardEvent) => {
-        if (e.key === 'Escape' && !modal.hasAttribute('hidden')) {
-          closeLetter();
-        }
-      },
-      { signal: abortCtrl.signal }
-    );
   }
 
   document.addEventListener('astro:page-load', initLetterPopup);

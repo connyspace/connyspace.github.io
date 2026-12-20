@@ -255,6 +255,7 @@ const stampOptions = [
                 class="gb-input"
                 maxlength="48"
                 required
+                autocomplete="name"
                 placeholder="Es. Giulia"
                 data-gb-author
               />
@@ -268,6 +269,7 @@ const stampOptions = [
                 type="text"
                 class="gb-input"
                 maxlength="40"
+                autocomplete="address-level2"
                 placeholder="Es. Roma"
                 data-gb-city
               />
@@ -286,6 +288,7 @@ const stampOptions = [
                     aria-label={c.label}
                     aria-checked={idx === 0 ? 'true' : 'false'}
                     role="radio"
+                    tabindex={idx === 0 ? '0' : '-1'}
                     title={c.label}
                   ></button>
                 ))}
@@ -304,6 +307,7 @@ const stampOptions = [
                     aria-label={s.label}
                     aria-checked={idx === 0 ? 'true' : 'false'}
                     role="radio"
+                    tabindex={idx === 0 ? '0' : '-1'}
                     title={s.label}
                   >
                     {s.label}
@@ -398,38 +402,60 @@ const stampOptions = [
         messageInput.addEventListener('input', updateCount);
         updateCount();
 
-        colorBtns.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const colorId = btn.getAttribute('data-gb-color-btn') || 'crema';
-            if (colorValInput) colorValInput.value = colorId;
-            COLOR_CLASSES.forEach((cls) => composer.classList.remove(cls));
-            composer.classList.add(`gb-color-${colorId}`);
-            colorBtns.forEach((b) => {
-              const active = b === btn;
+        const bindRadioGroup = (buttons, onSelect) => {
+          const list = Array.from(buttons);
+          const selectAt = (index, focusBtn = false) => {
+            const target = list[index];
+            if (!target) return;
+            list.forEach((b, i) => {
+              const active = i === index;
               b.classList.toggle('is-selected', active);
               b.setAttribute('aria-checked', active ? 'true' : 'false');
+              b.setAttribute('tabindex', active ? '0' : '-1');
             });
-          });
-        });
+            onSelect(target);
+            if (focusBtn) target.focus();
+          };
 
-        stampBtns.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const stampId = btn.getAttribute('data-gb-stamp-btn') || 'stella';
-            if (stampValInput) stampValInput.value = stampId;
-            stampBtns.forEach((b) => {
-              const active = b === btn;
-              b.classList.toggle('is-selected', active);
-              b.setAttribute('aria-checked', active ? 'true' : 'false');
-            });
-            previewIcons.forEach((svg) => {
-              const match = svg.getAttribute('data-stamp-icon') === stampId;
-              svg.classList.toggle('is-active', match);
-              if (match) {
-                svg.removeAttribute('hidden');
-              } else {
-                svg.setAttribute('hidden', '');
+          list.forEach((btn, idx) => {
+            btn.addEventListener('click', () => selectAt(idx, false));
+            btn.addEventListener('keydown', (e) => {
+              let nextIdx = -1;
+              if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                nextIdx = (idx + 1) % list.length;
+              } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                nextIdx = (idx - 1 + list.length) % list.length;
+              } else if (e.key === 'Home') {
+                nextIdx = 0;
+              } else if (e.key === 'End') {
+                nextIdx = list.length - 1;
+              }
+              if (nextIdx !== -1) {
+                e.preventDefault();
+                selectAt(nextIdx, true);
               }
             });
+          });
+        };
+
+        bindRadioGroup(colorBtns, (btn) => {
+          const colorId = btn.getAttribute('data-gb-color-btn') || 'crema';
+          if (colorValInput) colorValInput.value = colorId;
+          COLOR_CLASSES.forEach((cls) => composer.classList.remove(cls));
+          composer.classList.add(`gb-color-${colorId}`);
+        });
+
+        bindRadioGroup(stampBtns, (btn) => {
+          const stampId = btn.getAttribute('data-gb-stamp-btn') || 'stella';
+          if (stampValInput) stampValInput.value = stampId;
+          previewIcons.forEach((svg) => {
+            const match = svg.getAttribute('data-stamp-icon') === stampId;
+            svg.classList.toggle('is-active', match);
+            if (match) {
+              svg.removeAttribute('hidden');
+            } else {
+              svg.setAttribute('hidden', '');
+            }
           });
         });
 
@@ -473,10 +499,12 @@ const stampOptions = [
             colorBtns.forEach((b, i) => {
               b.classList.toggle('is-selected', i === 0);
               b.setAttribute('aria-checked', i === 0 ? 'true' : 'false');
+              b.setAttribute('tabindex', i === 0 ? '0' : '-1');
             });
             stampBtns.forEach((b, i) => {
               b.classList.toggle('is-selected', i === 0);
               b.setAttribute('aria-checked', i === 0 ? 'true' : 'false');
+              b.setAttribute('tabindex', i === 0 ? '0' : '-1');
             });
             previewIcons.forEach((svg) => {
               const match = svg.getAttribute('data-stamp-icon') === 'stella';
@@ -899,9 +927,14 @@ const stampOptions = [
 
   .gb-textarea:focus,
   .gb-input:focus {
-    outline: none;
     border-color: var(--berry);
     background: var(--paper-ivory);
+  }
+
+  .gb-textarea:focus-visible,
+  .gb-input:focus-visible {
+    outline: 2px solid var(--berry);
+    outline-offset: 2px;
   }
 
   .gb-char-row {

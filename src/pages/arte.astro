@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import FanzineLayout from '../layouts/FanzineLayout.astro';
 import FlipArtCard from '../components/FlipArtCard.astro';
 import PageCharms from '../components/PageCharms.astro';
+import SmartPicture from '../components/SmartPicture.astro';
 import site from '../data/site.json';
 
 const allArte = (await getCollection('arte', ({ data }) => !data.draft)).sort(
@@ -107,7 +108,7 @@ const swatchTilts = ['-1.2deg', '1deg', '-0.8deg', '1.3deg'];
                   style={swatch.data.image ? undefined : `background-color: ${safeHex};`}
                 >
                   {swatch.data.image && (
-                    <img src={swatch.data.image} alt={swatch.data.title} loading="lazy" />
+                    <SmartPicture src={swatch.data.image} alt={swatch.data.title} loading="lazy" sizes="300px" />
                   )}
                   {swatch.data.season && (
                     <span class="swatch-season">{swatch.data.season}</span>
@@ -158,8 +159,7 @@ const swatchTilts = ['-1.2deg', '1deg', '-0.8deg', '1.3deg'];
   </section>
 
   <!-- Refined Paper Lightbox Modal -->
-  <div class="lightbox-modal" id="arte-lightbox" hidden role="dialog" aria-modal="true" aria-label="Dettaglio opera">
-    <div class="lightbox-backdrop" data-lightbox-close></div>
+  <dialog class="lightbox-modal" id="arte-lightbox" closedby="any" aria-labelledby="lightbox-title">
     <div class="lightbox-dialog">
       <button type="button" class="lightbox-close" data-lightbox-close aria-label="Chiudi">
         ✕ Chiudi
@@ -173,7 +173,7 @@ const swatchTilts = ['-1.2deg', '1deg', '-0.8deg', '1.3deg'];
         </div>
       </div>
     </div>
-  </div>
+  </dialog>
 </FanzineLayout>
 
 <style>
@@ -420,29 +420,29 @@ const swatchTilts = ['-1.2deg', '1deg', '-0.8deg', '1.3deg'];
   }
 
   /* Lightbox */
-  .lightbox-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    display: grid;
-    place-items: center;
+  dialog.lightbox-modal {
+    border: none;
     padding: 1.25rem;
+    background: transparent;
+    max-width: min(900px, 100vw);
+    width: 100%;
+    max-height: 100dvh;
+    margin: auto;
+    overflow: visible;
+    color: var(--ink);
   }
 
-  .lightbox-modal[hidden] {
+  dialog.lightbox-modal:not([open]) {
     display: none;
   }
 
-  .lightbox-backdrop {
-    position: absolute;
-    inset: 0;
+  dialog.lightbox-modal::backdrop {
     background: rgba(30, 25, 22, 0.76);
     backdrop-filter: blur(4px);
   }
 
   .lightbox-dialog {
     position: relative;
-    z-index: 2;
     background: var(--sheet-cream);
     max-width: 860px;
     width: 100%;
@@ -450,6 +450,7 @@ const swatchTilts = ['-1.2deg', '1deg', '-0.8deg', '1.3deg'];
     overflow-y: auto;
     padding: 1.4rem;
     box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+    margin: 0 auto;
   }
 
   .lightbox-close {
@@ -574,7 +575,7 @@ const swatchTilts = ['-1.2deg', '1deg', '-0.8deg', '1.3deg'];
       });
     });
 
-    const modal = document.getElementById('arte-lightbox');
+    const modal = document.getElementById('arte-lightbox') as HTMLDialogElement | null;
     const lbImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
     const lbTitle = document.getElementById('lightbox-title');
     const lbMeta = document.getElementById('lightbox-meta');
@@ -591,26 +592,37 @@ const swatchTilts = ['-1.2deg', '1deg', '-0.8deg', '1.3deg'];
         lbTitle.textContent = btn.dataset.title || '';
         lbMeta.textContent = btn.dataset.meta || '';
         lbNote.textContent = btn.dataset.note || '';
-        modal.removeAttribute('hidden');
+        if (!modal.open) {
+          modal.showModal();
+        }
         document.body.style.overflow = 'hidden';
       });
     });
 
     const closeModal = () => {
-      modal.setAttribute('hidden', '');
-      document.body.style.overflow = '';
+      if (modal.open) {
+        modal.close();
+      }
     };
+
+    if (modal.dataset.dialogBound !== 'true') {
+      modal.dataset.dialogBound = 'true';
+      modal.addEventListener('close', () => {
+        document.body.style.overflow = '';
+      });
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            modal.close();
+          }
+        });
+      }
+    }
 
     modal.querySelectorAll('[data-lightbox-close]').forEach((el) => {
       if ((el as HTMLElement).dataset.closeBound === 'true') return;
       (el as HTMLElement).dataset.closeBound = 'true';
       el.addEventListener('click', closeModal);
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.hasAttribute('hidden')) {
-        closeModal();
-      }
     });
   }
 

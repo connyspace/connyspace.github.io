@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import FanzineLayout from '../../layouts/FanzineLayout.astro';
+import SmartPicture from '../../components/SmartPicture.astro';
 
 export async function getStaticPaths() {
   const progetti = await getCollection('progetti', ({ data }) => !data.draft);
@@ -35,7 +36,7 @@ const { Content } = await render(entry);
         <p class="sheet-summary">{entry.data.summary}</p>
 
         <div class="sheet-cover">
-          <img src={entry.data.cover} alt={entry.data.title} />
+          <SmartPicture src={entry.data.cover} alt={entry.data.title} loading="eager" fetchpriority="high" sizes="(max-width: 840px) 94vw, 740px" />
         </div>
 
         <div class="editorial-prose">

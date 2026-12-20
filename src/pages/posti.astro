@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import 'leaflet/dist/leaflet.css';
 import FanzineLayout from '../layouts/FanzineLayout.astro';
 import PageCharms from '../components/PageCharms.astro';
+import SmartPicture from '../components/SmartPicture.astro';
 
 const rawPlaces = (await getCollection('posti', ({ data }) => !data.draft)).sort(
   (a, b) => a.data.order - b.data.order
@@ -175,10 +176,11 @@ const pinCountLabel =
         >
           <div class="posto-media">
             {posto.photo ? (
-              <img
+              <SmartPicture
                 src={posto.photo}
                 alt={`${posto.title} — ${posto.neighborhood}`}
                 loading="lazy"
+                sizes="(max-width: 640px) 92vw, 380px"
                 data-polaroid-develop
               />
             ) : (

@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import FanzineLayout from '../../layouts/FanzineLayout.astro';
 import ReadStamp from '../../components/ReadStamp.astro';
+import SmartPicture from '../../components/SmartPicture.astro';
 
 export async function getStaticPaths() {
   const reviews = await getCollection('recensioni', ({ data }) => !data.draft);
@@ -41,7 +42,7 @@ const formatDate = (d: Date) =>
       </header>
 
       <div class="spread-cover">
-        <img src={entry.data.cover} alt={entry.data.title} />
+        <SmartPicture src={entry.data.cover} alt={entry.data.title} loading="eager" fetchpriority="high" sizes="(max-width: 840px) 94vw, 760px" />
       </div>
 
       {

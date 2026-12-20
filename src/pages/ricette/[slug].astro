@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import FanzineLayout from '../../layouts/FanzineLayout.astro';
 import ReadStamp from '../../components/ReadStamp.astro';
+import SmartPicture from '../../components/SmartPicture.astro';
 
 export async function getStaticPaths() {
   const ricette = await getCollection('ricette', ({ data }) => !data.draft);
@@ -43,7 +44,7 @@ const { Content } = await render(entry);
 
         {entry.data.image && (
           <div class="recipe-photo">
-            <img src={entry.data.image} alt={entry.data.title} />
+            <SmartPicture src={entry.data.image} alt={entry.data.title} loading="eager" fetchpriority="high" sizes="(max-width: 840px) 94vw, 720px" />
           </div>
         )}
 

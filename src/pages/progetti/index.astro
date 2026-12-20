@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import FanzineLayout from '../../layouts/FanzineLayout.astro';
 import PageCharms from '../../components/PageCharms.astro';
+import SmartPicture from '../../components/SmartPicture.astro';
 
 const progetti = await getCollection('progetti', ({ data }) => !data.draft);
 ---
@@ -30,7 +31,7 @@ const progetti = await getCollection('progetti', ({ data }) => !data.draft);
             </div>
             <div class="dossier-body">
               <div class="dossier-cover">
-                <img src={proj.data.cover} alt={proj.data.title} />
+                <SmartPicture src={proj.data.cover} alt={proj.data.title} loading="lazy" sizes="(max-width: 768px) 92vw, 380px" />
               </div>
               <div class="dossier-info">
                 <p class="micro-label dossier-course">{proj.data.course}</p>

@@ -1,0 +1,56 @@
+---
+import { getOptimizedImage } from '../utils/imageOpt';
+
+interface Props {
+  src: string;
+  alt: string;
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  decoding?: 'async' | 'sync' | 'auto';
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  src,
+  alt,
+  sizes = '(max-width: 768px) 100vw, 50vw',
+  loading = 'lazy',
+  fetchpriority,
+  decoding = 'async',
+  class: className,
+  ...rest
+} = Astro.props;
+
+const opt = getOptimizedImage(src);
+---
+
+{opt.webpSrcSet ? (
+  <picture>
+    <source type="image/webp" srcset={opt.webpSrcSet} sizes={sizes} />
+    <img
+      src={src}
+      alt={alt}
+      width={opt.width}
+      height={opt.height}
+      loading={loading}
+      fetchpriority={fetchpriority}
+      decoding={decoding}
+      class={className}
+      {...rest}
+    />
+  </picture>
+) : (
+  <img
+    src={src}
+    alt={alt}
+    width={opt.width}
+    height={opt.height}
+    loading={loading}
+    fetchpriority={fetchpriority}
+    decoding={decoding}
+    class={className}
+    {...rest}
+  />
+)}

@@ -1,4 +1,7 @@
 ---
+import SmartPicture from './SmartPicture.astro';
+import { getOptimizedImage } from '../utils/imageOpt';
+
 interface Props {
   title: string;
   kind: 'dipinto' | 'sketch' | 'fotografia';
@@ -21,6 +24,7 @@ const {
 
 const kindLabel =
   kind === 'dipinto' ? 'Dipinto' : kind === 'sketch' ? 'Sketch' : 'Fotografia';
+const opt = getOptimizedImage(image);
 ---
 
 <article
@@ -36,13 +40,19 @@ const kindLabel =
         type="button"
         class="art-image-btn"
         data-lightbox-trigger
-        data-src={image}
+        data-src={opt.defaultWebp || image}
         data-title={title}
         data-meta={`${kindLabel} • ${year}${medium ? ' • ' + medium : ''}`}
         data-note={backNote}
         aria-label={`Ingrandisci ${title}`}
       >
-        <img src={image} alt={title} loading="lazy" data-polaroid-develop />
+        <SmartPicture
+          src={image}
+          alt={title}
+          loading="lazy"
+          sizes="(max-width: 640px) 92vw, 320px"
+          data-polaroid-develop
+        />
         <span class="zoom-hint">⤢ Ingrandisci</span>
       </button>
 

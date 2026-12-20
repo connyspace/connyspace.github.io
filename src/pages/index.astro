@@ -5,6 +5,7 @@ import BinderHero from '../components/BinderHero.astro';
 import TarotOracle from '../components/TarotOracle.astro';
 import GuestbookBoard from '../components/GuestbookBoard.astro';
 import LetterPopup from '../components/LetterPopup.astro';
+import SmartPicture from '../components/SmartPicture.astro';
 import { getAllUpdates } from '../utils/latestUpdates';
 import site from '../data/site.json';
 
@@ -61,7 +62,7 @@ const formatDate = (d: Date) =>
                     <span class="cell-name font-serif">{item.label}</span>
                   </div>
                   <div class="cell-photo">
-                    <img src={item.img} alt={item.label} loading="lazy" />
+                    <SmartPicture src={item.img} alt={item.label} loading="lazy" sizes="120px" />
                   </div>
                 </a>
               ))
@@ -145,7 +146,7 @@ const formatDate = (d: Date) =>
         allReviews.slice(0, 2).map((post, idx) => (
           <a href={`/recensioni/${post.id}`} class={`review-slip slip-tilt-${idx % 2}`}>
             <div class="slip-cover">
-              <img src={post.data.cover} alt={post.data.title} loading="lazy" />
+              <SmartPicture src={post.data.cover} alt={post.data.title} loading="lazy" sizes="(max-width: 768px) 92vw, 480px" />
             </div>
             <div class="slip-body">
               <span class="paper-badge">{post.data.category}</span>
