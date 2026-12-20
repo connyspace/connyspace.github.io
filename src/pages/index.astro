@@ -11,15 +11,15 @@ import site from '../data/site.json';
 const allUpdates = await getAllUpdates();
 const latestUpdates = allUpdates.slice(0, 6);
 
-const allReviews = (await getCollection('recensioni')).sort(
+const allReviews = (await getCollection('recensioni', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
 
-const cartoline = (await getCollection('cartoline')).sort(
+const cartoline = (await getCollection('cartoline', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
 
-const postiCount = (await getCollection('posti')).length;
+const postiCount = (await getCollection('posti', ({ data }) => !data.draft)).length;
 
 const contactThumbs = [
   { num: '01', label: 'Dipinto Capra', img: '/uploads/paintings/dipinto-01-capra.jpg', href: '/arte' },

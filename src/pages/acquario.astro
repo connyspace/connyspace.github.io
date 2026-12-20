@@ -4,7 +4,7 @@ import FanzineLayout from '../layouts/FanzineLayout.astro';
 import PageCharms from '../components/PageCharms.astro';
 import site from '../data/site.json';
 
-const entries = (await getCollection('acquario')).sort(
+const entries = (await getCollection('acquario', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
 

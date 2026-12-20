@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import FanzineLayout from '../../layouts/FanzineLayout.astro';
 import PageCharms from '../../components/PageCharms.astro';
 
-const ricette = (await getCollection('ricette')).sort(
+const ricette = (await getCollection('ricette', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
 

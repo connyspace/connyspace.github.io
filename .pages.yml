@@ -42,13 +42,15 @@ content:
     type: collection
     path: src/content/recensioni
     view:
-      fields: [title, category, date, rating]
+      fields: [title, draft, category, date, rating]
     fields:
+      - { name: draft, label: "Bozza (non pubblicare sul sito)", type: boolean, default: false }
       - { name: title, label: Titolo, type: string, required: true }
-      - { name: date, label: Data, type: date, required: true }
+      - { name: date, label: Data, type: date }
       - name: category
         label: Categoria
         type: select
+        default: Altro
         options:
           values: ["Serie TV", "Videogames", "Film", "Libri", "Musica", "Altro"]
       - name: rating
@@ -58,8 +60,8 @@ content:
         options:
           min: 1
           max: 5
-      - { name: cover, label: Immagine di copertina, type: image, required: true }
-      - { name: excerpt, label: Anteprima breve, type: text, required: true }
+      - { name: cover, label: Immagine di copertina, type: image }
+      - { name: excerpt, label: Anteprima breve, type: text }
       - name: accent
         label: Colore etichetta
         type: select
@@ -80,8 +82,9 @@ content:
     type: collection
     path: src/content/arte
     view:
-      fields: [title, kind, year, order]
+      fields: [title, draft, kind, year, order]
     fields:
+      - { name: draft, label: "Bozza (non pubblicare sul sito)", type: boolean, default: false }
       - { name: title, label: Titolo, type: string, required: true }
       - name: kind
         label: Sezione
@@ -90,7 +93,7 @@ content:
         options:
           values: ["dipinto", "sketch", "fotografia"]
       - { name: year, label: Anno, type: string, default: "2026" }
-      - { name: image, label: Immagine dell'opera, type: image, required: true }
+      - { name: image, label: Immagine dell'opera, type: image }
       - { name: medium, label: Tecnica / Materiali (facoltativo), type: string }
       - { name: backNote, label: Appunto sul retro del foglio, type: text }
       - { name: featured, label: Mostra in Home?, type: boolean, default: false }
@@ -101,8 +104,9 @@ content:
     type: collection
     path: src/content/moodboard
     view:
-      fields: [title, kind, hex, season, order]
+      fields: [title, draft, kind, hex, season, order]
     fields:
+      - { name: draft, label: "Bozza (non pubblicare sul sito)", type: boolean, default: false }
       - { name: title, label: Nome del colore o ritaglio, type: string, required: true }
       - name: kind
         label: Tipo di campione
@@ -113,7 +117,7 @@ content:
       - { name: hex, label: "Codice colore (es. #5EC4C2)", type: string, default: "#5EC4C2" }
       - { name: image, label: Foto ritaglio / stoffa / texture (facoltativa), type: image }
       - { name: season, label: "Periodo o etichetta (es. Pantone 2027, Stoffe)", type: string }
-      - { name: note, label: Due righe di ispirazione, type: text, required: true }
+      - { name: note, label: Due righe di ispirazione, type: text }
       - { name: order, label: Ordine nella mazzetta, type: number, default: 10 }
 
   - name: ricette
@@ -121,10 +125,11 @@ content:
     type: collection
     path: src/content/ricette
     view:
-      fields: [title, category, prepTime, date]
+      fields: [title, draft, category, prepTime, date]
     fields:
+      - { name: draft, label: "Bozza (non pubblicare sul sito)", type: boolean, default: false }
       - { name: title, label: Nome della ricetta, type: string, required: true }
-      - { name: date, label: Data, type: date, required: true }
+      - { name: date, label: Data, type: date }
       - name: category
         label: Categoria
         type: select
@@ -134,7 +139,7 @@ content:
       - { name: prepTime, label: Tempo di preparazione, type: string, default: "25 min" }
       - { name: servings, label: Porzioni (facoltativo), type: string }
       - { name: image, label: Foto del piatto (facoltativa), type: image }
-      - { name: summary, label: Descrizione breve, type: text, required: true }
+      - { name: summary, label: Descrizione breve, type: text }
       - { name: glutenFreeNote, label: Nota senza glutine, type: string }
       - { name: ingredients, label: Ingredienti, type: string, list: true }
       - { name: body, label: Procedimento e consigli, type: rich-text }
@@ -144,13 +149,14 @@ content:
     type: collection
     path: src/content/progetti
     view:
-      fields: [title, course, year, status]
+      fields: [title, draft, course, year, status]
     fields:
+      - { name: draft, label: "Bozza (non pubblicare sul sito)", type: boolean, default: false }
       - { name: title, label: Titolo progetto, type: string, required: true }
-      - { name: course, label: Corso / Materia, type: string, required: true }
+      - { name: course, label: Corso / Materia, type: string }
       - { name: year, label: Anno accademico, type: string, default: "2025/2026" }
-      - { name: cover, label: Immagine di copertina, type: image, required: true }
-      - { name: summary, label: Riassunto del dossier, type: text, required: true }
+      - { name: cover, label: Immagine di copertina, type: image }
+      - { name: summary, label: Riassunto del dossier, type: text }
       - { name: status, label: Stato (es. Completato), type: string }
       - { name: body, label: "Racconto, bozzetti e riflessioni", type: rich-text }
 
@@ -159,10 +165,11 @@ content:
     type: collection
     path: src/content/acquario
     view:
-      fields: [title, entryType, date]
+      fields: [title, draft, entryType, date]
     fields:
+      - { name: draft, label: "Bozza (non pubblicare sul sito)", type: boolean, default: false }
       - { name: title, label: Titolo, type: string, required: true }
-      - { name: date, label: Data, type: date, required: true }
+      - { name: date, label: Data, type: date }
       - name: entryType
         label: Tipo di scheda
         type: select
@@ -178,10 +185,11 @@ content:
     type: collection
     path: src/content/pensieri
     view:
-      fields: [title, paperStyle, paperColor, mood, date]
+      fields: [title, draft, paperStyle, paperColor, mood, date]
     fields:
+      - { name: draft, label: "Bozza (non pubblicare sul sito)", type: boolean, default: false }
       - { name: title, label: Titolo breve, type: string, required: true }
-      - { name: date, label: Data, type: date, required: true }
+      - { name: date, label: Data, type: date }
       - name: paperStyle
         label: Stile del foglietto
         type: select
@@ -202,11 +210,12 @@ content:
     type: collection
     path: src/content/cartoline
     view:
-      fields: [author, city, date, color]
+      fields: [author, draft, city, date, color]
     fields:
+      - { name: draft, label: "Bozza (non pubblicare sul sito)", type: boolean, default: false }
       - { name: author, label: "Nome o firma del visitatore", type: string, required: true }
       - { name: city, label: "Città o luogo (facoltativo)", type: string }
-      - { name: date, label: Data, type: date, required: true }
+      - { name: date, label: Data, type: date }
       - name: color
         label: Colore cartolina
         type: select
@@ -219,7 +228,7 @@ content:
         default: stella
         options:
           values: ["stella", "tazzina", "cuore", "fiore", "pesciolino", "gattino"]
-      - { name: message, label: "Testo della cartolina", type: text, required: true }
+      - { name: message, label: "Testo della cartolina", type: text }
       - { name: reply, label: "Risposta di Conny (facoltativa)", type: text }
 
   - name: gatti
@@ -227,13 +236,14 @@ content:
     type: collection
     path: src/content/gatti
     view:
-      fields: [name, age, role, order]
+      fields: [name, draft, age, role, order]
     fields:
+      - { name: draft, label: "Bozza (non pubblicare sul sito)", type: boolean, default: false }
       - { name: name, label: Nome, type: string, required: true }
-      - { name: age, label: "Età (es. 6 anni, 3 mesi)", type: string, required: true }
+      - { name: age, label: "Età (es. 6 anni, 3 mesi)", type: string }
       - { name: photo, label: "Foto Polaroid (facoltativa)", type: image }
       - { name: role, label: "Soprannome o ruolo (facoltativo)", type: string }
-      - { name: note, label: Breve nota sul carattere, type: text, required: true }
+      - { name: note, label: Breve nota sul carattere, type: text }
       - name: accent
         label: Tinta Polaroid
         type: select
@@ -247,12 +257,13 @@ content:
     type: collection
     path: src/content/posti
     view:
-      fields: [title, neighborhood, category, order]
+      fields: [title, draft, neighborhood, category, order]
     fields:
+      - { name: draft, label: "Bozza (non pubblicare sul sito)", type: boolean, default: false }
       - { name: title, label: Nome del posto, type: string, required: true }
-      - { name: neighborhood, label: "Quartiere o zona (es. Centro Storico)", type: string, required: true }
+      - { name: neighborhood, label: "Quartiere o zona (es. Centro Storico)", type: string }
       - { name: city, label: Città, type: string, default: Napoli }
-      - { name: category, label: "Categoria (scrivi quella che vuoi, es. Senza Glutine, Belle Arti, Caffè)", type: string, default: "Vicoli & Passeggiate", required: true }
+      - { name: category, label: "Categoria (scrivi quella che vuoi, es. Senza Glutine, Belle Arti, Caffè)", type: string, default: "Vicoli & Passeggiate" }
       - name: icon
         label: "Icona sullo spillo della mappa"
         type: select
@@ -260,7 +271,7 @@ content:
         options:
           values: ["auto", "tazzina", "dolce", "cartolina", "pennello", "libro", "cuore"]
       - { name: photo, label: "Foto del posto (facoltativa)", type: image }
-      - { name: note, label: "Perché è un posto del cuore (due righe)", type: text, required: true }
+      - { name: note, label: "Perché è un posto del cuore (due righe)", type: text }
       - { name: tip, label: "Consiglio segreto (facoltativo)", type: string }
       - { name: mapsUrl, label: "Link Google Maps (facoltativo)", type: string }
       - { name: coordinates, label: "Coordinate da Google Maps (facoltative, es. 40.8526, 14.2516)", type: string }

@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import FanzineLayout from '../../layouts/FanzineLayout.astro';
 
 export async function getStaticPaths() {
-  const progetti = await getCollection('progetti');
+  const progetti = await getCollection('progetti', ({ data }) => !data.draft);
   return progetti.map((entry) => ({
     params: { slug: entry.id },
     props: { entry },

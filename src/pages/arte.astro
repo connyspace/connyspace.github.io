@@ -5,11 +5,11 @@ import FlipArtCard from '../components/FlipArtCard.astro';
 import PageCharms from '../components/PageCharms.astro';
 import site from '../data/site.json';
 
-const allArte = (await getCollection('arte')).sort(
+const allArte = (await getCollection('arte', ({ data }) => !data.draft)).sort(
   (a, b) => a.data.order - b.data.order
 );
 
-const allSwatches = (await getCollection('moodboard')).sort(
+const allSwatches = (await getCollection('moodboard', ({ data }) => !data.draft)).sort(
   (a, b) => a.data.order - b.data.order
 );
 

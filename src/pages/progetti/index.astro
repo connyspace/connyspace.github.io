@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import FanzineLayout from '../../layouts/FanzineLayout.astro';
 import PageCharms from '../../components/PageCharms.astro';
 
-const progetti = await getCollection('progetti');
+const progetti = await getCollection('progetti', ({ data }) => !data.draft);
 ---
 
 <FanzineLayout activeNav="progetti" title="Progetti Accademici — Conny Space">

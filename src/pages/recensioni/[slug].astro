@@ -4,7 +4,7 @@ import FanzineLayout from '../../layouts/FanzineLayout.astro';
 import ReadStamp from '../../components/ReadStamp.astro';
 
 export async function getStaticPaths() {
-  const reviews = await getCollection('recensioni');
+  const reviews = await getCollection('recensioni', ({ data }) => !data.draft);
   return reviews.map((entry) => ({
     params: { slug: entry.id },
     props: { entry },

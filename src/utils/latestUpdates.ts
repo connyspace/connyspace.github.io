@@ -71,12 +71,12 @@ function formatItDate(ts: number): string {
 export async function getLatestUpdates(limit?: number): Promise<UpdateItem[]> {
   const [recensioni, ricette, acquario, progetti, pensieri, arte] =
     await Promise.all([
-      getCollection('recensioni'),
-      getCollection('ricette'),
-      getCollection('acquario'),
-      getCollection('progetti'),
-      getCollection('pensieri'),
-      getCollection('arte'),
+      getCollection('recensioni', ({ data }) => !data.draft),
+      getCollection('ricette', ({ data }) => !data.draft),
+      getCollection('acquario', ({ data }) => !data.draft),
+      getCollection('progetti', ({ data }) => !data.draft),
+      getCollection('pensieri', ({ data }) => !data.draft),
+      getCollection('arte', ({ data }) => !data.draft),
     ]);
 
   const items: UpdateItem[] = [];

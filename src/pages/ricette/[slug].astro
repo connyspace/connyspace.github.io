@@ -4,7 +4,7 @@ import FanzineLayout from '../../layouts/FanzineLayout.astro';
 import ReadStamp from '../../components/ReadStamp.astro';
 
 export async function getStaticPaths() {
-  const ricette = await getCollection('ricette');
+  const ricette = await getCollection('ricette', ({ data }) => !data.draft);
   return ricette.map((entry) => ({
     params: { slug: entry.id },
     props: { entry },

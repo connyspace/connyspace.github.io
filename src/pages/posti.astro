@@ -4,7 +4,7 @@ import 'leaflet/dist/leaflet.css';
 import FanzineLayout from '../layouts/FanzineLayout.astro';
 import PageCharms from '../components/PageCharms.astro';
 
-const rawPlaces = (await getCollection('posti')).sort(
+const rawPlaces = (await getCollection('posti', ({ data }) => !data.draft)).sort(
   (a, b) => a.data.order - b.data.order
 );
 
