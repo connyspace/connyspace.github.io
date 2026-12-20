@@ -158,13 +158,22 @@ const displayTitle = title.trim() || 'In cuffia questo mese';
     <div class="cassette-window">
       {
         media.embedUrl ? (
-          <div class="cassette-embed-wrap">
+          <div class="cassette-embed-wrap" data-cassette-gate-wrap>
+            <div class="cassette-consent-gate" data-cassette-consent-gate>
+              <p class="cassette-gate-text">
+                Player <strong>{media.platform}</strong> in pausa per la tua privacy (può impostare cookie di terze parti).
+              </p>
+              <button type="button" class="btn-editorial cassette-gate-btn" data-cassette-accept>
+                ATTIVA PLAYER {media.platform.toUpperCase()} ✦
+              </button>
+            </div>
             <iframe
-              src={media.embedUrl}
+              data-embed-src={media.embedUrl}
               height={media.height}
               loading="lazy"
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
               title={`Playlist: ${displayTitle}`}
+              hidden
             />
             <a
               href={media.originalUrl || media.embedUrl}
@@ -369,4 +378,90 @@ const displayTitle = title.trim() || 'In cuffia questo mese';
     background: rgba(31, 26, 22, 0.55);
     border-color: rgba(242, 232, 216, 0.22);
   }
+
+  .cassette-consent-gate {
+    padding: 0.75rem 0.65rem;
+    border: 1px dashed var(--hairline);
+    background: var(--surface-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    text-align: center;
+  }
+
+  .cassette-consent-gate[hidden],
+  .cassette-embed-wrap iframe[hidden] {
+    display: none;
+  }
+
+  .cassette-gate-text {
+    margin: 0;
+    font-size: 0.72rem;
+    line-height: 1.45;
+    color: var(--ink-muted);
+  }
+
+  .cassette-gate-btn {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.11em;
+  }
 </style>
+
+<script is:inline>
+  (() => {
+    function syncCassetteEmbeds(explicitLevel) {
+      const level =
+        explicitLevel !== undefined
+          ? explicitLevel
+          : typeof window.__connyGetCookieConsent === 'function'
+            ? window.__connyGetCookieConsent()
+            : null;
+      const allowExternal = level === 'all';
+
+      document.querySelectorAll('[data-cassette-gate-wrap]').forEach((wrap) => {
+        const iframe = wrap.querySelector('iframe[data-embed-src]');
+        const gate = wrap.querySelector('[data-cassette-consent-gate]');
+        const acceptBtn = wrap.querySelector('[data-cassette-accept]');
+        if (!iframe || !gate) return;
+
+        if (acceptBtn && acceptBtn.getAttribute('data-bound') !== '1') {
+          acceptBtn.setAttribute('data-bound', '1');
+          acceptBtn.addEventListener('click', () => {
+            if (typeof window.__connySetCookieConsent === 'function') {
+              window.__connySetCookieConsent('all');
+            }
+            const banner = document.getElementById('cookie-banner');
+            if (banner) banner.setAttribute('hidden', '');
+          });
+        }
+
+        if (allowExternal) {
+          const embedSrc = iframe.getAttribute('data-embed-src') || '';
+          if (embedSrc && iframe.getAttribute('src') !== embedSrc) {
+            iframe.setAttribute('src', embedSrc);
+          }
+          iframe.removeAttribute('hidden');
+          gate.setAttribute('hidden', '');
+        } else {
+          if (iframe.hasAttribute('src')) {
+            iframe.removeAttribute('src');
+          }
+          iframe.setAttribute('hidden', '');
+          gate.removeAttribute('hidden');
+        }
+      });
+    }
+
+    if (!window.__cassetteConsentInit) {
+      window.__cassetteConsentInit = true;
+      document.addEventListener('astro:page-load', () => syncCassetteEmbeds());
+      window.addEventListener('conny:consent-changed', (e) => {
+        const lvl = e && e.detail ? e.detail.level : null;
+        syncCassetteEmbeds(lvl);
+      });
+    }
+    syncCassetteEmbeds();
+  })();
+</script>

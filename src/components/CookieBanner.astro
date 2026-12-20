@@ -1,0 +1,265 @@
+---
+---
+
+<aside
+  class="cookie-banner"
+  id="cookie-banner"
+  role="dialog"
+  aria-live="polite"
+  aria-label="Preferenze cookie e privacy"
+  hidden
+>
+  <div class="cookie-banner-top">
+    <span class="micro-label cookie-kicker">COOKIE &amp; PRIVACY • CONNY.SPACE</span>
+    <button
+      type="button"
+      class="cookie-close-btn"
+      data-cookie-action="essential"
+      aria-label="Chiudi e continua solo con i cookie tecnici"
+      title="Continua solo con i cookie tecnici"
+    >
+      ✕
+    </button>
+  </div>
+
+  <p class="cookie-copy">
+    Questo sito non usa cookie pubblicitari né tracciamento. Salviamo solo preferenze tecniche locali (tema sera, timbri) e carichiamo eventuali player esterni (Spotify, YouTube, Apple Music) solo con il tuo consenso.
+    <a href="/privacy" class="cookie-policy-link">Informativa Privacy &amp; Cookie</a>
+  </p>
+
+  <div class="cookie-actions">
+    <button
+      type="button"
+      class="btn-editorial cookie-btn"
+      data-cookie-action="essential"
+    >
+      SOLO TECNICI
+    </button>
+    <button
+      type="button"
+      class="btn-editorial cookie-btn"
+      data-cookie-action="all"
+    >
+      ACCETTA TUTTI
+    </button>
+  </div>
+</aside>
+
+<script is:inline>
+  (() => {
+    const CONSENT_KEY = 'conny_cookie_consent';
+    const CONSENT_TTL_MS = 180 * 24 * 60 * 60 * 1000; // 180 giorni (linee guida Garante)
+
+    function readConsent() {
+      try {
+        const raw = localStorage.getItem(CONSENT_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || (parsed.level !== 'essential' && parsed.level !== 'all')) return null;
+        if (typeof parsed.updatedAt !== 'number' || Date.now() - parsed.updatedAt > CONSENT_TTL_MS) {
+          return null;
+        }
+        return parsed.level;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveConsent(level) {
+      try {
+        localStorage.setItem(
+          CONSENT_KEY,
+          JSON.stringify({ level, updatedAt: Date.now() })
+        );
+      } catch {
+        // Ignore storage errors
+      }
+      updateConsentStatusLabels(level);
+      window.dispatchEvent(new CustomEvent('conny:consent-changed', { detail: { level } }));
+    }
+
+    function updateConsentStatusLabels(explicitLevel) {
+      const level = explicitLevel !== undefined ? explicitLevel : readConsent();
+      const text =
+        level === 'all'
+          ? 'Tutti i servizi esterni attivi'
+          : level === 'essential'
+            ? 'Solo preferenze tecniche'
+            : 'Non ancora impostato';
+      document.querySelectorAll('[data-cookie-status-label]').forEach((el) => {
+        el.textContent = text;
+      });
+    }
+
+    function showBanner() {
+      const banner = document.getElementById('cookie-banner');
+      if (!banner) return;
+      banner.removeAttribute('hidden');
+    }
+
+    function hideBanner() {
+      const banner = document.getElementById('cookie-banner');
+      if (!banner) return;
+      banner.setAttribute('hidden', '');
+    }
+
+    window.__connyGetCookieConsent = readConsent;
+    window.__connySetCookieConsent = saveConsent;
+    window.__connyOpenCookieBanner = showBanner;
+
+    function initCookieBanner() {
+      const banner = document.getElementById('cookie-banner');
+      if (banner && banner.getAttribute('data-bound') !== '1') {
+        banner.setAttribute('data-bound', '1');
+        banner.querySelectorAll('[data-cookie-action]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const action = btn.getAttribute('data-cookie-action') === 'all' ? 'all' : 'essential';
+            saveConsent(action);
+            hideBanner();
+          });
+        });
+      }
+
+      document.querySelectorAll('[data-open-cookie-banner]').forEach((trigger) => {
+        if (trigger.getAttribute('data-cookie-open-bound') === '1') return;
+        trigger.setAttribute('data-cookie-open-bound', '1');
+        trigger.addEventListener('click', (e) => {
+          e.preventDefault();
+          showBanner();
+        });
+      });
+
+      const current = readConsent();
+      updateConsentStatusLabels(current);
+      if (banner) {
+        if (current) {
+          hideBanner();
+        } else {
+          showBanner();
+        }
+      }
+    }
+
+    if (!window.__cookieBannerInit) {
+      window.__cookieBannerInit = true;
+      document.addEventListener('astro:page-load', initCookieBanner);
+      window.addEventListener('conny:consent-changed', (e) => {
+        const lvl = e && e.detail ? e.detail.level : readConsent();
+        updateConsentStatusLabels(lvl);
+      });
+    }
+    initCookieBanner();
+  })();
+</script>
+
+<style>
+  .cookie-banner {
+    position: fixed;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(560px, calc(100vw - 1.5rem));
+    max-width: calc(100vw - 1.5rem);
+    z-index: 250;
+    background: var(--sheet-cream);
+    color: var(--ink);
+    padding: 1rem 1.2rem 1.05rem;
+    border-top: 3px solid var(--berry);
+    box-shadow: var(--shadow-lift);
+    outline: 1px solid var(--hairline);
+    outline-offset: -6px;
+    animation: cookieSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cookie-banner[hidden] {
+    display: none;
+  }
+
+  @keyframes cookieSlideUp {
+    from {
+      opacity: 0;
+      transform: translate(-50%, 14px);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+
+  .cookie-banner-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .cookie-kicker {
+    color: var(--berry);
+    font-size: 0.58rem;
+    letter-spacing: 0.13em;
+  }
+
+  .cookie-close-btn {
+    background: none;
+    border: none;
+    padding: 0.15rem 0.35rem;
+    font-size: 0.85rem;
+    line-height: 1;
+    color: var(--ink-muted);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .cookie-close-btn:hover {
+    color: var(--ink);
+  }
+
+  .cookie-copy {
+    margin: 0 0 0.85rem;
+    font-size: 0.81rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+
+  .cookie-policy-link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    font-weight: 500;
+  }
+
+  .cookie-policy-link:hover {
+    color: var(--berry);
+  }
+
+  .cookie-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+  }
+
+  .cookie-btn {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.13em;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 420px) {
+    .cookie-banner {
+      padding: 0.9rem 0.95rem 0.95rem;
+    }
+    .cookie-actions {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cookie-banner {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,211 @@
+---
+import FanzineLayout from '../layouts/FanzineLayout.astro';
+import site from '../data/site.json';
+---
+
+<FanzineLayout
+  title="Privacy & Cookie Policy — Conny Space"
+  description="Informativa trasparente su dati tecnici locali, statistiche senza cookie e servizi esterni utilizzati su Conny.space."
+>
+  <section class="container privacy-wrap">
+    <div class="privacy-folder">
+      <article class="privacy-sheet binder-holes">
+        <span class="micro-label">TRASPARENZA • GDPR &amp; LINEE GUIDA GARANTE</span>
+        <h1 class="font-serif privacy-title">Privacy &amp; Cookie Policy</h1>
+        <p class="privacy-updated micro-label">ULTIMO AGGIORNAMENTO • DICEMBRE 2026</p>
+
+        <div class="privacy-status-card">
+          <div class="privacy-status-copy">
+            <span class="micro-label">LA TUA SCELTA ATTUALE</span>
+            <p class="privacy-status-value" data-cookie-status-label>Non ancora impostato</p>
+          </div>
+          <button type="button" class="btn-editorial" data-open-cookie-banner>
+            MODIFICA PREFERENZE COOKIE
+          </button>
+        </div>
+
+        <div class="editorial-prose privacy-prose">
+          <h2>1. Titolare e natura del sito</h2>
+          <p>
+            <strong>Conny.space</strong> è un blog/fanzine personale e non commerciale curato da <strong>{site.name}</strong>.
+            Questo sito <strong>non mostra pubblicità</strong>, non vende dati a terzi e non utilizza cookie di profilazione o marketing.
+            Per qualsiasi richiesta relativa ai tuoi dati puoi scrivere a
+            <a href={`mailto:${site.email}`}>{site.email}</a>.
+          </p>
+
+          <h2>2. Dati tecnici locali nel browser</h2>
+          <p>
+            Al posto di cookie di tracciamento, il sito utilizza esclusivamente la memoria locale del tuo browser
+            (<code>localStorage</code> e <code>sessionStorage</code>) per funzioni tecniche essenziali e comodità di lettura.
+            Questi dati restano sul tuo dispositivo e non vengono inviati a server pubblicitari:
+          </p>
+          <ul>
+            <li><code>conny_theme</code> — ricorda se hai scelto la luce del giorno o la modalità <em>Lampada da scrivania</em>.</li>
+            <li><code>conny_cookie_consent</code> — memorizza la tua preferenza privacy per 180 giorni.</li>
+            <li><code>conny_letter_seen_v3</code> — ricorda quali novità nella busta in Home hai già aperto.</li>
+            <li><code>conny_read_stamps</code> — ricorda i post su cui hai apposto il timbro <em>«Letto &amp; Amato»</em>.</li>
+            <li><code>conny_local_visits</code> / <code>conny_visit_counted</code> — gestione tecnica di riserva del contatore visite in caso di blocco offline.</li>
+          </ul>
+
+          <h2>3. Statistiche aggregate senza cookie (GoatCounter)</h2>
+          <p>
+            Per capire in forma anonima e aggregata quante persone visitano la fanzine usiamo
+            <strong>GoatCounter</strong>, un servizio open-source orientato alla privacy che
+            <strong>non imposta cookie</strong>, non memorizza indirizzi IP in chiaro e non segue i visitatori tra siti diversi.
+          </p>
+
+          <h2>4. Servizi esterni e terze parti</h2>
+          <ul>
+            <li>
+              <strong>Player musicali (Spotify, YouTube, Apple Music)</strong> — nella sezione <em>Chi sono</em>, eventuali
+              embed esterni vengono <strong>bloccati preventivamente</strong> e caricati solo se scegli
+              <em>«Accetta tutti»</em> dal banner o clicchi direttamente su <em>«Attiva player»</em> nella cassettina.
+              Una volta attivati, tali servizi possono impostare propri cookie secondo le rispettive policy.
+            </li>
+            <li>
+              <strong>Cartoline dai visitatori (Web3Forms)</strong> — solo se invii volontariamente un saluto dal modulo
+              in Home, i dati inseriti (firma, città facoltativa, messaggio e scelte estetiche) vengono inoltrati alla casella
+              email di Conny tramite Web3Forms per moderazione manuale. Non è richiesta registrazione.
+            </li>
+            <li>
+              <strong>Mappa interattiva (OpenStreetMap)</strong> — aprendo la pagina <em>Posti del cuore</em> (<code>/posti/</code>),
+              i tasselli stradali vengono caricati dai server di OpenStreetMap (che ricevono l'indirizzo IP tecnico necessario per inviare l'immagine della mappa).
+            </li>
+            <li>
+              <strong>Font e Hosting (Google Fonts e GitHub Pages)</strong> — il sito è ospitato gratuitamente su GitHub Pages
+              e carica i caratteri tipografici da Google Fonts. Come per ogni sito web, il server di hosting può trattare temporaneamente
+              log tecnici di connessione (es. indirizzo IP) per ragioni di sicurezza e funzionamento.
+            </li>
+          </ul>
+
+          <h2>5. Come modificare o revocare il consenso</h2>
+          <p>
+            Puoi cambiare idea in qualsiasi momento cliccando su <strong>«Preferenze Cookie»</strong> nel footer di ogni pagina
+            oppure usando il pulsante in cima a questa pagina. Scegliendo <em>«Solo tecnici»</em>, eventuali player musicali esterni
+            vengono immediatamente disattivati e scaricati dalla pagina.
+          </p>
+
+          <h2>6. I tuoi diritti (GDPR artt. 15–22)</h2>
+          <p>
+            Se hai lasciato una cartolina sul guestbook o hai scritto via email, puoi chiedere in qualsiasi momento l'accesso,
+            la modifica o la cancellazione dei tuoi contenuti scrivendo a
+            <a href={`mailto:${site.email}`}>{site.email}</a>.
+          </p>
+        </div>
+
+        <footer class="privacy-foot">
+          <a href="/" class="btn-editorial">← TORNA ALLA HOME</a>
+          <span class="font-script privacy-sign">{site.name}</span>
+        </footer>
+      </article>
+    </div>
+  </section>
+</FanzineLayout>
+
+<style>
+  .privacy-wrap {
+    padding-top: 2.3rem;
+    max-width: 860px;
+  }
+
+  .privacy-folder {
+    background: var(--folder-pink);
+    padding: 1.25rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-paper);
+  }
+
+  .privacy-sheet {
+    background: var(--sheet-cream);
+    padding: clamp(1.6rem, 4vw, 2.8rem) clamp(1.4rem, 4vw, 2.8rem) clamp(1.7rem, 4vw, 2.5rem) 3.1rem;
+    box-shadow: var(--shadow-paper);
+    --hole-bg: var(--folder-pink);
+  }
+
+  .privacy-title {
+    margin: 0.35rem 0 0.25rem;
+    font-size: clamp(2.1rem, 4.6vw, 3.1rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.06;
+  }
+
+  .privacy-updated {
+    margin: 0 0 1.45rem;
+  }
+
+  .privacy-status-card {
+    background: var(--card-blue);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.9rem;
+    box-shadow: var(--shadow-paper);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.2rem;
+  }
+
+  .privacy-status-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .privacy-status-value {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  .privacy-prose {
+    font-size: 1.12rem;
+    line-height: 1.66;
+  }
+
+  .privacy-prose :global(h2) {
+    font-size: 1.55rem;
+    margin: 1.85rem 0 0.6rem;
+    color: var(--ink);
+  }
+
+  .privacy-prose :global(code) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82em;
+    background: var(--surface-soft);
+    border: 1px solid var(--hairline);
+    padding: 0.1em 0.35em;
+    border-radius: 2px;
+    color: var(--ink);
+  }
+
+  .privacy-prose :global(a) {
+    color: var(--berry);
+    text-underline-offset: 2px;
+  }
+
+  .privacy-foot {
+    margin-top: 2.2rem;
+    padding-top: 1.35rem;
+    border-top: 1px dashed var(--hairline);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .privacy-sign {
+    font-size: 2.3rem;
+    color: var(--berry);
+  }
+
+  @media (max-width: 639px) {
+    .privacy-sheet {
+      padding-left: 2.2rem;
+    }
+  }
+</style>
