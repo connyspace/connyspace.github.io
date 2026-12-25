@@ -4,17 +4,14 @@ import SmartPicture from './SmartPicture.astro';
 import site from '../data/site.json';
 ---
 
-<section class="hero-scrapbook">
+<section class="hero-atelier">
   <div class="container hero-stage">
     <DraggableStickers />
 
-    <!-- Borderless Dusty Pink Manila Folder -->
-    <div class="manila-folder">
-      <!-- Realistic folder top tab & cut -->
-      <div class="folder-top-tab" aria-hidden="true"></div>
-
-      <div class="folder-collage">
-        <!-- Peeking Left: Tilted Painting Photo + Pensieri Note -->
+    <!-- Borderless Botanical Eucalyptus Folio -->
+    <div class="atelier-folio">
+      <div class="folio-collage">
+        <!-- Left Cluster: Painting Polaroid + Pensieri Post-it + Cats Dog-Ear Post-it -->
         <div class="left-cluster">
           <a href="/arte" class="tilted-photo" title="Esplora i Dipinti Confusi">
             <SmartPicture
@@ -26,12 +23,12 @@ import site from '../data/site.json';
             />
           </a>
 
-          <a href="/pensieri" class="peeking-pensieri-note" title="Vai ai Pensieri sparsi">
-            <span class="pensieri-kicker">PENSIERI</span>
-            <span class="pensieri-hand font-pencil">appunti sparsi &amp; zibaldone →</span>
+          <a href="/pensieri" class="postit-pensieri" title="Vai ai Pensieri sparsi">
+            <span class="postit-kicker">PENSIERI</span>
+            <span class="postit-hand font-pencil">appunti sparsi &amp; zibaldone →</span>
           </a>
 
-          <a href="/chi-sono#gatti" class="peeking-cats-card" title="Conosci Zelda, Mipha e Phi">
+          <a href="/chi-sono#gatti" class="postit-cats" title="Conosci Zelda, Mipha e Phi">
             <svg
               class="cats-mini-paw"
               viewBox="0 0 24 22"
@@ -53,60 +50,48 @@ import site from '../data/site.json';
           </a>
         </div>
 
-        <!-- Center: Punched Loose-Leaf Sheet with Hairline Printed Table & Pencil Handwriting -->
-        <div class="loose-leaf binder-holes">
-          <h1 class="sheet-heading">
-            WELCOME<br />
-            TO THE WORLD OF
-          </h1>
+        <!-- Center: Soft Ivory Sketchbook Sheet (Open Diary Notes, No Boxed Table) -->
+        <div class="atelier-sheet">
+          <div class="sheet-tape" aria-hidden="true"></div>
 
-          <div class="hairline-form" aria-label={`Scheda personale di ${site.name}`}>
-            <div class="form-cell form-full">
-              <span class="cell-label">NOME</span>
-              <span class="cell-value font-pencil">{site.name}</span>
+          <span class="micro-label sheet-kicker">TACCUINO • CONNY.SPACE</span>
+          <h1 class="sheet-title font-serif">Un pezzetto di {site.name}</h1>
+
+          <dl class="diary-entries" aria-label={`Appunti personali di ${site.name}`}>
+            <div class="diary-row">
+              <dt class="diary-label">STUDI</dt>
+              <dd class="diary-value font-pencil">{site.studies}</dd>
             </div>
 
-            <div class="form-cell form-full">
-              <span class="cell-label">STUDI &amp; FORMAZIONE</span>
-              <span class="cell-value font-pencil">{site.studies}</span>
+            <div class="diary-row">
+              <dt class="diary-label">COSA FACCIO</dt>
+              <dd class="diary-value font-pencil">{site.whatIDo}</dd>
             </div>
 
-            <div class="form-cell form-full">
-              <span class="cell-label">COSA FACCIO</span>
-              <span class="cell-value font-pencil">{site.whatIDo}</span>
+            <div class="diary-row">
+              <dt class="diary-label">ACQUARIO</dt>
+              <dd class="diary-value font-pencil">{site.aquarium}</dd>
             </div>
 
-            <div class="form-split">
-              <div class="form-cell">
-                <span class="cell-label">DOVE SONO</span>
-                <span class="cell-value font-pencil">{site.location}</span>
-              </div>
-              <div class="form-cell">
-                <span class="cell-label">ACQUARIO</span>
-                <span class="cell-value font-pencil">{site.aquarium}</span>
-              </div>
+            <div class="diary-row diary-row-last">
+              <dt class="diary-label">MEZZI CREATIVI</dt>
+              <dd class="diary-value font-pencil">{site.creativeMedium}</dd>
             </div>
+          </dl>
 
-            <div class="form-bottom-row">
-              <div class="form-cell">
-                <span class="cell-label">MEZZI CREATIVI</span>
-                <span class="cell-value font-pencil">{site.creativeMedium}</span>
-              </div>
-              <div class="stamp-cell">
-                <span class="cell-label">TIMBRO POSTALE</span>
-                <img
-                  src="/graphics/stamp-napoli.svg"
-                  alt="Timbro Conny.space Napoli ABANA"
-                  class="ink-stamp"
-                  width="186"
-                  height="156"
-                />
-              </div>
-            </div>
+          <div class="sheet-signoff-row">
+            <p class="sheet-signoff font-pencil">Fai come se fossi a casa tua ✦</p>
+            <img
+              src="/graphics/stamp-napoli.svg"
+              alt="Timbro postale Poste di Conny"
+              class="ink-stamp"
+              width="186"
+              height="156"
+            />
           </div>
         </div>
 
-        <!-- Top-Right Overlapping Paperclipped Polaroid + Peeking Olive/Berry Accents -->
+        <!-- Right Cluster: Portrait Polaroid + Square Aquarium Polaroid + Varied Post-its -->
         <div class="right-cluster">
           <div class="polaroid-clip-wrap">
             <img src="/graphics/paperclip.svg" alt="" class="wire-clip" width="42" height="104" />
@@ -121,21 +106,24 @@ import site from '../data/site.json';
             </a>
           </div>
 
-          <a href="/acquario" class="peeking-berry-strip" title="Vai al Diario dell'Acquario">
-            <span class="strip-label">ACQUARIO</span>
-            <SmartPicture
-              src={site.aquariumHeroImage}
-              alt="Acquario con Betta"
-              loading="eager"
-              sizes="200px"
-            />
+          <a href="/acquario" class="aquarium-polaroid" title="Vai al Diario dell'Acquario">
+            <div class="aquarium-polaroid-frame">
+              <SmartPicture
+                src={site.aquariumHeroImage}
+                alt="Acquario con Betta"
+                loading="eager"
+                sizes="180px"
+              />
+            </div>
+            <span class="aquarium-caption font-pencil">diario acquario</span>
           </a>
 
-          <a href="/progetti" class="peeking-olive-card" title="Progetti Accademici ABANA">
-            <span class="olive-emboss font-serif">ABANA • Progetti</span>
+          <a href="/progetti" class="postit-progetti" title="Progetti & Ricerca Visiva">
+            <span class="postit-progetti-kicker">PROGETTI</span>
+            <span class="postit-progetti-hand font-pencil">dossier &amp; ricerche →</span>
           </a>
 
-          <a href="/ricette" class="peeking-ricette-card" title="Vai alle Ricette Senza Glutine">
+          <a href="/ricette" class="postit-ricette" title="Vai alle Ricette Senza Glutine">
             <img src="/graphics/charm-teacup.svg" alt="" class="ricette-mini-cup" width="110" height="92" />
             <div class="ricette-mini-copy">
               <span class="ricette-mini-label">RICETTE GF</span>
@@ -153,47 +141,37 @@ import site from '../data/site.json';
 </section>
 
 <style>
-  .hero-scrapbook {
-    padding: 2.2rem 0 1.8rem;
+  .hero-atelier {
+    padding: 1.9rem 0 1.6rem;
     position: relative;
   }
 
   .hero-stage {
     position: relative;
-    padding-top: 1.8rem;
+    padding-top: 1.2rem;
   }
 
-  .manila-folder {
+  .atelier-folio {
     position: relative;
     background: var(--folder-pink);
-    border-radius: 16px;
-    padding: 2.1rem 2rem 2.3rem;
+    border-radius: 14px;
+    padding: 2.2rem 2rem 2.3rem;
     box-shadow: var(--shadow-lift);
-    max-width: 980px;
+    max-width: 1000px;
     margin: 0 auto;
   }
 
-  .folder-top-tab {
-    position: absolute;
-    top: -22px;
-    left: 28px;
-    width: 240px;
-    height: 26px;
-    background: var(--folder-pink);
-    border-radius: 12px 12px 0 0;
-  }
-
-  .folder-collage {
+  .folio-collage {
     position: relative;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 1.65rem;
     align-items: center;
   }
 
   @media (min-width: 900px) {
-    .folder-collage {
-      grid-template-columns: 240px 1fr 220px;
+    .folio-collage {
+      grid-template-columns: 230px 1fr 225px;
       gap: 0;
       min-height: 490px;
     }
@@ -202,27 +180,29 @@ import site from '../data/site.json';
   /* Left Cluster */
   .left-cluster {
     position: relative;
-    z-index: 4;
+    z-index: 5;
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 0.85rem;
   }
 
   .tilted-photo {
     display: block;
-    width: 235px;
+    width: 222px;
     background: var(--polaroid-bg);
     padding: 0.45rem;
     box-shadow: var(--shadow-photo);
-    transform: rotate(-4.5deg);
-    transition: transform 0.25s ease;
+    transform: rotate(-3.5deg);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
     position: relative;
-    z-index: 3;
+    z-index: 4;
   }
 
   .tilted-photo:hover {
-    transform: rotate(-1.5deg) scale(1.03);
-    z-index: 15;
+    transform: rotate(-0.8deg) scale(1.03);
+    box-shadow: var(--shadow-lift);
+    z-index: 16;
   }
 
   .tilted-photo img {
@@ -231,75 +211,91 @@ import site from '../data/site.json';
     object-fit: cover;
   }
 
-  .peeking-pensieri-note {
+  /* Post-it 1: Pensieri — Warm butter-cream sticky note with adhesive top band */
+  .postit-pensieri {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.18rem;
-    width: 196px;
-    margin-top: 2.6rem;
-    background: var(--sheet-cream);
-    border-top: 8px solid rgba(227, 155, 176, 0.65);
-    padding: 0.75rem 0.9rem 0.85rem;
-    box-shadow: var(--shadow-paper);
+    gap: 0.14rem;
+    width: 194px;
+    background: linear-gradient(
+      to bottom,
+      rgba(222, 206, 152, 0.42) 0 18px,
+      transparent 18px
+    ), #F7EED0;
+    padding: 0.95rem 0.92rem 0.88rem;
+    box-shadow: 0 10px 20px rgba(36, 28, 22, 0.14), 0 2px 4px rgba(36, 28, 22, 0.06);
     text-decoration: none;
-    transform: rotate(-3.5deg) translate(-4px, 0);
-    position: relative;
+    transform: rotate(-2.4deg) translateX(-4px);
     z-index: 5;
     transition: transform 0.22s ease, box-shadow 0.22s ease;
   }
 
-  .peeking-pensieri-note:hover {
-    transform: rotate(0deg) translate(-4px, -4px) scale(1.04);
+  :global(html[data-theme="lamp"]) .postit-pensieri {
+    background: linear-gradient(
+      to bottom,
+      rgba(217, 182, 122, 0.2) 0 18px,
+      transparent 18px
+    ), #3D3624;
+  }
+
+  .postit-pensieri:hover {
+    transform: rotate(0deg) translateY(-3px) scale(1.03);
     box-shadow: var(--shadow-lift);
     z-index: 16;
   }
 
-  .pensieri-kicker {
+  .postit-kicker {
     font-size: 0.56rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.15em;
     color: var(--berry);
   }
 
-  .pensieri-hand {
+  .postit-hand {
     font-size: 1.38rem;
     line-height: 1.05;
     color: var(--pencil);
   }
 
-  @media (max-width: 899px) {
-    .peeking-pensieri-note {
-      transform: rotate(-2deg);
-      margin-top: 1.6rem;
-    }
-    .peeking-pensieri-note:hover {
-      transform: rotate(0deg) scale(1.03);
-    }
-  }
-
-  .peeking-cats-card {
+  /* Post-it 2: Zelda, Mipha & Phi — Soft blush-mauve note with folded dog-ear corner */
+  .postit-cats {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.58rem;
     width: 196px;
-    margin-top: 1.15rem;
-    background: #FAF0C8;
-    border-left: 4px solid var(--berry);
-    padding: 0.6rem 0.78rem;
+    background: #F0E0E5;
+    padding: 0.7rem 1.15rem 0.72rem 0.82rem;
     box-shadow: var(--shadow-paper);
     text-decoration: none;
-    transform: rotate(2.4deg) translate(2px, 0);
-    position: relative;
+    transform: rotate(2.2deg) translateX(6px);
     z-index: 5;
     transition: transform 0.22s ease, box-shadow 0.22s ease;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
   }
 
-  :global(html[data-theme="lamp"]) .peeking-cats-card {
-    background: #3B3422;
+  .postit-cats::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 14px;
+    height: 14px;
+    background: linear-gradient(135deg, rgba(140, 78, 91, 0.28) 50%, rgba(36, 28, 22, 0.08) 50%);
+    pointer-events: none;
   }
 
-  .peeking-cats-card:hover {
-    transform: rotate(0deg) translate(2px, -4px) scale(1.04);
+  :global(html[data-theme="lamp"]) .postit-cats {
+    background: #3D2E34;
+  }
+
+  :global(html[data-theme="lamp"]) .postit-cats::after {
+    background: linear-gradient(135deg, rgba(223, 155, 167, 0.36) 50%, rgba(0, 0, 0, 0.22) 50%);
+  }
+
+  .postit-cats:hover {
+    transform: rotate(0deg) translateY(-3px) scale(1.03);
     box-shadow: var(--shadow-lift);
     z-index: 16;
   }
@@ -312,7 +308,7 @@ import site from '../data/site.json';
   .cats-mini-copy {
     display: flex;
     flex-direction: column;
-    gap: 0.06rem;
+    gap: 0.04rem;
     min-width: 0;
   }
 
@@ -329,231 +325,323 @@ import site from '../data/site.json';
     color: var(--pencil);
   }
 
-  @media (max-width: 899px) {
-    .peeking-cats-card {
-      margin-top: 1rem;
-      transform: rotate(1.6deg);
-    }
-    .peeking-cats-card:hover {
-      transform: rotate(0deg) scale(1.03);
-    }
-  }
-
-  /* Center Punched Loose-Leaf Sheet */
-  .loose-leaf {
+  /* Center Soft Ivory Sketchbook Sheet */
+  .atelier-sheet {
     position: relative;
-    z-index: 6;
+    z-index: 7;
     background: var(--sheet-cream);
-    padding: 2rem 1.8rem 1.8rem 3.1rem;
+    padding: 2.35rem 2.1rem 1.85rem;
     box-shadow: var(--shadow-lift);
-    transform: rotate(-0.6deg);
+    transform: rotate(0.45deg);
     max-width: 470px;
     width: 100%;
     margin: 0 auto;
-    --hole-bg: var(--folder-pink);
   }
 
-  .sheet-heading {
-    margin: 0 0 1.4rem;
-    font-family: var(--font-sans);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    line-height: 1.35;
+  .sheet-tape {
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1.5deg);
+    width: 82px;
+    height: 21px;
+    background: rgba(211, 203, 227, 0.72);
+    backdrop-filter: blur(2px);
+    box-shadow: 0 2px 6px rgba(36, 28, 22, 0.08);
+    pointer-events: none;
+  }
+
+  :global(html[data-theme="lamp"]) .sheet-tape {
+    background: rgba(124, 112, 152, 0.42);
+  }
+
+  .sheet-kicker {
+    display: block;
+    color: var(--berry);
+    margin-bottom: 0.35rem;
+  }
+
+  .sheet-title {
+    margin: 0 0 1.45rem;
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3.6vw, 2.55rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.02;
     color: var(--ink);
   }
 
-  .hairline-form {
-    border: 1px solid var(--hairline);
+  .diary-entries {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.78rem;
   }
 
-  .form-cell {
-    padding: 0.42rem 0.6rem 0.35rem;
-    border-bottom: 1px solid var(--hairline);
+  .diary-row {
+    padding-bottom: 0.65rem;
+    border-bottom: 1px dotted var(--hairline);
     display: flex;
     flex-direction: column;
     gap: 0.08rem;
   }
 
-  .form-split {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .form-split .form-cell:first-child {
-    border-right: 1px solid var(--hairline);
-  }
-
-  .form-bottom-row {
-    display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
-  }
-
-  .form-bottom-row .form-cell {
+  .diary-row-last {
     border-bottom: none;
-    border-right: 1px solid var(--hairline);
+    padding-bottom: 0.25rem;
   }
 
-  .stamp-cell {
-    padding: 0.35rem 0.5rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .cell-label {
+  .diary-label {
     font-family: var(--font-sans);
-    font-size: 0.52rem;
-    font-weight: 600;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
     color: var(--ink-muted);
   }
 
-  .cell-value {
-    font-size: 1.48rem;
-    line-height: 1.05;
+  .diary-value {
+    margin: 0;
+    font-size: 1.56rem;
+    line-height: 1.08;
     color: var(--pencil);
   }
 
-  .ink-stamp {
-    width: 96px;
-    max-width: 100%;
-    height: auto;
-    transform: rotate(-7deg);
-    margin-top: 0.1rem;
+  .sheet-signoff-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.1rem;
+    padding-top: 0.55rem;
   }
 
-  :global(html[data-theme="lamp"]) .ink-stamp {
-    filter: brightness(0.92) sepia(0.06);
+  .sheet-signoff {
+    margin: 0;
+    font-size: 1.42rem;
+    line-height: 1.1;
+    color: var(--berry);
+  }
+
+  .ink-stamp {
+    width: 102px;
+    height: auto;
+    transform: rotate(5deg);
+    opacity: 0.9;
+    flex-shrink: 0;
   }
 
   /* Right Cluster */
   .right-cluster {
     position: relative;
-    z-index: 8;
+    z-index: 5;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1rem;
+    gap: 0.85rem;
   }
 
   .polaroid-clip-wrap {
     position: relative;
-    transform: rotate(6.5deg);
-    transition: transform 0.25s ease;
-  }
-
-  @media (min-width: 900px) {
-    .polaroid-clip-wrap {
-      transform: rotate(7deg) translate(-34px, -38px);
-    }
-  }
-
-  .polaroid-clip-wrap:hover {
-    transform: rotate(2deg) scale(1.03);
-    z-index: 16;
+    width: 192px;
   }
 
   .wire-clip {
     position: absolute;
-    top: -28px;
+    top: -22px;
     right: 26px;
     width: 28px;
+    height: auto;
     z-index: 12;
     pointer-events: none;
-    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
+    transform: rotate(10deg);
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.2));
   }
 
   .portrait-polaroid {
     display: block;
-    width: 220px;
     background: var(--polaroid-bg);
-    padding: 0.6rem 0.6rem 1.85rem;
+    padding: 0.45rem 0.45rem 1.2rem;
     box-shadow: var(--shadow-photo);
+    transform: rotate(3deg);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    z-index: 4;
+  }
+
+  .portrait-polaroid:hover {
+    transform: rotate(0.5deg) scale(1.03);
+    box-shadow: var(--shadow-lift);
+    z-index: 16;
   }
 
   .portrait-polaroid img {
     width: 100%;
-    aspect-ratio: 4 / 3.7;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  /* Classic Square Aquarium Polaroid */
+  .aquarium-polaroid {
+    display: block;
+    width: 168px;
+    background: var(--polaroid-bg);
+    padding: 0.42rem 0.42rem 1.25rem;
+    box-shadow: var(--shadow-photo);
+    text-decoration: none;
+    transform: rotate(-3.2deg) translateX(6px);
+    position: relative;
+    z-index: 5;
+    transition: transform 0.24s ease, box-shadow 0.24s ease;
+  }
+
+  .aquarium-polaroid:hover {
+    transform: rotate(-0.5deg) translateY(-3px) scale(1.04);
+    box-shadow: var(--shadow-lift);
+    z-index: 16;
+  }
+
+  .aquarium-polaroid-frame {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--paper-cream);
+  }
+
+  .aquarium-polaroid-frame img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
   }
 
-  .peeking-berry-strip {
+  .aquarium-caption {
+    display: block;
+    text-align: center;
+    margin-top: 0.38rem;
+    font-size: 1.26rem;
+    line-height: 1;
+    color: var(--pencil);
+  }
+
+  /* Post-it 3: Progetti — Dusty lavender dot-grid sticky note with washi tape */
+  .postit-progetti {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
-    width: 132px;
-    background: var(--paper-ivory);
-    padding: 0.45rem;
-    box-shadow: var(--shadow-paper);
-    text-decoration: none;
-    transform: rotate(-3deg);
-    transition: transform 0.2s ease;
-  }
-
-  .peeking-berry-strip:hover {
-    transform: rotate(0deg) scale(1.04);
-  }
-
-  .strip-label {
-    font-size: 0.56rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--berry);
-  }
-
-  .peeking-berry-strip img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-  }
-
-  .peeking-olive-card {
-    display: block;
-    width: 156px;
-    background: var(--olive-card);
-    color: rgba(250, 247, 240, 0.88);
-    padding: 1.05rem 0.9rem;
-    text-decoration: none;
-    box-shadow: var(--shadow-paper);
-    transform: rotate(-3.5deg);
-    transition: transform 0.2s ease;
-  }
-
-  .peeking-olive-card:hover {
-    transform: rotate(0deg) translateY(-2px);
-  }
-
-  .olive-emboss {
-    font-size: 0.95rem;
-    font-style: italic;
-    letter-spacing: 0.04em;
-  }
-
-  .peeking-ricette-card {
-    display: flex;
     align-items: center;
-    gap: 0.55rem;
-    width: 184px;
-    margin-top: 0.35rem;
-    background: var(--sheet-cream);
-    border-left: 4px solid var(--sage-card);
-    padding: 0.55rem 0.7rem;
-    text-decoration: none;
+    justify-content: center;
+    text-align: center;
+    gap: 0.14rem;
+    width: 162px;
+    padding: 0.95rem 0.82rem 0.82rem;
+    background-color: #DFD9EE;
+    background-image: radial-gradient(rgba(60, 50, 90, 0.14) 1px, transparent 1px);
+    background-size: 12px 12px;
     box-shadow: var(--shadow-paper);
-    transform: rotate(2.5deg);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    text-decoration: none;
+    transform: rotate(2.5deg) translateX(-4px);
+    z-index: 5;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
   }
 
-  .peeking-ricette-card:hover {
+  .postit-progetti::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    width: 54px;
+    height: 15px;
+    background: rgba(250, 246, 236, 0.72);
+    backdrop-filter: blur(2px);
+    box-shadow: 0 2px 5px rgba(36, 28, 22, 0.1);
+    pointer-events: none;
+  }
+
+  :global(html[data-theme="lamp"]) .postit-progetti {
+    background-color: #342F44;
+    background-image: radial-gradient(rgba(242, 233, 219, 0.12) 1px, transparent 1px);
+  }
+
+  :global(html[data-theme="lamp"]) .postit-progetti::before {
+    background: rgba(217, 182, 122, 0.34);
+  }
+
+  .postit-progetti:hover {
     transform: rotate(0deg) translateY(-3px) scale(1.03);
     box-shadow: var(--shadow-lift);
+    z-index: 16;
+  }
+
+  .postit-progetti-kicker {
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--ink-muted);
+  }
+
+  .postit-progetti-hand {
+    font-size: 1.32rem;
+    line-height: 1.05;
+    color: var(--pencil);
+  }
+
+  /* Post-it 4: Ricette GF — Soft sage-mint ruled slip with brass pinhead dot */
+  .postit-ricette {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.48rem;
+    width: 192px;
+    padding: 0.72rem 0.78rem 0.6rem;
+    background-color: #DCE8DF;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 17px,
+      rgba(56, 78, 64, 0.12) 17px,
+      rgba(56, 78, 64, 0.12) 18px
+    );
+    box-shadow: var(--shadow-paper);
+    text-decoration: none;
+    transform: rotate(-1.8deg) translateX(4px);
+    z-index: 5;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .postit-ricette::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #E8CFA3 0%, #A6824B 68%, #6D5229 100%);
+    box-shadow: 0 2px 3px rgba(36, 28, 22, 0.28);
+    pointer-events: none;
+  }
+
+  :global(html[data-theme="lamp"]) .postit-ricette {
+    background-color: #283930;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 17px,
+      rgba(242, 233, 219, 0.08) 17px,
+      rgba(242, 233, 219, 0.08) 18px
+    );
+  }
+
+  .postit-ricette:hover {
+    transform: rotate(0deg) translateY(-3px) scale(1.03);
+    box-shadow: var(--shadow-lift);
+    z-index: 16;
   }
 
   .ricette-mini-cup {
-    width: 38px;
+    width: 34px;
     height: auto;
     flex-shrink: 0;
   }
@@ -561,35 +649,49 @@ import site from '../data/site.json';
   .ricette-mini-copy {
     display: flex;
     flex-direction: column;
-    gap: 0.05rem;
+    gap: 0.02rem;
   }
 
   .ricette-mini-label {
     font-size: 0.54rem;
     font-weight: 700;
     letter-spacing: 0.14em;
-    color: var(--berry);
+    color: var(--olive);
+  }
+
+  :global(html[data-theme="lamp"]) .ricette-mini-label {
+    color: var(--brass-soft);
   }
 
   .ricette-mini-hand {
-    font-size: 1.25rem;
-    line-height: 1;
+    font-size: 1.24rem;
+    line-height: 1.02;
     color: var(--pencil);
   }
 
-  .desk-hint {
-    text-align: center;
-    margin: 1.1rem 0 0;
-    font-size: 1.3rem;
-    color: var(--ink-muted);
+  @media (max-width: 899px) {
+    .atelier-folio {
+      padding: 1.75rem 1.2rem 1.9rem;
+    }
+    .atelier-sheet {
+      padding: 1.85rem 1.35rem 1.5rem;
+      transform: none;
+    }
+    .tilted-photo,
+    .portrait-polaroid,
+    .aquarium-polaroid,
+    .postit-pensieri,
+    .postit-cats,
+    .postit-progetti,
+    .postit-ricette {
+      transform: rotate(0deg);
+    }
   }
 
-  @media (max-width: 600px) {
-    .manila-folder {
-      padding: 1.1rem;
-    }
-    .loose-leaf {
-      padding: 1.35rem 1rem 1.25rem 2.2rem;
-    }
+  .desk-hint {
+    margin: 1.3rem 0 0;
+    text-align: center;
+    font-size: 1.28rem;
+    color: var(--ink-muted);
   }
 </style>

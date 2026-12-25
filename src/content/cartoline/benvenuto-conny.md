@@ -1,6 +1,6 @@
 ---
 author: "Conny"
-city: "Napoli"
+city: ""
 date: 2026-12-09
 color: "crema"
 stamp: "tazzina"

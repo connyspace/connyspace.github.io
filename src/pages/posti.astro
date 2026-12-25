@@ -82,7 +82,7 @@ const places = rawPlaces.map((entry, idx) => {
     id: entry.id,
     title: entry.data.title,
     neighborhood: entry.data.neighborhood,
-    city: entry.data.city || 'Napoli',
+    city: entry.data.city || '',
     category,
     pinIcon,
     photo: entry.data.photo || '',
@@ -108,13 +108,13 @@ const pinCountLabel =
 <FanzineLayout
   activeNav="posti"
   title="Posti del cuore — Mappa & Cartoline | Conny Space"
-  description="La mappa personale di Conny tra vicoli, negozi di belle arti, caffè letterari e angoli senza glutine tra Napoli e dintorni."
+  description="La mappa personale di Conny tra vicoli, negozi di belle arti, caffè letterari e angoli senza glutine."
 >
   <section class="container posti-header" style="position: relative;">
     <PageCharms theme="posti" />
     <div class="posti-hero-folder">
       <div class="posti-hero-sheet binder-holes">
-        <span class="micro-label">ATLANTE PERSONALE • NAPOLI &amp; DINTORNI</span>
+        <span class="micro-label">ATLANTE PERSONALE • POSTI DEL CUORE</span>
         <h1 class="font-serif posti-title">Posti del cuore</h1>
         <p class="posti-lead">
           Piccole cartoline e coordinate dei posti che mi ispirano davvero: vicoli dove camminare senza meta, negozi di belle arti, caffè per disegnare e angoli buoni senza glutine.
@@ -146,7 +146,7 @@ const pinCountLabel =
     <div class="posti-map-frame" id="posti-map-wrap">
       <div class="posti-map-bar">
         <div class="posti-map-meta">
-          <span class="micro-label">NAPOLI • MAPPA INTERATTIVA</span>
+          <span class="micro-label">MAPPA INTERATTIVA • POSTI DEL CUORE</span>
           <span class="paper-badge" id="posti-map-count">{pinCountLabel}</span>
         </div>
         <button type="button" class="btn-editorial posti-recenter-btn" id="posti-recenter">

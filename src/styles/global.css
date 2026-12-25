@@ -1,43 +1,45 @@
 :root {
   color-scheme: light;
 
-  /* Tactile Scrapbook Palette */
-  --paper-cream: #F1EDE0;
-  --sheet-cream: #F7F2E8;
-  --paper-ivory: #FAF7F0;
+  /* Taccuino Botanico & Atelier Palette */
+  --paper-cream: #F4EFE4;
+  --sheet-cream: #FAF6EC;
+  --paper-ivory: #FFFDF8;
   --polaroid-bg: #FFFFFF;
-  --olive: #78833D;
-  --olive-deep: #5C652D;
-  --olive-card: #868E35;
-  --folder-pink: #E39BB0;
-  --berry: #AA5873;
-  --card-blue: #C4D9EC;
-  --sage-card: #A1B19B;
-  --vellum-pink: rgba(232, 165, 186, 0.52);
+  --olive: #384E40;
+  --olive-deep: #283A2F;
+  --olive-card: #466050;
+  --folder-pink: #C2D1C6;
+  --berry: #8C4E5B;
+  --card-blue: #D3CBE3;
+  --sage-card: #B7CBBF;
+  --brass: #A6824B;
+  --brass-soft: #E8CFA3;
+  --vellum-pink: rgba(211, 203, 227, 0.5);
 
   /* Ink & Pencil */
-  --ink: #231F1D;
-  --ink-muted: #5A534D;
-  --pencil: #3E3934;
-  --stamp-blue: #2F55A4;
-  --hairline: rgba(35, 31, 29, 0.24);
+  --ink: #25201D;
+  --ink-muted: #5C544E;
+  --pencil: #3F3833;
+  --stamp-blue: #3C5A78;
+  --hairline: rgba(37, 32, 29, 0.22);
 
-  /* Semantic Surface & Accent Tokens */
-  --header-bg: rgba(241, 237, 224, 0.92);
-  --header-border: rgba(35, 31, 29, 0.08);
-  --surface-soft: rgba(250, 247, 240, 0.72);
-  --btn-bg: rgba(250, 247, 240, 0.78);
-  --btn-border: rgba(35, 31, 29, 0.38);
-  --btn-outline: rgba(35, 31, 29, 0.18);
-  --badge-bg: rgba(255, 255, 255, 0.68);
-  --footer-ink: #FAF7F0;
-  --watermark-ink: rgba(35, 31, 29, 0.12);
-  --rule-line: rgba(47, 85, 164, 0.14);
-  --grid-line: rgba(120, 131, 61, 0.1);
-  --quote-bg: rgba(196, 217, 236, 0.32);
+  /* Surfaces */
+  --header-bg: rgba(244, 239, 228, 0.92);
+  --header-border: rgba(37, 32, 29, 0.08);
+  --surface-soft: rgba(250, 246, 236, 0.76);
+  --btn-bg: rgba(250, 246, 236, 0.82);
+  --btn-border: rgba(37, 32, 29, 0.36);
+  --btn-outline: rgba(37, 32, 29, 0.16);
+  --badge-bg: rgba(255, 253, 248, 0.72);
+  --footer-ink: #FAF6EC;
+  --watermark-ink: rgba(37, 32, 29, 0.09);
+  --rule-line: rgba(60, 90, 120, 0.13);
+  --grid-line: rgba(56, 78, 64, 0.09);
+  --quote-bg: rgba(211, 203, 227, 0.34);
 
   /* Typography */
-  --font-script: 'Pinyon Script', cursive;
+  --font-script: 'Alex Brush', cursive;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-pencil: 'Reenie Beanie', 'Caveat', cursive;
   --font-hand: 'Caveat', cursive;
@@ -51,38 +53,40 @@
   --max-w: 1180px;
 }
 
-/* Modalita Lampada da Scrivania (Warm Sepia / Tungsten Night) */
+/* Modalita Lampada da Scrivania (Warm Sepia & Deep Forest Night) */
 html[data-theme="lamp"] {
   color-scheme: dark;
-  --paper-cream: #1F1A16;
-  --sheet-cream: #2A231E;
-  --paper-ivory: #342B24;
-  --polaroid-bg: #362D26;
-  --olive: #2D331E;
-  --olive-deep: #1D2213;
-  --olive-card: #3D4526;
-  --folder-pink: #6A3D4D;
-  --berry: #E395AD;
-  --card-blue: #293A4A;
-  --sage-card: #2D3C30;
-  --vellum-pink: rgba(138, 76, 98, 0.42);
-  --ink: #F2E8D8;
-  --ink-muted: #C4B6A3;
-  --pencil: #DFCEB8;
-  --stamp-blue: #9AB7E4;
-  --hairline: rgba(242, 232, 216, 0.22);
-  --header-bg: rgba(31, 26, 22, 0.92);
-  --header-border: rgba(242, 232, 216, 0.1);
-  --surface-soft: rgba(52, 43, 36, 0.72);
-  --btn-bg: rgba(52, 43, 36, 0.86);
-  --btn-border: rgba(242, 232, 216, 0.34);
-  --btn-outline: rgba(242, 232, 216, 0.16);
-  --badge-bg: rgba(52, 43, 36, 0.85);
-  --footer-ink: #F2E8D8;
-  --watermark-ink: rgba(242, 232, 216, 0.08);
-  --rule-line: rgba(242, 232, 216, 0.11);
-  --grid-line: rgba(242, 232, 216, 0.08);
-  --quote-bg: rgba(41, 58, 74, 0.55);
+  --paper-cream: #1E1A17;
+  --sheet-cream: #28231E;
+  --paper-ivory: #322B25;
+  --polaroid-bg: #362E28;
+  --olive: #202D25;
+  --olive-deep: #151E18;
+  --olive-card: #2B3B31;
+  --folder-pink: #324239;
+  --berry: #DF9BA7;
+  --card-blue: #363046;
+  --sage-card: #283A33;
+  --brass: #D9B67A;
+  --brass-soft: #E8CFA3;
+  --vellum-pink: rgba(124, 112, 152, 0.36);
+  --ink: #F2E9DB;
+  --ink-muted: #C4B7A5;
+  --pencil: #DFD0BC;
+  --stamp-blue: #9EBBD6;
+  --hairline: rgba(242, 233, 219, 0.22);
+  --header-bg: rgba(30, 26, 23, 0.92);
+  --header-border: rgba(242, 233, 219, 0.1);
+  --surface-soft: rgba(50, 43, 37, 0.76);
+  --btn-bg: rgba(50, 43, 37, 0.88);
+  --btn-border: rgba(242, 233, 219, 0.34);
+  --btn-outline: rgba(242, 233, 219, 0.16);
+  --badge-bg: rgba(50, 43, 37, 0.85);
+  --footer-ink: #F2E9DB;
+  --watermark-ink: rgba(242, 233, 219, 0.08);
+  --rule-line: rgba(242, 233, 219, 0.11);
+  --grid-line: rgba(242, 233, 219, 0.08);
+  --quote-bg: rgba(54, 48, 70, 0.45);
   --shadow-paper: 0 12px 30px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.28);
   --shadow-lift: 0 20px 44px rgba(0, 0, 0, 0.55), 0 6px 14px rgba(0, 0, 0, 0.34);
   --shadow-photo: 0 14px 28px rgba(0, 0, 0, 0.5), 0 3px 8px rgba(0, 0, 0, 0.32);

@@ -13,18 +13,15 @@ interface Props {
 
 const {
   title = 'Conny Space — Archivio & Fanzine Personale',
-  description = 'Lo spazio creativo di Conny: dipinti confusi, sketch, recensioni, diario dell\'acquario, progetti accademici e pensieri liberi da Napoli.',
+  description = 'Lo spazio creativo di Conny: dipinti confusi, sketch, recensioni, diario dell\'acquario, progetti accademici e pensieri liberi.',
   activeNav = 'home',
 } = Astro.props;
 
-const leftNav = [
+const navItems = [
   { id: 'home', label: 'HOME', href: '/' },
   { id: 'arte', label: 'ARTE', href: '/arte' },
   { id: 'recensioni', label: 'RECENSIONI', href: '/recensioni' },
   { id: 'acquario', label: 'ACQUARIO', href: '/acquario' },
-] as const;
-
-const rightNav = [
   { id: 'ricette', label: 'RICETTE', href: '/ricette' },
   { id: 'progetti', label: 'PROGETTI', href: '/progetti' },
   { id: 'pensieri', label: 'PENSIERI', href: '/pensieri' },
@@ -58,7 +55,7 @@ const catsSecret =
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Reenie+Beanie&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Reenie+Beanie&display=swap"
     />
     <script is:inline>
       (function () {
@@ -90,29 +87,20 @@ const catsSecret =
   </head>
   <body>
     <a href="#main-content" class="skip-link">Salta al contenuto principale</a>
-    <!-- Symmetrical Delicate Editorial Header -->
+    <!-- Delicate 2-Tier Botanical Editorial Header -->
     <header class="site-header">
-      <div class="container header-grid">
-        <nav class="nav-group nav-left" aria-label="Menu sinistro">
-          {
-            leftNav.map((item) => (
-              <a
-                href={item.href}
-                class:list={['nav-link', { 'is-active': activeNav === item.id }]}
-              >
-                {item.label}
-              </a>
-            ))
-          }
-        </nav>
+      <div class="container header-stack">
+        <div class="masthead-row">
+          <span class="masthead-rule" aria-hidden="true"></span>
+          <a href="/" class="brand-masthead" aria-label="Conny Space Home">
+            <span class="brand-script font-script">Conny Space</span>
+          </a>
+          <span class="masthead-rule" aria-hidden="true"></span>
+        </div>
 
-        <a href="/" class="brand-center" aria-label="Conny Space Home">
-          <span class="brand-script font-script">Conny Space</span>
-        </a>
-
-        <nav class="nav-group nav-right" aria-label="Menu destro">
+        <nav class="main-nav" aria-label="Navigazione principale">
           {
-            rightNav.map((item) => (
+            navItems.map((item) => (
               <a
                 href={item.href}
                 class:list={['nav-link', { 'is-active': activeNav === item.id }]}
@@ -134,7 +122,7 @@ const catsSecret =
             </svg>
             <svg class="lamp-icon icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41" />
             </svg>
           </button>
         </nav>
@@ -145,13 +133,13 @@ const catsSecret =
       <slot />
     </main>
 
-    <!-- Olive Moss Editorial Footer -->
+    <!-- Deep Botanical Moss Footer -->
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-col">
           <p class="footer-script font-script">Conny Space</p>
           <p class="footer-desc">
-            Quaderno d'artista, archivio visivo, recensioni sincere e vita d'acquario dall'Accademia di Belle Arti di Napoli.
+            Quaderno d'artista, archivio visivo, recensioni sincere e vita d'acquario.
           </p>
         </div>
 
@@ -193,7 +181,7 @@ const catsSecret =
 
       <div class="container footer-bottom">
         <div class="footer-origin-wrap" id="footer-origin-wrap">
-          <span>© 2026 Conny.space — Napoli</span>
+          <span>© 2026 Conny.space</span>
           <button
             type="button"
             class="mushu-egg-btn"
@@ -223,7 +211,7 @@ const catsSecret =
                 opacity="0.55"
               />
               <ellipse cx="16.5" cy="9" rx="6.5" ry="3.8" fill="currentColor" />
-              <circle cx="20.4" cy="8.2" r="0.9" fill="#5C652D" />
+              <circle cx="20.4" cy="8.2" r="0.9" fill="#283A2F" />
             </svg>
             <span class="egg-bubble b1" aria-hidden="true"></span>
             <span class="egg-bubble b2" aria-hidden="true"></span>
@@ -641,7 +629,7 @@ const catsSecret =
     z-index: 100;
     background: var(--header-bg);
     backdrop-filter: blur(8px);
-    padding: 1.05rem 0 0.85rem;
+    padding: 0.72rem 0 0.65rem;
     border-bottom: 1px solid var(--header-border);
     transition: background-color 0.28s ease, border-color 0.28s ease;
   }
@@ -685,31 +673,55 @@ const catsSecret =
     display: block;
   }
 
-  .header-grid {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
+  .header-stack {
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 1.25rem;
+    gap: 0.42rem;
   }
 
-  .nav-group {
+  .masthead-row {
     display: flex;
     align-items: center;
-    gap: 0.92rem;
-    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 0.9rem;
+    width: 100%;
+    max-width: 680px;
   }
 
-  .nav-left {
-    justify-content: flex-start;
+  .masthead-rule {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(166, 130, 75, 0.45), transparent);
+    opacity: 0.85;
   }
 
-  .nav-right {
-    justify-content: flex-end;
+  .brand-masthead {
+    text-decoration: none;
+    text-align: center;
+    padding: 0 0.35rem;
+    flex-shrink: 0;
+  }
+
+  .brand-script {
+    font-size: clamp(2.15rem, 3.6vw, 2.85rem);
+    line-height: 0.92;
+    color: var(--ink);
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 1.05rem;
+    flex-wrap: wrap;
   }
 
   .nav-link {
     font-family: var(--font-sans);
-    font-size: 0.66rem;
+    font-size: 0.65rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -717,7 +729,7 @@ const catsSecret =
     color: var(--ink);
     opacity: 0.72;
     position: relative;
-    padding: 0.2rem 0;
+    padding: 0.18rem 0;
     white-space: nowrap;
     transition: opacity 0.18s ease;
   }
@@ -733,47 +745,25 @@ const catsSecret =
     left: 0;
     right: 0;
     bottom: -2px;
-    height: 1px;
+    height: 1.5px;
     background: var(--berry);
   }
 
-  .brand-center {
-    text-decoration: none;
-    text-align: center;
-    padding: 0 0.5rem;
-  }
-
-  .brand-script {
-    font-size: clamp(2.25rem, 3.8vw, 3.1rem);
-    line-height: 0.85;
-    color: var(--ink);
-    display: inline-block;
-    white-space: nowrap;
-  }
-
-  @media (max-width: 960px) {
-    .header-grid {
-      grid-template-columns: 1fr;
-      justify-items: center;
-      gap: 0.6rem;
+  @media (max-width: 680px) {
+    .masthead-rule {
+      max-width: 56px;
     }
-    .brand-center {
-      order: -1;
-    }
-    .nav-left,
-    .nav-right {
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.9rem 1.1rem;
+    .main-nav {
+      gap: 0.42rem 0.78rem;
     }
   }
 
-  /* Olive Moss Footer */
+  /* Deep Botanical Moss Footer */
   .site-footer {
     margin-top: 5rem;
     background: var(--olive);
     color: var(--footer-ink);
-    padding: 3.2rem 0 1.8rem;
+    padding: 3.2rem 0 1.85rem;
   }
 
   .footer-inner {
@@ -781,12 +771,12 @@ const catsSecret =
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     gap: 2.2rem;
     padding-bottom: 2.2rem;
-    border-bottom: 1px solid rgba(250, 247, 240, 0.22);
+    border-bottom: 1px solid rgba(250, 246, 236, 0.2);
   }
 
   .footer-script {
-    font-size: 2.8rem;
-    line-height: 0.9;
+    font-size: 2.6rem;
+    line-height: 0.95;
     margin: 0 0 0.75rem;
     color: var(--footer-ink);
   }
@@ -797,7 +787,7 @@ const catsSecret =
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: #C4D9EC;
+    color: var(--brass-soft);
   }
 
   .footer-desc {
